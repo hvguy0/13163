@@ -22,6 +22,8 @@ disagree with the table above, the table is current.
 
 * `docs/CERTIFICATION.md` - applicable codes and standards, what they require
   of the design, and next steps with a test laboratory.
+* `docs/PFC_OPTIONS.md` - options for adding power-factor correction to the
+  non-isolated block (`tools/pfc_options.py`).
 * `docs/DESIGN.md` - the design report (architecture, frequency evaluation,
   transformer, control, compliance, open items).
 * `docs/DESIGN_20KW.md` - the 20 kW-peak variant of both the isolated and the
