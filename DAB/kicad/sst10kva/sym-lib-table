@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "SST")(type "KiCad")(uri "${KIPRJMOD}/sst.kicad_sym")(options "")(descr "Project symbols - unverified pin numbers"))
+)

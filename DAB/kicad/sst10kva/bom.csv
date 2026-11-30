@@ -1,0 +1,687 @@
+sheet,reference,value,symbol,footprint,mpn,manufacturer,verify
+01_power_main,C1,2.2u X2 305Vac,Device:C,,B32924 series,TDK,candidate part - verify ratings
+01_power_main,C10,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+01_power_main,C11,10u 300Vac film,Device:C,,C4AF series,KEMET,candidate part - verify ratings
+01_power_main,C12,10u 300Vac film,Device:C,,C4AF series,KEMET,candidate part - verify ratings
+01_power_main,C13,2.2u X2 305Vac,Device:C,,B32924 series,TDK,candidate part - verify ratings
+01_power_main,C14,4.7n Y2,Device:C,,,,
+01_power_main,C15,4.7n Y2,Device:C,,,,
+01_power_main,C2,1n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+01_power_main,C3,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+01_power_main,C4,10u 400Vac film,Device:C,,C4AF series,KEMET,candidate part - verify ratings
+01_power_main,C5,0.47u 1kV,Device:C,,FKP1 series,WIMA,candidate part - verify ratings
+01_power_main,C6,0.47u 1kV,Device:C,,FKP1 series,WIMA,candidate part - verify ratings
+01_power_main,C7,2.2n 1kV,Device:C,,,,
+01_power_main,C8,2.2n 1kV,Device:C,,,,
+01_power_main,C9,1n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+01_power_main,F1,80A class J,Device:Fuse,,LPJ-80SP,Eaton Bussmann,candidate part - verify ratings
+01_power_main,F2,150A class J,Device:Fuse,,LPJ-150SP,Eaton Bussmann,candidate part - verify ratings
+01_power_main,J1,HV PORT 100A,Connector:Screw_Terminal_01x02,,,,terminal block rating TBD
+01_power_main,J2,LV PORT 200A,Connector:Screw_Terminal_01x02,,,,terminal block rating TBD
+01_power_main,J3,PE,Connector:Screw_Terminal_01x01,,,,
+01_power_main,L1,CM choke 1mH 90A,Device:L_Coupled,,,,custom nanocrystalline choke; winding pin order to be defined
+01_power_main,L2,16uH 296Apk (L1),Device:L,,,,"custom: 3x E100/60/28 N97, 8 t 80 mm2 litz, 11 mm total gap"
+01_power_main,L3,CM choke 1mH 170A,Device:L_Coupled,,,,custom nanocrystalline choke; winding pin order to be defined
+01_power_main,R1,1k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+01_power_main,R2,150k 2W,Device:R,,,,
+01_power_main,R3,150k 2W,Device:R,,,,
+01_power_main,R4,10R 5W,Device:R,,,,
+01_power_main,R5,10R 5W,Device:R,,,,
+01_power_main,R6,1k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+01_power_main,R7,150k 2W,Device:R,,,,
+01_power_main,R8,150k 2W,Device:R,,,,
+01_power_main,RV1,320Vac thermally protected,Device:Varistor,,TMOV20RP320E,Littelfuse,candidate part - verify ratings
+01_power_main,RV2,150Vac,Device:Varistor,,V150LA20AP,Littelfuse,candidate part - verify ratings
+01_power_main,U1,ACS772LCB-100B-PFF-T,Sensor_Current:ACS770xCB-100B-PFF,Sensor_Current:Allegro_CB_PFF,ACS772LCB-100B-PFF-T,Allegro,"ACS772 100 A, 3.3 V version; symbol is ACS770 (same CB package assumed) - candidate part - verify ratings"
+01_power_main,U2,ACS772ECB-200B-PFF-T,Sensor_Current:ACS770xCB-100B-PFF,Sensor_Current:Allegro_CB_PFF,ACS772ECB-200B-PFF-T,Allegro,"ACS772 200 A, 3.3 V version; symbol is ACS770 (same CB package assumed) - candidate part - verify ratings"
+02_power_statcom,C16,4.7u X2 305Vac,Device:C,,B32926 series,TDK,candidate part - verify ratings
+02_power_statcom,C17,1u X2 305Vac,Device:C,,,,
+02_power_statcom,C18,1n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+02_power_statcom,C19,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+02_power_statcom,C20,100u 800V film,Device:C,,B32778 series,TDK,candidate part - verify ratings
+02_power_statcom,C21,100u 800V film,Device:C,,B32778 series,TDK,candidate part - verify ratings
+02_power_statcom,C22,100u 800V film,Device:C,,B32778 series,TDK,candidate part - verify ratings
+02_power_statcom,C23,100u 800V film,Device:C,,B32778 series,TDK,candidate part - verify ratings
+02_power_statcom,D1,1N4148W,Device:D,Diode_SMD:D_SOD-123,,,
+02_power_statcom,F3,50A class J,Device:Fuse,,LPJ-50SP,Eaton Bussmann,candidate part - verify ratings
+02_power_statcom,K1,50A 277Vac 12V coil (K3),SST:Relay_SPST_power,,G9KA family,Omron,candidate part - verify ratings; PLACEHOLDER pin numbers - map from datasheet / pin-mux tool
+02_power_statcom,L4,130uH 54Apk (L4),Device:L,,,,"custom: 2x E65/32/27 N87, 22 t litz"
+02_power_statcom,Q1,BSS138,Transistor_FET:BSS138,Package_TO_SOT_SMD:SOT-23,,,
+02_power_statcom,R10,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+02_power_statcom,R11,47R 50W pulse,Device:R,,,,
+02_power_statcom,R12,2R2 5W,Device:R,,,,
+02_power_statcom,R13,1k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+02_power_statcom,R14,100k 2W,Device:R,,,,
+02_power_statcom,R15,100k 2W,Device:R,,,,
+02_power_statcom,R16,100k 2W,Device:R,,,,
+02_power_statcom,R17,100k 2W,Device:R,,,,
+02_power_statcom,R9,100R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+02_power_statcom,U3,ACS772LCB-050B-PFF-T,Sensor_Current:ACS770xCB-100B-PFF,Sensor_Current:Allegro_CB_PFF,ACS772LCB-050B-PFF-T,Allegro,"ACS772 50 A, 3.3 V version; symbol is ACS770 (same CB package assumed) - candidate part - verify ratings"
+03_gatedrive_main_series,C24,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C25,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+03_gatedrive_main_series,C26,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C27,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+03_gatedrive_main_series,C28,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C29,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C30,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C31,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C32,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+03_gatedrive_main_series,C33,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C34,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+03_gatedrive_main_series,C35,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C36,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C37,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C38,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C39,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+03_gatedrive_main_series,C40,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C41,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+03_gatedrive_main_series,C42,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C43,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C44,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C45,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C46,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+03_gatedrive_main_series,C47,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C48,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+03_gatedrive_main_series,C49,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C50,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,C51,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+03_gatedrive_main_series,D10,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+03_gatedrive_main_series,D11,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+03_gatedrive_main_series,D12,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+03_gatedrive_main_series,D13,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+03_gatedrive_main_series,D14,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+03_gatedrive_main_series,D15,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+03_gatedrive_main_series,D16,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+03_gatedrive_main_series,D17,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+03_gatedrive_main_series,D2,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+03_gatedrive_main_series,D3,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+03_gatedrive_main_series,D4,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+03_gatedrive_main_series,D5,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+03_gatedrive_main_series,D6,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+03_gatedrive_main_series,D7,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+03_gatedrive_main_series,D8,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+03_gatedrive_main_series,D9,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+03_gatedrive_main_series,Q10,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q11,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q12,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q13,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q14,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q15,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q16,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q17,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q18,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q19,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q2,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q20,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q21,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q3,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q4,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q5,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q6,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q7,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q8,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,Q9,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+03_gatedrive_main_series,R18,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+03_gatedrive_main_series,R19,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+03_gatedrive_main_series,R20,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+03_gatedrive_main_series,R21,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R22,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R23,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R24,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R25,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R26,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R27,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R28,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R29,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R30,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R31,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R32,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+03_gatedrive_main_series,R33,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+03_gatedrive_main_series,R34,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+03_gatedrive_main_series,R35,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R36,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R37,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R38,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R39,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R40,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R41,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R42,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R43,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R44,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R45,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R46,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+03_gatedrive_main_series,R47,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+03_gatedrive_main_series,R48,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+03_gatedrive_main_series,R49,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R50,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R51,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R52,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R53,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R54,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R55,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R56,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R57,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R58,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R59,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R60,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+03_gatedrive_main_series,R61,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+03_gatedrive_main_series,R62,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+03_gatedrive_main_series,R63,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R64,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R65,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R66,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R67,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R68,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R69,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R70,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R71,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R72,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,R73,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+03_gatedrive_main_series,RT1,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+03_gatedrive_main_series,RT2,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+03_gatedrive_main_series,RT3,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+03_gatedrive_main_series,RT4,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+03_gatedrive_main_series,U4,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+03_gatedrive_main_series,U5,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+03_gatedrive_main_series,U6,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+03_gatedrive_main_series,U7,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+04_gatedrive_main_shunt,C52,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C53,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+04_gatedrive_main_shunt,C54,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C55,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+04_gatedrive_main_shunt,C56,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C57,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C58,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C59,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C60,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+04_gatedrive_main_shunt,C61,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C62,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+04_gatedrive_main_shunt,C63,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C64,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C65,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C66,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C67,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+04_gatedrive_main_shunt,C68,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C69,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+04_gatedrive_main_shunt,C70,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C71,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C72,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C73,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C74,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+04_gatedrive_main_shunt,C75,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C76,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+04_gatedrive_main_shunt,C77,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C78,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,C79,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+04_gatedrive_main_shunt,D18,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+04_gatedrive_main_shunt,D19,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+04_gatedrive_main_shunt,D20,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+04_gatedrive_main_shunt,D21,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+04_gatedrive_main_shunt,D22,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+04_gatedrive_main_shunt,D23,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+04_gatedrive_main_shunt,D24,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+04_gatedrive_main_shunt,D25,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+04_gatedrive_main_shunt,D26,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+04_gatedrive_main_shunt,D27,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+04_gatedrive_main_shunt,D28,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+04_gatedrive_main_shunt,D29,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+04_gatedrive_main_shunt,D30,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+04_gatedrive_main_shunt,D31,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+04_gatedrive_main_shunt,D32,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+04_gatedrive_main_shunt,D33,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+04_gatedrive_main_shunt,Q22,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q23,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q24,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q25,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q26,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q27,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q28,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q29,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q30,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q31,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q32,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q33,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q34,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q35,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q36,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q37,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q38,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q39,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q40,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,Q41,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+04_gatedrive_main_shunt,R100,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R101,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R102,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+04_gatedrive_main_shunt,R103,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+04_gatedrive_main_shunt,R104,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+04_gatedrive_main_shunt,R105,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R106,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R107,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R108,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R109,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R110,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R111,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R112,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R113,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R114,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R115,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R116,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+04_gatedrive_main_shunt,R117,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+04_gatedrive_main_shunt,R118,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+04_gatedrive_main_shunt,R119,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R120,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R121,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R122,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R123,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R124,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R125,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R126,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R127,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R128,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R129,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R74,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+04_gatedrive_main_shunt,R75,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+04_gatedrive_main_shunt,R76,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+04_gatedrive_main_shunt,R77,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R78,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R79,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R80,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R81,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R82,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R83,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R84,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R85,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R86,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R87,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R88,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+04_gatedrive_main_shunt,R89,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+04_gatedrive_main_shunt,R90,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+04_gatedrive_main_shunt,R91,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R92,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R93,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R94,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R95,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R96,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R97,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R98,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,R99,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+04_gatedrive_main_shunt,RT5,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+04_gatedrive_main_shunt,RT6,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+04_gatedrive_main_shunt,RT7,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+04_gatedrive_main_shunt,RT8,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+04_gatedrive_main_shunt,U10,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+04_gatedrive_main_shunt,U11,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+04_gatedrive_main_shunt,U8,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+04_gatedrive_main_shunt,U9,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+05_gatedrive_statcom,C100,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C101,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C102,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+05_gatedrive_statcom,C103,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C104,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+05_gatedrive_statcom,C105,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C106,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C107,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C80,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C81,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+05_gatedrive_statcom,C82,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C83,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+05_gatedrive_statcom,C84,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C85,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C86,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C87,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C88,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+05_gatedrive_statcom,C89,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C90,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+05_gatedrive_statcom,C91,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C92,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C93,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C94,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C95,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+05_gatedrive_statcom,C96,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C97,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+05_gatedrive_statcom,C98,100n 25V,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,C99,100p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+05_gatedrive_statcom,D34,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+05_gatedrive_statcom,D35,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+05_gatedrive_statcom,D36,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+05_gatedrive_statcom,D37,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+05_gatedrive_statcom,D38,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+05_gatedrive_statcom,D39,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+05_gatedrive_statcom,D40,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+05_gatedrive_statcom,D41,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+05_gatedrive_statcom,D42,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+05_gatedrive_statcom,D43,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+05_gatedrive_statcom,D44,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+05_gatedrive_statcom,D45,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+05_gatedrive_statcom,D46,18V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+05_gatedrive_statcom,D47,6V2,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+05_gatedrive_statcom,D48,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+05_gatedrive_statcom,D49,STTH112,Device:D,Diode_SMD:D_SMA,STTH112A,STMicroelectronics,candidate part - verify ratings
+05_gatedrive_statcom,Q42,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q43,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q44,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q45,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q46,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q47,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q48,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q49,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q50,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q51,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q52,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,Q53,C3M0040120K,Transistor_FET:C3M0075120K,Package_TO_SOT_THT:TO-247-4_Vertical,C3M0040120K,Wolfspeed,symbol is C3M0075120K (same TO-247-4 pinout assumed) - candidate part - verify ratings
+05_gatedrive_statcom,R130,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+05_gatedrive_statcom,R131,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+05_gatedrive_statcom,R132,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+05_gatedrive_statcom,R133,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R134,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R135,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R136,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R137,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R138,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R139,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R140,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+05_gatedrive_statcom,R141,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+05_gatedrive_statcom,R142,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+05_gatedrive_statcom,R143,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R144,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R145,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R146,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R147,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R148,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R149,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R150,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+05_gatedrive_statcom,R151,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+05_gatedrive_statcom,R152,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+05_gatedrive_statcom,R153,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R154,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R155,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R156,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R157,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R158,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R159,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R160,2R2 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+05_gatedrive_statcom,R161,1R0 1W,Device:R,Resistor_SMD:R_2512_6332Metric,,,
+05_gatedrive_statcom,R162,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+05_gatedrive_statcom,R163,1k,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R164,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R165,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R166,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R167,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R168,3R3,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,R169,1R0,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+05_gatedrive_statcom,RT10,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+05_gatedrive_statcom,RT11,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+05_gatedrive_statcom,RT12,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+05_gatedrive_statcom,RT9,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+05_gatedrive_statcom,U12,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+05_gatedrive_statcom,U13,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+05_gatedrive_statcom,U14,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+05_gatedrive_statcom,U15,UCC21750DWR,SST:UCC21750,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,UCC21750DWR,Texas Instruments,pin numbers from memory - VERIFY against datasheet
+06_controller,C108,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C109,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C110,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C111,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C112,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C113,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C114,10u,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+06_controller,C115,2.2u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C116,18p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C117,18p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C118,1u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C119,1u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C146,10u,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+06_controller,C147,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C148,10u,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+06_controller,C149,4.7n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C150,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C151,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C152,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C153,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C154,10u,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+06_controller,C155,4.7u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C156,10n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C157,18p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C158,18p,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C159,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,C160,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+06_controller,D50,CAN TVS 24V,Device:D_TVS,Diode_SMD:D_SOD-323,,,
+06_controller,D51,CAN TVS 24V,Device:D_TVS,Diode_SMD:D_SOD-323,,,
+06_controller,D52,LINK,Device:LED,LED_SMD:LED_0603_1608Metric,,,
+06_controller,D53,ACT,Device:LED,LED_SMD:LED_0603_1608Metric,,,
+06_controller,D54,RUN,Device:LED,LED_SMD:LED_0603_1608Metric,,,
+06_controller,D55,FAULT,Device:LED,LED_SMD:LED_0603_1608Metric,,,
+06_controller,D56,COMM,Device:LED,LED_SMD:LED_0603_1608Metric,,,
+06_controller,FB1,600R@100MHz,Device:FerriteBead,Inductor_SMD:L_0805_2012Metric,,,
+06_controller,J4,CAN,Connector_Generic:Conn_01x04,,,,
+06_controller,J5,RJ45 with magnetics,Connector:RJ45_Hanrun_HR911105A_Horizontal,Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal,HR911105A,HanRun,library symbol; LED pins left unconnected; termination network per WIZnet reference design to be added
+06_controller,J6,FAN 12V,Connector_Generic:Conn_01x04,,,,
+06_controller,J7,FAN 12V,Connector_Generic:Conn_01x04,,,,
+06_controller,J8,JTAG (XDS 14-pin),Connector_Generic:Conn_02x07_Odd_Even,,,,header pin order from memory of the TI 14-pin JTAG header - VERIFY
+06_controller,J9,Service UART (use an isolated adapter),Connector_Generic:Conn_01x04,,,,
+06_controller,JP1,CAN termination,Jumper:Jumper_2_Open,,,,
+06_controller,JP2,RATIO 277/230,Jumper:Jumper_2_Open,,,,
+06_controller,Q54,BSS138,Transistor_FET:BSS138,Package_TO_SOT_SMD:SOT-23,,,
+06_controller,R170,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R171,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R172,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R173,33R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R174,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R175,33R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R176,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R177,33R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R178,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R179,33R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R180,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R181,33R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R182,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R183,33R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R184,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R185,33R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R186,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R187,33R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R188,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R189,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R190,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R191,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R192,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R236,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R237,60R4,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+06_controller,R238,60R4,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+06_controller,R239,12k4 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R240,330R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R241,330R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R242,2k2,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R243,2k2,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R244,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R245,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R246,100R,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R247,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R248,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R249,1k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R250,1k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R251,1k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,R252,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+06_controller,U16,TMS320F280039CPZ,SST:TMS320F280039C_functional,Package_QFP:LQFP-100_14x14mm_P0.5mm,TMS320F280039CPZ,Texas Instruments,PLACEHOLDER pin numbers - map from datasheet / pin-mux tool
+06_controller,U17,TPS3839 3.08V,Power_Supervisor:TPS3839DBZ,Package_TO_SOT_SMD:SOT-23,,,candidate supervisor (TPS3840 was the first choice; not in the KiCad library)
+06_controller,U18,REF3030,Reference_Voltage:REF3030,Package_TO_SOT_SMD:SOT-23,REF3030AIDBZR,Texas Instruments,candidate part - verify ratings
+06_controller,U26,ISOW1044DFMR,Interface_CAN_LIN:ISOW1044,Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm,ISOW1044DFMR,Texas Instruments,library symbol; pin functions as wired here from memory - VERIFY
+06_controller,U27,W5500,Interface_Ethernet:W5500,Package_QFP:LQFP-48_7x7mm_P0.5mm,W5500,WIZnet,library symbol; strap and reserved-pin wiring from memory - VERIFY against reference design
+06_controller,U28,24LC256,Memory_EEPROM:24LC256,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,24LC256-I/SN,Microchip,candidate part - verify ratings
+06_controller,U29,PCF8563T,Timer_RTC:PCF8563T,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,,,candidate RTC (RV-3028 was the first choice; not in the KiCad library)
+06_controller,U30,TLP291,Isolator:TLP291,Package_SO:SOIC-4_4.55x2.6mm_P1.27mm,TLP291,Toshiba,pin roles assumed 1=anode 2=cathode 3=emitter 4=collector - VERIFY
+06_controller,U31,TLP291,Isolator:TLP291,Package_SO:SOIC-4_4.55x2.6mm_P1.27mm,TLP291,Toshiba,pin roles assumed 1=anode 2=cathode 3=emitter 4=collector - VERIFY
+06_controller,Y1,20MHz,Device:Crystal,,,,
+06_controller,Y2,25MHz,Device:Crystal,,,,
+06_controller,Y3,32.768kHz,Device:Crystal,,,,
+07_sensing,C120,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C121,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C122,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C123,1u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C124,1n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C125,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C126,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C127,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C128,1u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C129,1n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C130,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C131,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C132,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C133,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C134,1u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C135,1n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C136,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C137,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C138,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C139,1u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C140,1n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C141,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C142,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C143,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C144,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,C145,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+07_sensing,R193,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R194,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R195,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R196,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R197,2k0 0.1%,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+07_sensing,R198,1k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R199,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R200,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R201,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R202,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R203,220k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R204,220k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R205,220k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R206,220k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R207,2k0 0.1%,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+07_sensing,R208,1k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R209,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R210,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R211,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R212,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R213,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R214,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R215,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R216,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R217,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R218,499k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R219,2k0 0.1%,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+07_sensing,R220,1k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R221,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R222,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R223,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R224,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R225,1M,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R226,1M,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R227,2k0 0.1%,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+07_sensing,R228,1k,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+07_sensing,R229,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R230,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R231,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R232,10k 0.1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R233,10k 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R234,10k 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,R235,10k 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+07_sensing,RT13,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+07_sensing,RT14,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+07_sensing,RT15,10k NTC,Device:Thermistor_NTC,,NXFT15XH103FA2B,Murata,candidate part - verify ratings
+07_sensing,U19,AMC3330DWER,Isolator_Analog:AMC3330,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,AMC3330DWER,Texas Instruments,library symbol; supply-pin wiring from memory - VERIFY against datasheet
+07_sensing,U20,AMC3330DWER,Isolator_Analog:AMC3330,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,AMC3330DWER,Texas Instruments,library symbol; supply-pin wiring from memory - VERIFY against datasheet
+07_sensing,U21,OPA2376,Amplifier_Operational:OPA2376xxD,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,OPA2376AIDR,Texas Instruments,candidate op amp (OPA2365 was the first choice; not in the KiCad library)
+07_sensing,U22,AMC3330DWER,Isolator_Analog:AMC3330,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,AMC3330DWER,Texas Instruments,library symbol; supply-pin wiring from memory - VERIFY against datasheet
+07_sensing,U23,AMC3330DWER,Isolator_Analog:AMC3330,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,AMC3330DWER,Texas Instruments,library symbol; supply-pin wiring from memory - VERIFY against datasheet
+07_sensing,U24,OPA2376,Amplifier_Operational:OPA2376xxD,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,OPA2376AIDR,Texas Instruments,candidate op amp (OPA2365 was the first choice; not in the KiCad library)
+07_sensing,U25,CD74HC4067M,74xx:CD74HC4067M,Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm,CD74HC4067M96,Texas Instruments,candidate part - verify ratings
+08_aux_power,C161,470u 25V,Device:C_Polarized,,,,
+08_aux_power,C162,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C163,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C164,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C165,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C166,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C167,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C168,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C169,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C170,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C171,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C172,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C173,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C174,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C175,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C176,4.7u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C177,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+08_aux_power,C178,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C179,22u,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C180,22u,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C181,100n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+08_aux_power,C182,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C183,22u,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C184,22u,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+08_aux_power,C185,1u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+08_aux_power,C186,1u,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+08_aux_power,D57,1N5408,Diode:1N5408,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,,,
+08_aux_power,D58,1N5408,Diode:1N5408,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,,,
+08_aux_power,D59,1N5408,Diode:1N5408,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,,,
+08_aux_power,D60,1N5408,Diode:1N5408,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,,,
+08_aux_power,D61,1N5408,Diode:1N5408,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,,,
+08_aux_power,D62,1N5408,Diode:1N5408,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,,,
+08_aux_power,D63,SMBJ15A,Device:D_TVS,Diode_SMD:D_SMB,,,
+08_aux_power,F4,1A 600V,Device:Fuse,,KLKD001,Littelfuse,candidate part - verify ratings
+08_aux_power,F5,1A 600V,Device:Fuse,,KLKD001,Littelfuse,candidate part - verify ratings
+08_aux_power,L5,10uH 3A,Device:L,,,,
+08_aux_power,L6,10uH 3A,Device:L,,,,
+08_aux_power,PS1,IRM-20-12,Converter_ACDC:IRM-20-12,Converter_ACDC:Converter_ACDC_MeanWell_IRM-20-xx_THT,IRM-20-12,Mean Well,library symbol; fed with rectified DC - confirm DC input range and no-load loss
+08_aux_power,PS2,MGJ2D121505SC,Converter_DCDC:MGJ2D121505SC,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,MGJ2D121505SC,Murata,"library symbol; supplies drivers of Q1, Q2; -5 V off-state to be confirmed against the MOSFET datasheet"
+08_aux_power,PS3,MGJ2D121505SC,Converter_DCDC:MGJ2D121505SC,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,MGJ2D121505SC,Murata,"library symbol; supplies drivers of Q3, Q4; -5 V off-state to be confirmed against the MOSFET datasheet"
+08_aux_power,PS4,MGJ2D121505SC,Converter_DCDC:MGJ2D121505SC,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,MGJ2D121505SC,Murata,library symbol; supplies drivers of QA; -5 V off-state to be confirmed against the MOSFET datasheet
+08_aux_power,PS5,MGJ2D121505SC,Converter_DCDC:MGJ2D121505SC,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,MGJ2D121505SC,Murata,library symbol; supplies drivers of QC; -5 V off-state to be confirmed against the MOSFET datasheet
+08_aux_power,PS6,MGJ2D121505SC,Converter_DCDC:MGJ2D121505SC,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,MGJ2D121505SC,Murata,"library symbol; supplies drivers of QB, QD; -5 V off-state to be confirmed against the MOSFET datasheet"
+08_aux_power,R253,0R (single-point bond),Device:R,Resistor_SMD:R_0805_2012Metric,,,
+08_aux_power,R254,100k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+08_aux_power,R255,100k 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+08_aux_power,R256,13k3 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+08_aux_power,R257,100k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+08_aux_power,R258,100k 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+08_aux_power,R259,22k1 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+08_aux_power,RV3,320Vac,Device:Varistor,,V320LA20AP,Littelfuse,candidate part - verify ratings
+08_aux_power,U32,TPS54202,Regulator_Switching:TPS54202DDC,Package_TO_SOT_SMD:SOT-23-6,TPS54202DDCR,Texas Instruments,library symbol; feedback divider assumes 0.596 V reference - VERIFY
+08_aux_power,U33,TPS54202,Regulator_Switching:TPS54202DDC,Package_TO_SOT_SMD:SOT-23-6,TPS54202DDCR,Texas Instruments,library symbol; feedback divider assumes 0.596 V reference - VERIFY
+08_aux_power,U34,LP5907-3.3,Regulator_Linear:LP5907MFX-3.3,Package_TO_SOT_SMD:SOT-23-5,,,candidate LDO for the analog rail
+09_protection,C187,10u 25V,Device:C,Capacitor_SMD:C_1206_3216Metric,,,
+09_protection,C188,1n,Device:C,Capacitor_SMD:C_0603_1608Metric,,,
+09_protection,D64,SIDAC 110V,Device:DIAC,,K1100G,Littelfuse,candidate part - verify ratings; symbol is a DIAC
+09_protection,D65,SIDAC 110V,Device:DIAC,,K1100G,Littelfuse,candidate part - verify ratings; symbol is a DIAC
+09_protection,D66,1N4007,Device:D,Diode_SMD:D_SMA,,,
+09_protection,D67,1N4007,Device:D,Diode_SMD:D_SMA,,,
+09_protection,D68,1N4007,Device:D,Diode_SMD:D_SMA,,,
+09_protection,D69,1N4007,Device:D,Diode_SMD:D_SMA,,,
+09_protection,D70,1N4007,Device:D,Diode_SMD:D_SMA,,,
+09_protection,D71,1N4007,Device:D,Diode_SMD:D_SMA,,,
+09_protection,D72,10V,Device:D_Zener,Diode_SMD:D_SOD-123,,,
+09_protection,D73,1N4007,Device:D,Diode_SMD:D_SMA,,,
+09_protection,D74,1N4007,Device:D,Diode_SMD:D_SMA,,,
+09_protection,D75,1N4148W,Device:D,Diode_SMD:D_SOD-123,,,
+09_protection,Q55,IRLML2060,Transistor_FET:IRLML2060,Package_TO_SOT_SMD:SOT-23,,,candidate part - verify ratings
+09_protection,R260,47R 5W,Device:R,,,,
+09_protection,R261,100R,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+09_protection,R262,100R,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+09_protection,R263,100k 2W,Device:R,,,,
+09_protection,R264,100k 2W,Device:R,,,,
+09_protection,R265,1M,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+09_protection,R266,1M,Device:R,Resistor_SMD:R_1206_3216Metric,,,
+09_protection,R267,23k2 1%,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+09_protection,R268,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+09_protection,R269,100R,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+09_protection,R270,100R,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+09_protection,R271,220k 1W,Device:R,,,,
+09_protection,R272,220k 1W,Device:R,,,,
+09_protection,R273,0R,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+09_protection,R274,10k,Device:R,Resistor_SMD:R_0603_1608Metric,,,
+09_protection,R275,0R,Device:R,Resistor_SMD:R_0805_2012Metric,,,
+09_protection,T1,pulse 1:1:1 reinforced,Device:Transformer_1P_2S,,,,custom part
+09_protection,T2,pulse 1:1:1 reinforced,Device:Transformer_1P_2S,,,,custom part
+09_protection,TH1,70A 1200V,Device:Q_SCR_KAG,Package_TO_SOT_THT:TO-247-3_Vertical,VS-70TPS12PBF,Vishay,candidate part - verify ratings; pin order K-A-G assumed - VERIFY
+09_protection,TH2,70A 1200V,Device:Q_SCR_KAG,Package_TO_SOT_THT:TO-247-3_Vertical,VS-70TPS12PBF,Vishay,candidate part - verify ratings; pin order K-A-G assumed - VERIFY
+09_protection,TH3,70A 1200V,Device:Q_SCR_KAG,Package_TO_SOT_THT:TO-247-3_Vertical,VS-70TPS12PBF,Vishay,candidate part - verify ratings; pin order K-A-G assumed - VERIFY
+09_protection,TH4,70A 1200V,Device:Q_SCR_KAG,Package_TO_SOT_THT:TO-247-3_Vertical,VS-70TPS12PBF,Vishay,candidate part - verify ratings; pin order K-A-G assumed - VERIFY
+09_protection,U35,TL431,Reference_Voltage:TL431DBZ,Package_TO_SOT_SMD:SOT-23,,,2.495 V reference; threshold about 215 V peak with the divider shown
+09_protection,U36,LMV7219,Comparator:LMV7219M5,Package_TO_SOT_SMD:SOT-23-5,,,candidate comparator (TLV3011 was the first choice; not in the KiCad library); supply range to be checked against the 10 V rail
