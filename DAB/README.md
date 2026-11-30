@@ -22,6 +22,10 @@ disagree with the table above, the table is current.
 
 * `docs/CERTIFICATION.md` - applicable codes and standards, what they require
   of the design, and next steps with a test laboratory.
+* `docs/SCHEMATIC_FULL.md` - six-sheet schematic set for the 10 kVA unit with
+  STATCOM, controller pin plan, isolation map and `docs/bom_full.csv`
+  (`tools/draw_full_schematic.py`, `tools/make_bom.py`). Candidate part numbers,
+  not verified.
 * `docs/STATCOM.md` - the STATCOM power-factor-correction option with its
   schematic (`tools/statcom_design.py`, `tools/draw_statcom_schematic.py`).
 * `docs/PFC_OPTIONS.md` - options for adding power-factor correction to the
