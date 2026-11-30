@@ -12,6 +12,8 @@ import schemdraw
 import schemdraw.elements as elm
 from schemdraw import flow
 
+from flatten_png import flatten
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "img")
 YT, YN = 8.0, 0.0          # line rail, neutral rail
 
@@ -31,7 +33,7 @@ def body_diode(d, fet, horizontal, ofs):
 def draw(fmt):
     schemdraw.use("matplotlib" if fmt == "png" else "svg")
     d = schemdraw.Drawing(show=False)
-    d.config(unit=2, fontsize=10, lw=1.6)
+    d.config(unit=2, fontsize=10, lw=1.6, bgcolor="white")
 
     def cap_to_n(x, text):
         d.add(elm.Dot().at((x, YT)))
@@ -150,7 +152,12 @@ def draw(fmt):
         "Controller (MCU):  PWM 50 to about 110 kHz (rises at light load for zero-voltage switching), polarity-based commutation, ratio select 277 V / 230 V, current limit, protection\n"
         "Inputs: V_HV, V_LV, CS1, CS2, neutral-loss detection, NTC on each switch group, L1 and heatsink      "
         "Telemetry: isolated CAN FD + Ethernet (V, I, T, P, Q, energy, state, faults)", fontsize=9))
-    d.save(os.path.join(OUT, f"schematic_noniso.{fmt}"), dpi=140) if fmt == "png" else d.save(os.path.join(OUT, f"schematic_noniso.{fmt}"))
+    path = os.path.join(OUT, f"schematic_noniso.{fmt}")
+    if fmt == "png":
+        d.save(path, dpi=140)
+        flatten(path)
+    else:
+        d.save(path)
 
 
 if __name__ == "__main__":

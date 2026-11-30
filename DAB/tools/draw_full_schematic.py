@@ -20,6 +20,8 @@ import schemdraw
 import schemdraw.elements as elm
 from schemdraw import flow
 
+from flatten_png import flatten
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "img")
 FS = 8
 
@@ -63,13 +65,17 @@ def block(d, x, y, w, h, text, size=FS):
 def new(fmt):
     schemdraw.use("matplotlib" if fmt == "png" else "svg")
     d = schemdraw.Drawing(show=False)
-    d.config(unit=2, fontsize=FS, lw=1.4)
+    d.config(unit=2, fontsize=FS, lw=1.4, bgcolor="white")
     return d
 
 
 def save(d, name, fmt):
     p = os.path.join(OUT, f"{name}.{fmt}")
-    d.save(p, dpi=150) if fmt == "png" else d.save(p)
+    if fmt == "png":
+        d.save(p, dpi=150)
+        flatten(p)
+    else:
+        d.save(p)
 
 
 # --------------------------------------------------------------------------

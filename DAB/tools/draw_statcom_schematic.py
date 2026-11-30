@@ -12,6 +12,8 @@ import schemdraw
 import schemdraw.elements as elm
 from schemdraw import flow
 
+from flatten_png import flatten
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "img")
 YP, YM, YA, YN = 11.0, 3.0, 7.0, 0.0     # DC+ rail, DC- rail, AC node height, neutral
 
@@ -45,7 +47,7 @@ def leg(d, x, name_hi, name_lo, gate_left):
 def draw(fmt):
     schemdraw.use("matplotlib" if fmt == "png" else "svg")
     d = schemdraw.Drawing(show=False)
-    d.config(unit=2, fontsize=10, lw=1.6)
+    d.config(unit=2, fontsize=10, lw=1.6, bgcolor="white")
 
     # ---- connection to the main block ----
     d.add(elm.Dot(open=True).at((0, YA)).label("to main block\nHV line, at C1\n(after CS1)", loc="left", fontsize=9))
@@ -100,7 +102,11 @@ def draw(fmt):
     d.add(elm.Label().at((xr / 2, YP + 4.0)).label(
         "STATCOM for the non-isolated block: 8 kvar lagging or leading, single-phase full bridge, film DC link, on the 277 V / 230 V port", fontsize=12))
     path = os.path.join(OUT, f"schematic_statcom.{fmt}")
-    d.save(path, dpi=140) if fmt == "png" else d.save(path)
+    if fmt == "png":
+        d.save(path, dpi=140)
+        flatten(path)
+    else:
+        d.save(path)
 
 
 if __name__ == "__main__":
