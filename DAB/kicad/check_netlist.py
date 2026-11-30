@@ -25,13 +25,19 @@ for line in open(os.path.join(PRJ, "nets.txt")):
     name, nodes = line.rstrip("\n").split(": ", 1)
     want[name] = set(nodes.split())
 unconn = {k: v for k, v in kicad.items() if k.startswith("unconnected-")}
-named = {k: v for k, v in kicad.items() if not k.startswith("unconnected-")}
-bad = [n for n in want if named.get(n) != want[n]]
-extra = [n for n in named if n not in want]
-print(f"KiCad read {len(comps)} components, {len(named)} named nets, {len(unconn)} deliberately unconnected pins")
-print(f"intended nets: {len(want)};  nets that differ: {len(bad)};  unexpected nets: {len(extra)}")
-for n in bad[:10]:
-    print("  DIFF", n, "want", sorted(want[n])[:6], "kicad", sorted(named.get(n, []))[:6])
-for n in extra[:10]:
-    print("  EXTRA", n, sorted(named[n])[:6])
-sys.exit(1 if bad or extra else 0)
+got = {}
+for k, v in kicad.items():
+    if not k.startswith("unconnected-"):
+        got[frozenset(v)] = k.split("/")[-1]
+intent = {frozenset(v): k for k, v in want.items()}
+wrong = [(n, v) for v, n in intent.items() if v not in got]
+named = sum(1 for v, n in intent.items() if got.get(v) == n)
+print(f"KiCad read {len(comps)} components, {len(got)} nets, {len(unconn)} pins marked unconnected")
+print(f"intended nets: {len(intent)};  realised exactly: {len(intent) - len(wrong)};  wrong or missing: {len(wrong)};  carrying the intended name: {named}")
+pin_net = {p: n for n, v in kicad.items() for p in v}
+for n, v in sorted(wrong)[:int(os.environ.get("SHOW", "14"))]:
+    groups = {}
+    for p in sorted(v):
+        groups.setdefault(pin_net.get(p, "?"), []).append(p)
+    print("  WRONG", n, {k.split("/")[-1][:28]: (g if len(g) < 5 else g[:4] + ["..."]) for k, g in groups.items()})
+sys.exit(1 if wrong else 0)

@@ -30,7 +30,7 @@ def uid(tag=""):
 
 
 def q(s):
-    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
+    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
 
 
 def snap(v, g=2.54):
@@ -42,11 +42,11 @@ def next_ref(prefix):
     return f"{prefix}{REFS[prefix]}"
 
 
-def custom_symbol(name, ref, left, right, verify, width=30.48, fp=""):
+def custom_symbol(name, ref, left, right, verify, width=30.48, fp="", pitch=2.54):
     """Rectangular symbol.  left/right: lists of (number, pin_name).  Pins are passive."""
     S = Symbol
     n = max(len(left), len(right))
-    h = (n + 1) * 2.54
+    h = (n + 1) * pitch
     top = snap(h / 2)
     body = [S("symbol"), f"{name}_0_1",
             [S("rectangle"), [S("start"), -width / 2, top], [S("end"), width / 2, top - h],
@@ -54,7 +54,7 @@ def custom_symbol(name, ref, left, right, verify, width=30.48, fp=""):
     pins = [S("symbol"), f"{name}_1_1"]
     for side, plist in (("L", left), ("R", right)):
         for k, (num, pname) in enumerate(plist):
-            y = top - (k + 1) * 2.54
+            y = top - (k + 1) * pitch
             x = -width / 2 - 5.08 if side == "L" else width / 2 + 5.08
             pins.append([S("pin"), S("passive"), S("line"), [S("at"), x, y, 0 if side == "L" else 180], [S("length"), 5.08],
                          [S("name"), pname, [S("effects"), [S("font"), [S("size"), 1.27, 1.27]]]],
@@ -193,9 +193,9 @@ class Sheet:
     def text(self, root_sheets=None):
         libs = "\n".join("  " + sexpdata.dumps([Symbol("symbol"), lid] + [e for e in s[2:] if kilib.key(e) != "extends"])
                          for lid, s in sorted(self.libs.items()))
-        out = [f'(kicad_sch (version 20230121) (generator sst_gen)', f'  (uuid {self.uuid})', f'  (paper {q(self.paper)})',
+        out = [f'(kicad_sch (version 20230121) (generator sst_gen)', f'  (uuid {self.uuid})', (f'  (paper "User" {self.paper[0]} {self.paper[1]})' if isinstance(self.paper, tuple) else f'  (paper {q(self.paper)})'),
                f'  (title_block (title {q(self.title)}) (rev "E-draft") (company "10 kVA non-isolated block with STATCOM")',
-               f'    (comment 1 "GENERATED DRAFT - NOT VERIFIED - NOT FOR MANUFACTURE") (comment 2 "Connectivity is by net label; see README in this folder"))',
+               f'    (comment 1 "DRAFT FOR ENGINEERING REVIEW - NOT VERIFIED - NOT FOR MANUFACTURE") (comment 2 "Part numbers are candidates; see the Verify field of each part and README.md"))',
                f'  (lib_symbols\n{libs}\n  )']
         out += ["  " + it.replace("\n", "\n  ") for it in self.items]
         if root_sheets is not None:

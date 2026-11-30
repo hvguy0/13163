@@ -1,0 +1,190 @@
+"""Wired layout templates shared by the sheets of build_wired.py."""
+import kigen
+from kigen import custom_symbol
+
+MEM = "pin numbers from memory - VERIFY against datasheet"
+PLACE = "PLACEHOLDER pin numbers - map from datasheet / pin-mux tool"
+CAND = "candidate part - verify ratings"
+R0603, R0805, R1206, R2512 = ("Resistor_SMD:R_0603_1608Metric", "Resistor_SMD:R_0805_2012Metric",
+                              "Resistor_SMD:R_1206_3216Metric", "Resistor_SMD:R_2512_6332Metric")
+C0603, C1206 = "Capacitor_SMD:C_0603_1608Metric", "Capacitor_SMD:C_1206_3216Metric"
+FET = dict(mpn="C3M0040120K", mfr="Wolfspeed", verify="symbol is C3M0075120K (same TO-247-4 pinout assumed) - " + CAND)
+
+custom_symbol("UCC21750", "U",
+              [(15, "VCC"), (9, "GND"), (10, "IN+"), (11, "IN-"), (12, "RDY"), (13, "~{FLT}"), (14, "~{RST}/EN"), (16, "APWM")],
+              [(1, "AIN"), (2, "DESAT"), (4, "OUTH"), (6, "OUTL"), (7, "CLMPI"), (5, "VDD"), (3, "COM"), (8, "VEE")],
+              MEM, fp="Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm", pitch=10.16)
+
+
+def Rh(sh, value, x, y, a, b, fp=R0603, **kw):
+    """Horizontal resistor centred at (x, y): pin 1 left (net a), pin 2 right (net b)."""
+    return sh.put("Device:R", "R", value, x, y, 90, {1: a, 2: b}, fp=fp, **kw)
+
+
+def Rv(sh, value, x, y, a, b, fp=R0603, **kw):
+    """Vertical resistor: pin 1 top (net a), pin 2 bottom (net b)."""
+    return sh.put("Device:R", "R", value, x, y, 0, {1: a, 2: b}, fp=fp, **kw)
+
+
+def Cv(sh, value, x, y, a, b, fp=C0603, **kw):
+    return sh.put("Device:C", "C", value, x, y, 0, {1: a, 2: b}, fp=fp, **kw)
+
+
+def Ch(sh, value, x, y, a, b, fp=C0603, **kw):
+    return sh.put("Device:C", "C", value, x, y, 90, {1: a, 2: b}, fp=fp, **kw)
+
+
+def decouple(sh, value, x, y, top, bot, fp=C0603, **kw):
+    """Vertical capacitor with a rail symbol or label on each end."""
+    c = Cv(sh, value, x, y, top, bot, fp=fp, **kw)
+    sh.wire(c.p(1), (x, y - 6.35))
+    sh.term(top, (x, y - 6.35), 90)
+    sh.wire(c.p(2), (x, y + 6.35))
+    sh.term(bot, (x, y + 6.35), 270)
+    return c
+
+
+def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp):
+    vdd, com, vee = f"VDD_{sup}", f"COM_{sup}", f"VEE_{sup}"
+    sh.heading(f"Cell {tag}:  PWM {pwm},  isolated supply {sup},  {n_dev} x C3M0040120K,  drain {drain},  source {source}", ox, oy - 2)
+    ux, uy = ox + 71.12, oy + 58.42
+    g = f"GATE_{tag}"
+    u = sh.put("SST:UCC21750", "U", "UCC21750DWR", ux, uy, 0,
+               {15: "+3V3", 9: "DGND", 10: pwm, 11: inm, 12: "DRV_RDY", 13: "DRV_FLT_N", 14: "DRV_EN", 16: temp,
+                5: vdd, 4: f"OH_{tag}", 6: f"OL_{tag}", 7: g, 2: f"DES_{tag}", 1: f"AIN_{tag}", 3: com, 8: vee},
+               mpn="UCC21750DWR", mfr="Texas Instruments", verify=MEM)
+    # ---- primary side
+    xl = u.p("VCC")[0]
+    y0, y1 = u.p("VCC")[1], u.p("GND")[1]
+    xc = xl - 27.94
+    shunt(sh, "Device:C", "C", "100n", xc, y0, y1, "+3V3", "DGND", fp=C0603, text="left")
+    sh.wire(u.p("VCC"), (xc, y0), (xc, y0 - 2.54))
+    sh.pwr("+3V3", (xc, y0 - 2.54), "up")
+    sh.wire(u.p("GND"), (xc, y1), (xc, y1 + 2.54))
+    sh.pwr("DGND", (xc, y1 + 2.54), "gnd")
+    for pin, net in (("IN+", pwm), ("IN-", inm), ("RDY", "DRV_RDY"), ("~{FLT}", "DRV_FLT_N"), ("~{RST}/EN", "DRV_EN"), ("APWM", temp)):
+        sh.end(u, pin, net, 5.08)
+    # ---- secondary side
+    xr = u.p("AIN")[0]
+    ya, yd, yh, yl, yc, yv, ym, ye = (u.p(n)[1] for n in ("AIN", "DESAT", "OUTH", "OUTL", "CLMPI", "VDD", "COM", "VEE"))
+    # AIN: NTC and 10 nF in parallel to COM
+    nt = sh.put("Device:Thermistor_NTC", "RT", "10k NTC", xr + 12.7, ya, 90, {1: f"AIN_{tag}", 2: com}, fp="", mpn="NXFT15XH103FA2B", mfr="Murata", verify=CAND, text="above", show_value=False, text_at=(-9.0, -14.5))
+    cn = Ch(sh, "10n", xr + 12.7, ya - 7.62, f"AIN_{tag}", com)
+    sh.wire(u.p("AIN"), nt.p(1), label=f"AIN_{tag}", lab_frac=0.1)
+    sh.wire((xr + 5.08, ya), (xr + 5.08, ya - 7.62), cn.p(1))
+    sh.wire(cn.p(2), (xr + 19.05, ya - 7.62), (xr + 19.05, ya))
+    sh.wire(nt.p(2), (xr + 27.94, ya))
+    sh.pwr(com, (xr + 27.94, ya), "gnd", 90)
+    # DESAT: blanking capacitor up to the COM wire, 1k, two HV diodes, drain
+    r1 = Rh(sh, "1k", xr + 34.29, yd, f"DES_{tag}", f"DESA_{tag}", fp=R0805)
+    cb = shunt(sh, "Device:C", "C", "100p", xr + 22.86, ya, yd, com, f"DES_{tag}", fp=C0603, text="right")
+    sh.wire(u.p("DESAT"), r1.p(1), label=f"DES_{tag}", lab_frac=0.05)
+    d1 = sh.put("Device:D", "D", "STTH112", xr + 46.99, yd, 180, {2: f"DESA_{tag}", 1: f"DESB_{tag}"}, fp="Diode_SMD:D_SMA", mpn="STTH112A", mfr="STMicroelectronics", verify=CAND)
+    d2 = sh.put("Device:D", "D", "STTH112", xr + 60.96, yd, 180, {2: f"DESB_{tag}", 1: drain}, fp="Diode_SMD:D_SMA", mpn="STTH112A", mfr="STMicroelectronics", verify=CAND)
+    sh.wire(r1.p(2), d1.p(2), label=f"DESA_{tag}", lab_frac=0.05)
+    sh.wire(d1.p(1), d2.p(2), label=f"DESB_{tag}", lab_frac=0.05)
+    sh.wire(d2.p(1), (xr + 68.58, yd))
+    sh.lab(drain, (xr + 68.58, yd), 0)
+    # gate network
+    xb = xr + 20.32
+    ron = Rh(sh, "2R2 1W", xr + 10.16, yh, f"OH_{tag}", g, fp=R2512)
+    rof = Rh(sh, "1R0 1W", xr + 10.16, yl, f"OL_{tag}", g, fp=R2512, text="below")
+    sh.wire(u.p("OUTH"), ron.p(1), label=f"OH_{tag}", lab_frac=0.1)
+    sh.wire(u.p("OUTL"), rof.p(1), label=f"OL_{tag}", lab_frac=0.1)
+    sh.wire(ron.p(2), (xb, yh), (xb, yc), u.p("CLMPI"))
+    sh.wire(rof.p(2), (xb, yl))
+    xq0 = xr + 99.06
+    pitch = 43.18
+    x_end = xq0 + (n_dev - 1) * pitch - 22.86
+    sh.wire((xb, yl), (x_end, yl), label=g, lab_frac=0.12)
+    xg = xr + 71.12
+    rgs = Rv(sh, "10k", xg, yl + 6.35, g, com)
+    sh.wire((xg, yl), rgs.p(1))
+    sh.pwr(com, rgs.p(2), "gnd")
+    xz = xr + 83.82
+    z1 = sh.put("Device:D_Zener", "D", "18V", xz, yl + 6.35, 270, {1: g, 2: f"GZ_{tag}"}, fp="Diode_SMD:D_SOD-123", text="right")
+    z2 = sh.put("Device:D_Zener", "D", "6V2", xz, yl + 16.51, 90, {2: f"GZ_{tag}", 1: com}, fp="Diode_SMD:D_SOD-123", text="right")
+    sh.wire((xz, yl), z1.p(1))
+    sh.wire(z1.p(2), z2.p(2), label=f"GZ_{tag}")
+    sh.pwr(com, z2.p(1), "gnd")
+    # supply pins and decoupling
+    xs = xr + 33.02
+    sh.wire(u.p("VDD"), (xs, yv))
+    sh.lab(vdd, (xs, yv), 0)
+    sh.wire(u.p("COM"), (xs, ym))
+    sh.pwr(com, (xs, ym), "gnd", 90)
+    sh.wire(u.p("VEE"), (xs, ye))
+    sh.lab(vee, (xs, ye), 0)
+    shunt(sh, "Device:C", "C", "10u 25V", xr + 7.62, yv, ym, vdd, com, fp=C1206, text="right")
+    shunt(sh, "Device:C", "C", "100n", xr + 20.32, yv, ym, vdd, com, fp=C0603, text="right")
+    shunt(sh, "Device:C", "C", "10u 25V", xr + 7.62, ym, ye, com, vee, fp=C1206, text="right")
+    shunt(sh, "Device:C", "C", "100n", xr + 20.32, ym, ye, com, vee, fp=C0603, text="right")
+    # MOSFETs, each with its own gate and Kelvin-source resistor
+    yq = yl + 38.1
+    for i in range(n_dev):
+        xq = xq0 + i * pitch
+        xd = xq - 22.86
+        qf = sh.put("Transistor_FET:C3M0075120K", "Q", "C3M0040120K", xq, yq, 0,
+                    {1: drain, 2: source, 3: f"KS_{tag}_{i+1}", 4: f"G_{tag}_{i+1}"}, text="right", **FET)
+        rg = Rh(sh, "3R3", xd + 8.89, yq, g, f"G_{tag}_{i+1}", fp=R0805)
+        sh.wire((xd, yl), (xd, yq), rg.p(1))
+        sh.wire(rg.p(2), qf.p("G"), label=f"G_{tag}_{i+1}", lab_frac=0.0)
+        rk = Rv(sh, "1R0", xq - 10.16, yq + 11.43, f"KS_{tag}_{i+1}", com, fp=R0805, text="left")
+        sh.wire(qf.p("DS"), (xq - 10.16, yq + 2.54), rk.p(1), label=f"KS_{tag}_{i+1}", lab_seg=0, lab_frac=1.0)
+        sh.pwr(com, rk.p(2), "gnd")
+        pd = qf.p("D")
+        sh.wire(pd, (pd[0], pd[1] - 5.08))
+        sh.lab(drain, (pd[0], pd[1] - 5.08), 90)
+        ps = qf.p("S")
+        sh.wire(ps, (ps[0], ps[1] + 5.08))
+        sh.lab(source, (ps[0], ps[1] + 5.08), 270)
+
+
+custom_symbol("Relay_SPST_power", "K", [("11", "COM"), ("A1", "COIL+")], [("14", "NO"), ("A2", "COIL-")], PLACE, width=20.32, pitch=7.62)
+MCU_L = ["EPWM1A", "EPWM1B", "EPWM2A", "EPWM2B", "EPWM3A", "EPWM3B", "EPWM4A", "EPWM4B", "TZ1", "TZ2", "GPIO_DRV_EN", "GPIO_DRV_RDY",
+         "ADC_I_L", "ADC_I_HV", "ADC_I_STAT", "ADC_V_HV", "ADC_V_LV", "ADC_V_DC", "ADC_V_NDET", "ADC_T_L1", "ADC_T_L4", "ADC_T_AMB",
+         "VREFHI", "VREFLO", "X1", "X2", "~{XRS}", "VDDIO", "VDDA", "VSS", "VSSA"]
+MCU_R = ["MCAN_TX", "MCAN_RX", "SPIA_SIMO", "SPIA_SOMI", "SPIA_CLK", "SPIA_STE", "GPIO_ETH_INT", "GPIO_ETH_RST", "ECAP1_TEMP",
+         "GPIO_TMUX_S0", "GPIO_TMUX_S1", "GPIO_TMUX_S2", "GPIO_TMUX_S3", "I2CA_SDA", "I2CA_SCL", "GPIO_K3_ON", "GPIO_FAN_PWM",
+         "ECAP2_FAN_TACH", "GPIO_CB_A_OK", "GPIO_CB_B_OK", "GPIO_RATIO_SEL", "GPIO_LED_RUN", "GPIO_LED_FAULT", "GPIO_LED_COMM",
+         "SCIA_TX", "SCIA_RX", "TMS", "TCK", "TDI", "TDO"]
+custom_symbol("TMS320F280039C_functional", "U", [(f"L{i+1}", n) for i, n in enumerate(MCU_L)],
+              [(f"R{i+1}", n) for i, n in enumerate(MCU_R)], PLACE, width=50.8, fp="Package_QFP:LQFP-100_14x14mm_P0.5mm", pitch=5.08)
+
+
+def shunt(sh, lib, prefix, value, x, yt, yb, top, bot, **kw):
+    """Vertical two-pin part between a top rail and a bottom rail, wired to both."""
+    p = sh.put(lib, prefix, value, x, (yt + yb) / 2, 0, {1: top, 2: bot}, **kw)
+    sh.wire((x, yt), p.p(1))
+    sh.wire(p.p(2), (x, yb))
+    return p
+
+
+def hall(sh, x, yt, value, n_in, n_out, sig, rating):
+    """Hall sensor sitting above a horizontal rail at yt; the rail is cut between IP+ and IP-."""
+    raw = sig + "_RAW"
+    u = sh.put("Sensor_Current:ACS770xCB-100B-PFF", "U", value, x, yt - 10.16, 90, {1: "+3V3A", 2: "DGND", 3: raw, 4: n_in, 5: n_out},
+               mpn=value, mfr="Allegro", verify=f"ACS772 {rating} A, 3.3 V version; symbol is ACS770 (same CB package assumed) - " + CAND, text="right", show_value=False)
+    sh.end(u, "VCC", "+3V3A", 5.08)
+    sh.end(u, "GND", "DGND", 5.08)
+    top = u.p("VIOUT")
+    r = Rv(sh, "1k", top[0], top[1] - 8.89, sig, raw, text="left")
+    sh.wire(top, r.p(2), label=raw)
+    sh.wire(r.p(1), (top[0], top[1] - 17.78))
+    sh.lab(sig, (top[0], top[1] - 17.78), 90)
+    c = Ch(sh, "1n", top[0] + 8.89, top[1] - 12.7, sig, "DGND")
+    sh.wire(r.p(1), c.p(1))
+    sh.wire(c.p(2), (top[0] + 17.78, top[1] - 12.7))
+    sh.pwr("DGND", (top[0] + 17.78, top[1] - 12.7), "gnd", 90)
+    decouple(sh, "100n", x - 27.94, yt - 22.86, "+3V3A", "DGND", text="left")
+    return u.p("IP+"), u.p("IP-")
+
+
+def two(sh, lib, prefix, value, x, y, a, b, **kw):
+    """Vertical two-pin support part terminated on each end by a rail symbol or a net label."""
+    p = sh.put(lib, prefix, value, x, y, 0, {1: a, 2: b}, **kw)
+    sh.wire(p.p(1), (x, y - 6.35))
+    sh.term(a, (x, y - 6.35), 90)
+    sh.wire(p.p(2), (x, y + 6.35))
+    sh.term(b, (x, y + 6.35), 270)
+    return p

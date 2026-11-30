@@ -9,9 +9,11 @@
 
 * KiCad's own command-line tool reads the project and exports a netlist.
 * That netlist was compared with the intended connections, pin by pin:
-  **686 components, 445 nets, 1936 pin connections, no differences**, and 31
-  pins deliberately marked unconnected (`python3 check_netlist.py`).
-* `sst10kva/sst10kva.pdf` is KiCad's plot of all ten pages.
+  **686 components, 445 nets, 1936 pin connections, all 445 nets realised
+  exactly and all 445 carrying their intended name**, with 31 pins
+  deliberately marked unconnected (`python3 check_netlist.py`).
+* `sst10kva/sst10kva.pdf` is KiCad's plot of all ten pages and
+  `sst10kva/sst10kva.net` is KiCad's exported netlist.
 
 ## What has not been checked
 
@@ -20,13 +22,14 @@
   warnings about power pins not driven (there are no power-flag symbols) and
   about passive pins on the project-library symbols.
 * **Part numbers are candidates and are not verified against datasheets.**
-  Every component has a `Verify` field saying what needs checking, and `MPN`
-  and `Manufacturer` fields.
+  Every component has a `Verify` field saying what needs checking, plus `MPN`
+  and `Manufacturer` fields. The MPN is displayed next to each part that has
+  one.
 * **Pin numbers.** Symbols taken from KiCad's libraries carry the library's pin
   numbers. Three symbols in the project library `sst.kicad_sym` do not:
   * `UCC21750` - pin numbers from memory;
-  * `TMS320F280039C_functional` - a functional symbol with placeholder pin
-    numbers (L1.., R1..), to be replaced once the pin-mux is done;
+  * `TMS320F280039C_functional` - a functional symbol whose pin numbers
+    (L1.., R1..) are placeholders, to be replaced once the pin-mux is done;
   * `Relay_SPST_power` - generic.
 * **Stand-in symbols.** Where a part is not in KiCad's library a close
   relative is used and noted in `Verify`: C3M0075120K for C3M0040120K,
@@ -36,38 +39,48 @@
 * **Footprints** are assigned where the library symbol has a default or the
   part is a small passive. Power parts, magnetics, fuses and connectors are
   left blank.
-* **The two crowbar trip circuits on sheet 9 are an unvalidated first pass.**
+* **The two crowbar trip circuits on sheet 09 are an unvalidated first pass.**
+* **Not captured by hand.** The drawing is produced by a script. It has been
+  looked over page by page, but expect cosmetic issues (a few crowded labels)
+  that a draughtsman would tidy.
 * Nothing has been simulated and no layout exists.
 
 ## How the sheets are drawn
 
-Every pin carries a global net label; there are no drawn wires. That makes the
-project electrically complete and machine-checkable, but it reads as groups of
-components with labels, not as a hand-drawn schematic. The readable drawings
-are the PNG sheets in `../docs/img/` described in `../docs/SCHEMATIC_FULL.md`.
-Re-drawing with wires is ordinary schematic work in KiCad and does not change
-the netlist.
+Review style: circuits are wired; supply rails use power symbols; a signal
+that leaves its group or its sheet ends in a net label. Every net carries its
+name. Pin names and pin numbers are shown on every IC, reference, value and
+manufacturer part number beside each part.
+
+Where connections are by label and not by a drawn wire:
+
+* the microcontroller, Ethernet controller, CAN transceiver and multiplexer
+  have a labelled stub on each pin;
+* decoupling capacitors and a few single support parts sit between a rail
+  symbol and a label;
+* isolated gate-drive rails (`VDD_x`, `VEE_x`) are labels and `COM_x` is a
+  ground-style symbol, one set per isolated domain.
 
 | Page | File | Contents |
 |---|---|---|
 | 1 | `sst10kva.kicad_sch` | Sheet index |
 | 2 | `01_power_main` | Ports, fuses, surge, EMI filters, capacitors, L1, current sensors |
-| 3 | `02_power_statcom` | Branch fuse, pre-charge relay, filter, L4, DC link |
+| 3 | `02_power_statcom` | Branch fuse, pre-charge relay and driver, filter, L4, DC link |
 | 4 | `03_gatedrive_main_series` | Q1 and Q2: 4 driver cells, 20 MOSFETs |
 | 5 | `04_gatedrive_main_shunt` | Q3 and Q4: 4 driver cells, 20 MOSFETs |
 | 6 | `05_gatedrive_statcom` | QA to QD: 4 driver cells, 12 MOSFETs |
 | 7 | `06_controller` | Microcontroller, PWM conditioning, CAN FD, Ethernet, memory, fans |
-| 8 | `07_sensing` | Four isolated voltage channels, temperatures, multiplexer |
+| 8 | `07_sensing` | Four isolated voltage channels, magnetics and ambient temperature |
 | 9 | `08_aux_power` | Three-input rectifier, 12 V supply, five gate supplies, logic rails |
 | 10 | `09_protection` | Two crowbars and their trip circuits |
 
 Other outputs in `sst10kva/`: `bom.csv` (one line per component with the
-verify note) and `nets.txt` (every net with its pins).
+verify note), `nets.txt` (every net with its pins) and `sst10kva.net`.
 
 ## Regenerating
 
     pip install sexpdata
     python3 build.py && python3 check_netlist.py      # needs KiCad 7 with its symbol libraries
 
-Edit `build.py` to change the design; hand edits to the `.kicad_sch` files are
+Edit `wired_parts.py` (templates) and `wired_sheets.py` (sheets) to change the design; hand edits to the `.kicad_sch` files are
 overwritten when it is run again.
