@@ -55,13 +55,14 @@ auxiliaries, which was harmless at 10 kW and is fatal here.
 
 | | 120 V to 277 V | 120 V to 230 V |
 |---|---|---|
-| **Efficiency at 35 % load** | **99.21 %** (27.9 W, 60 kHz) | **99.23 %** (27.3 W, 50 kHz) |
-| Efficiency at 100 % load | 98.53 % (149 W) | 98.56 % (146 W) |
-| 20 kW for 10 s | 500 W, junction 91 C | 502 W, junction 90 C |
+| **Efficiency at 35 % load** | **99.13 %** (30.8 W, 60 kHz) | **99.14 %** (30.2 W, 50 kHz) |
+| Efficiency at 100 % load | 98.50 % (152 W) | 98.53 % (149 W) |
+| 20 kW for 10 s | 503 W, junction 91 C | 505 W, junction 90 C |
 
-I designed to 99.20 % instead of just clearing 99.06 %, which leaves about 5 W
-of margin. The cheapest design that clears the bare target is 8 x 40 mohm per
-group at $1,174 (99.12 %), with about 2 W of margin.
+These figures include 2.9 W for the resonance dampers added for IEEE 519 (see
+`IEEE519.md`). Before the dampers this hardware gave 99.21 %; it now gives
+99.13 %, which leaves about 2.4 W of margin to 99.06 %. Restoring a 99.20 %
+aim needs 16 devices per group, about $185 more per block at volume.
 
 ![Efficiency against load and loss breakdown](img/doe_efficiency.png)
 
@@ -69,17 +70,18 @@ Efficiency against load, 120 V to 277 V:
 
 | Load | 10 % | 20 % | 35 % | 50 % | 75 % | 100 % |
 |---|---|---|---|---|---|---|
-| Efficiency | 98.71 % | 99.18 % | 99.21 % | 98.95 % | 98.70 % | 98.53 % |
-| Loss | 13 W | 17 W | 28 W | 53 W | 99 W | 149 W |
+| Efficiency | 98.4 % | 99.0 % | 99.13 % | 98.9 % | 98.7 % | 98.50 % |
+| Loss | 16 W | 20 W | 31 W | 56 W | 102 W | 152 W |
 
 The step down between 35 % and 50 % is where soft switching is lost.
 
-## 4. Where the 27.9 W goes (35 % load, 120 V to 277 V)
+## 4. Where the 30.8 W goes (35 % load, 120 V to 277 V)
 
 | Item | 35 % load | 100 % load |
 |---|---|---|
 | Switch conduction | 11.6 W | 78.9 W |
 | Standby | 4.1 W | 4.1 W |
+| Harmonic damping networks | 2.9 W | 2.9 W |
 | Fuses, EMI chokes, busbars | 3.0 W | 24.5 W |
 | Gate drive | 2.7 W | 2.2 W |
 | Capacitor ESR | 2.2 W | 7.4 W |
@@ -87,7 +89,7 @@ The step down between 35 % and 50 % is where soft switching is lost.
 | Inductor copper | 1.2 W | 5.1 W |
 | Inductor core | 1.2 W | 1.5 W |
 | Fans | 0 | 6.0 W |
-| **Total** | **27.9 W** | **149.5 W** |
+| **Total** | **30.8 W** | **152.4 W** |
 
 ## 5. How firm the result is
 
@@ -95,15 +97,15 @@ Each line changes one assumption and shows the 35 % efficiency that results:
 
 | If this turns out worse | Efficiency at 35 % load |
 |---|---|
-| As designed | 99.21 % |
-| Standby 3 W higher | 99.13 % |
-| On-resistance 20 % higher | 99.14 % |
-| Switching loss doubled | 99.15 % |
-| Path resistance 50 % higher | 99.17 % |
-| Inductor loss 50 % higher | 99.18 % |
-| All five together | about 98.93 % |
+| As designed | 99.13 % |
+| Standby 3 W higher | 99.04 % |
+| On-resistance 20 % higher | 99.06 % |
+| Switching loss doubled | 99.07 % |
+| Path resistance 50 % higher | 99.09 % |
+| Inductor loss 50 % higher | 99.09 % |
+| All five together | about 98.85 % |
 
-The design survives any one of these and fails if all five go wrong at once.
+With the dampers included the margin is thin: one of these cases falls below 99.06 % and another only just meets it.
 99.06 % is achievable but has to be proven on hardware, with standby power and
 the passive path as the items to watch.
 

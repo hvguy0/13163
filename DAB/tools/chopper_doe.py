@@ -28,7 +28,7 @@ import dab_design as dd
 import dab_cost as dc                     # 20 kW-peak spec, device table, cost model
 
 TARGET = 0.9906
-DESIGN_TO = 0.9920        # design aim: about 5 W of margin at the 35 % point
+DESIGN_TO = 0.9912        # design aim. 99.20 % was the aim before the IEEE 519 damping networks (2.9 W) were added; holding it would need 16 devices per group
 LOAD_FRAC = 0.35
 V_LO = 120.0
 RATIOS = (277.0, 230.0)
@@ -48,6 +48,7 @@ STANDBY = {             # W, always on
     "isolated gate supplies (quiescent)": 0.6,
     "aux supply loss": 1.0,
 }
+P_DAMP = 2.9            # W: 10R + 4.7 uF on the HV port and 2R2 + 10 uF on the LV port (IEEE 519 resonance damping)
 P_FAN = 6.0             # W, only when the block dissipates more than FAN_ON
 FAN_ON = 80.0
 
@@ -96,6 +97,7 @@ def losses(mod, m, ind, p_out, v_hi, f, tj):
         "inductor core": dd.pv_core(f, ind["l"] * float(dlt.max()) / 2 / (ind["n"] * ind["ae"])) * dd.ENV_FACTOR * ind["ve"],
         "capacitor ESR": ESR_CAP * (duty * (1 - duty) * (i2_avg + i2_rip) + i2_rip),
         "fuses, EMI chokes, bus": R_PATH_LV * (p_out / V_LO) ** 2 + R_PATH_HV * (p_out / v_hi) ** 2,
+        "harmonic damping networks": P_DAMP,
         "standby": sum(STANDBY.values()),
     }
     tot = sum(parts.values())

@@ -28,6 +28,12 @@ r_b = Rv(p, "150k 2W", 243.84, YT + 60.96, "DIS_HV", "N", fp="")
 p.wire((243.84, YT), r_a.p(1))
 p.wire(r_a.p(2), r_b.p(1), label="DIS_HV")
 p.wire(r_b.p(2), (243.84, YN))
+# IEEE 519 resonance damper on the high-voltage port
+rdh = Rv(p, "10R 5W", 172.72, YT + 22.86, "VHV", "DMP_HV", fp="", text="left")
+cdh = Cv(p, "4.7u X2 305Vac", 172.72, YT + 60.96, "DMP_HV", "N", fp="", mpn="B32926 series", mfr="TDK", verify=CAND, text="left")
+p.wire((172.72, YT), rdh.p(1))
+p.wire(rdh.p(2), cdh.p(1), label="DMP_HV")
+p.wire(cdh.p(2), (172.72, YN))
 p.lab("VHV", (X_VHV, YT), 0)
 p.remark("Series bidirectional switch Q1 / Q2\n(sheet 03): VHV - SRC_A - SW", X_VHV + 6, YT + 14)
 p.remark("Shunt bidirectional switch Q3 / Q4\n(sheet 04): SW - SRC_B - N", X_VHV + 6, YT + 44)
@@ -61,6 +67,12 @@ p.wire((459.74, YT), r_c.p(1))
 p.wire(r_c.p(2), r_d.p(1), label="DIS_LV")
 p.wire(r_d.p(2), (459.74, YN))
 p.lab("VLV", (406.4, YT), 90)
+# IEEE 519 resonance damper on the low-voltage port
+rdl = Rv(p, "2R2 2W", 408.94, YT + 22.86, "VLV", "DMP_LV", fp="", text="left")
+cdl = Cv(p, "10u 300Vac film", 408.94, YT + 60.96, "DMP_LV", "N", fp="", mpn="C4AF series", mfr="KEMET", verify=CAND, text="left")
+p.wire((408.94, YT), rdl.p(1))
+p.wire(rdl.p(2), cdl.p(1), label="DMP_LV")
+p.wire(cdl.p(2), (408.94, YN))
 # neutral
 p.wire((116.84, YN), (472.44, YN), label="N", lab_frac=0.25)
 p.wire((472.44, YN), (472.44, l3.p(3)[1]), l3.p(3))
@@ -81,6 +93,7 @@ for xx in (139.7, 154.94):
     cy = Cv(p, "4.7n Y2", xx, YN + 10.16, "N", "PE", fp="")
     p.wire((xx, YN), cy.p(1))
     p.pwr("PE", cy.p(2), "gnd")
+p.remark("R/C dampers on VHV and VLV limit resonance of the port capacitors with the supply inductance (IEEE 519; see docs/IEEE519.md).", 30, 292)
 p.remark("Neutral N runs straight through, interrupted only by the two common-mode choke windings.  No contactors: the upstream breaker is the disconnecting means.", 30, 300)
 
 # =====================================================================================

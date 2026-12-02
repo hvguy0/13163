@@ -6,7 +6,7 @@
   (lib_symbols
 
   )
-  (text "DRAFT FOR ENGINEERING REVIEW - NOT VERIFIED - NOT FOR MANUFACTURE.\nPart numbers are candidates.  Symbols in library SST have unverified or placeholder pin numbers (see each part's Verify field)." (at 30 40 0) (effects (font (size 2 2)) (justify left bottom)) (uuid c4016098-c69c-5a61-8620-09ab91566b97))
+  (text "DRAFT FOR ENGINEERING REVIEW - NOT VERIFIED - NOT FOR MANUFACTURE.\nPart numbers are candidates.  Symbols in library SST have unverified or placeholder pin numbers (see each part's Verify field)." (at 30 40 0) (effects (font (size 2 2)) (justify left bottom)) (uuid 9bc73688-9135-5267-bd95-f1bc12ee443a))
   (sheet (at 30 60) (size 55 30) (stroke (width 0.15) (type solid)) (fill (color 0 0 0 0)) (uuid de184534-dee7-5362-9ff2-99390b8bbe5e)
     (property "Sheetname" "Main power stage (AC chopper): ports, filters, inductor, current sense" (at 30 59 0) (effects (font (size 1.5 1.5)) (justify left bottom)))
     (property "Sheetfile" "01_power_main.kicad_sch" (at 30 92 0) (effects (font (size 1.27 1.27)) (justify left top)))
