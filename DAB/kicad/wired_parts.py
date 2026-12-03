@@ -44,10 +44,13 @@ def decouple(sh, value, x, y, top, bot, fp=C0603, **kw):
     return c
 
 
-def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp):
+def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp, d_ext, s_ext):
+    """Gate driver, gate network and n_dev paralleled MOSFETs with a drain bus and a source bus.
+    The buses run to x_R + d_ext and x_R + s_ext, where the caller wires them into the power circuit.
+    Returns dict(D=(x, y) drain-bus end, S=(x, y) source-bus end, xR=right edge)."""
     vdd, com, vee = f"VDD_{sup}", f"COM_{sup}", f"VEE_{sup}"
-    sh.heading(f"Cell {tag}:  PWM {pwm},  isolated supply {sup},  {n_dev} x C3M0040120K,  drain {drain},  source {source}", ox, oy - 2)
-    ux, uy = ox + 71.12, oy + 58.42
+    sh.heading(f"{tag}:  {pwm},  isolated supply {sup},  {n_dev} x C3M0040120K", ox, oy - 2, 2.0)
+    ux, uy = ox + 71.12, oy + 50.8
     g = f"GATE_{tag}"
     u = sh.put("SST:UCC21750", "U", "UCC21750DWR", ux, uy, 0,
                {15: "+3V3", 9: "DGND", 10: pwm, 11: inm, 12: "DRV_RDY", 13: "DRV_FLT_N", 14: "DRV_EN", 16: temp,
@@ -66,25 +69,22 @@ def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp):
         sh.end(u, pin, net, 5.08)
     # ---- secondary side
     xr = u.p("AIN")[0]
-    ya, yd, yh, yl, yc, yv, ym, ye = (u.p(n)[1] for n in ("AIN", "DESAT", "OUTH", "OUTL", "CLMPI", "VDD", "COM", "VEE"))
-    # AIN: NTC and 10 nF in parallel to COM
-    nt = sh.put("Device:Thermistor_NTC", "RT", "10k NTC", xr + 12.7, ya, 90, {1: f"AIN_{tag}", 2: com}, fp="", mpn="NXFT15XH103FA2B", mfr="Murata", verify=CAND, text="above", show_value=False, text_at=(-9.0, -14.5))
+    ya, yd_, yh, yl, yc, yv, ym, ye = (u.p(n)[1] for n in ("AIN", "DESAT", "OUTH", "OUTL", "CLMPI", "VDD", "COM", "VEE"))
+    nt = sh.put("Device:Thermistor_NTC", "RT", "10k NTC", xr + 12.7, ya, 90, {1: f"AIN_{tag}", 2: com}, fp="", mpn="NXFT15XH103FA2B",
+                mfr="Murata", verify=CAND, show_value=False, text_at=(-9.0, -14.5))
     cn = Ch(sh, "10n", xr + 12.7, ya - 7.62, f"AIN_{tag}", com)
     sh.wire(u.p("AIN"), nt.p(1), label=f"AIN_{tag}", lab_frac=0.1)
     sh.wire((xr + 5.08, ya), (xr + 5.08, ya - 7.62), cn.p(1))
     sh.wire(cn.p(2), (xr + 19.05, ya - 7.62), (xr + 19.05, ya))
     sh.wire(nt.p(2), (xr + 27.94, ya))
     sh.pwr(com, (xr + 27.94, ya), "gnd", 90)
-    # DESAT: blanking capacitor up to the COM wire, 1k, two HV diodes, drain
-    r1 = Rh(sh, "1k", xr + 34.29, yd, f"DES_{tag}", f"DESA_{tag}", fp=R0805)
-    cb = shunt(sh, "Device:C", "C", "100p", xr + 22.86, ya, yd, com, f"DES_{tag}", fp=C0603, text="right")
+    r1 = Rh(sh, "1k", xr + 34.29, yd_, f"DES_{tag}", f"DESA_{tag}", fp=R0805)
+    shunt(sh, "Device:C", "C", "100p", xr + 22.86, ya, yd_, com, f"DES_{tag}", fp=C0603, text="right")
     sh.wire(u.p("DESAT"), r1.p(1), label=f"DES_{tag}", lab_frac=0.05)
-    d1 = sh.put("Device:D", "D", "STTH112", xr + 46.99, yd, 180, {2: f"DESA_{tag}", 1: f"DESB_{tag}"}, fp="Diode_SMD:D_SMA", mpn="STTH112A", mfr="STMicroelectronics", verify=CAND)
-    d2 = sh.put("Device:D", "D", "STTH112", xr + 60.96, yd, 180, {2: f"DESB_{tag}", 1: drain}, fp="Diode_SMD:D_SMA", mpn="STTH112A", mfr="STMicroelectronics", verify=CAND)
+    d1 = sh.put("Device:D", "D", "STTH112", xr + 46.99, yd_, 180, {2: f"DESA_{tag}", 1: f"DESB_{tag}"}, fp="Diode_SMD:D_SMA", mpn="STTH112A", mfr="STMicroelectronics", verify=CAND)
+    d2 = sh.put("Device:D", "D", "STTH112", xr + 60.96, yd_, 180, {2: f"DESB_{tag}", 1: drain}, fp="Diode_SMD:D_SMA", mpn="STTH112A", mfr="STMicroelectronics", verify=CAND)
     sh.wire(r1.p(2), d1.p(2), label=f"DESA_{tag}", lab_frac=0.05)
     sh.wire(d1.p(1), d2.p(2), label=f"DESB_{tag}", lab_frac=0.05)
-    sh.wire(d2.p(1), (xr + 68.58, yd))
-    sh.lab(drain, (xr + 68.58, yd), 0)
     # gate network
     xb = xr + 20.32
     ron = Rh(sh, "2R2 1W", xr + 10.16, yh, f"OH_{tag}", g, fp=R2512)
@@ -93,10 +93,10 @@ def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp):
     sh.wire(u.p("OUTL"), rof.p(1), label=f"OL_{tag}", lab_frac=0.1)
     sh.wire(ron.p(2), (xb, yh), (xb, yc), u.p("CLMPI"))
     sh.wire(rof.p(2), (xb, yl))
-    xq0 = xr + 99.06
-    pitch = 43.18
-    x_end = xq0 + (n_dev - 1) * pitch - 22.86
-    sh.wire((xb, yl), (x_end, yl), label=g, lab_frac=0.12)
+    xq0 = xr + 132.08
+    pitch = 45.72
+    x_last = xq0 + (n_dev - 1) * pitch
+    sh.wire((xb, yl), (x_last - 33.02, yl), label=g, lab_frac=0.2)
     xg = xr + 71.12
     rgs = Rv(sh, "10k", xg, yl + 6.35, g, com)
     sh.wire((xg, yl), rgs.p(1))
@@ -119,30 +119,35 @@ def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp):
     shunt(sh, "Device:C", "C", "100n", xr + 20.32, yv, ym, vdd, com, fp=C0603, text="right")
     shunt(sh, "Device:C", "C", "10u 25V", xr + 7.62, ym, ye, com, vee, fp=C1206, text="right")
     shunt(sh, "Device:C", "C", "100n", xr + 20.32, ym, ye, com, vee, fp=C0603, text="right")
-    # MOSFETs, each with its own gate and Kelvin-source resistor
+    # MOSFETs between a drain bus and a source bus, each with its own gate and Kelvin-source resistor
     yq = yl + 38.1
+    ybd, ybs = yq - 12.7, yq + 25.4
+    x_r = x_last + 12.7
     for i in range(n_dev):
         xq = xq0 + i * pitch
-        xd = xq - 22.86
         qf = sh.put("Transistor_FET:C3M0075120K", "Q", "C3M0040120K", xq, yq, 0,
-                    {1: drain, 2: source, 3: f"KS_{tag}_{i+1}", 4: f"G_{tag}_{i+1}"}, text="right", **FET)
-        rg = Rh(sh, "3R3", xd + 8.89, yq, g, f"G_{tag}_{i+1}", fp=R0805)
-        sh.wire((xd, yl), (xd, yq), rg.p(1))
+                    {1: drain, 2: source, 3: f"KS_{tag}_{i+1}", 4: f"G_{tag}_{i+1}"}, text_at=(7.0, -1.2), **FET)
+        rg = Rh(sh, "3R3", xq - 24.13, yq, g, f"G_{tag}_{i+1}", fp=R0805)
+        sh.wire((xq - 33.02, yl), (xq - 33.02, yq), rg.p(1))
         sh.wire(rg.p(2), qf.p("G"), label=f"G_{tag}_{i+1}", lab_frac=0.0)
-        rk = Rv(sh, "1R0", xq - 10.16, yq + 11.43, f"KS_{tag}_{i+1}", com, fp=R0805, text="left")
-        sh.wire(qf.p("DS"), (xq - 10.16, yq + 2.54), rk.p(1), label=f"KS_{tag}_{i+1}", lab_seg=0, lab_frac=1.0)
+        rk = Rv(sh, "1R0", xq - 7.62, yq + 8.89, f"KS_{tag}_{i+1}", com, fp=R0805, text="left")
+        sh.wire(qf.p("DS"), (xq - 7.62, yq + 2.54), rk.p(1), label=f"KS_{tag}_{i+1}", lab_seg=1, lab_frac=0.0)
         sh.pwr(com, rk.p(2), "gnd")
-        pd = qf.p("D")
-        sh.wire(pd, (pd[0], pd[1] - 5.08))
-        sh.lab(drain, (pd[0], pd[1] - 5.08), 90)
-        ps = qf.p("S")
-        sh.wire(ps, (ps[0], ps[1] + 5.08))
-        sh.lab(source, (ps[0], ps[1] + 5.08), 270)
+        pd, ps = qf.p("D"), qf.p("S")
+        sh.wire(pd, (pd[0], ybd))
+        sh.wire(ps, (ps[0], ybs))
+    xd0 = xq0 + 2.54
+    sh.wire((xd0, ybd), (x_r + d_ext, ybd), label=drain, lab_frac=0.02)
+    sh.wire((xd0, ybs), (x_r + s_ext, ybs), label=source, lab_frac=0.02)
+    # DESAT sense returns to the drain bus by label (same net, same page)
+    sh.wire(d2.p(1), (xr + 68.58, yd_))
+    sh.lab(drain, (xr + 68.58, yd_), 0, local=True)
+    return dict(D=(x_r + d_ext, ybd), S=(x_r + s_ext, ybs), xR=x_r)
 
 
 custom_symbol("Relay_SPST_power", "K", [("11", "COM"), ("A1", "COIL+")], [("14", "NO"), ("A2", "COIL-")], PLACE, width=20.32, pitch=7.62)
-MCU_L = ["EPWM1A", "EPWM1B", "EPWM2A", "EPWM2B", "EPWM3A", "EPWM3B", "EPWM4A", "EPWM4B", "TZ1", "TZ2", "GPIO_DRV_EN", "GPIO_DRV_RDY",
-         "ADC_I_L", "ADC_I_HV", "ADC_I_STAT", "ADC_V_HV", "ADC_V_LV", "ADC_V_DC", "ADC_V_NDET", "ADC_T_L1", "ADC_T_L4", "ADC_T_AMB",
+MCU_L = ["EPWM1A", "EPWM1B", "EPWM2A", "EPWM2B", "EPWM3A", "EPWM3B", "EPWM4A", "EPWM4B", "EPWM5A", "EPWM5B", "EPWM6A", "EPWM6B",
+         "TZ1", "TZ2", "GPIO_DRV_EN", "GPIO_DRV_RDY", "ADC_I_LA", "ADC_I_LB", "ADC_I_HV", "ADC_I_STAT", "ADC_V_HV", "ADC_V_LV", "ADC_V_DC", "ADC_V_NDET", "ADC_T_L1", "ADC_T_L4", "ADC_T_AMB",
          "VREFHI", "VREFLO", "X1", "X2", "~{XRS}", "VDDIO", "VDDA", "VSS", "VSSA"]
 MCU_R = ["MCAN_TX", "MCAN_RX", "SPIA_SIMO", "SPIA_SOMI", "SPIA_CLK", "SPIA_STE", "GPIO_ETH_INT", "GPIO_ETH_RST", "ECAP1_TEMP",
          "GPIO_TMUX_S0", "GPIO_TMUX_S1", "GPIO_TMUX_S2", "GPIO_TMUX_S3", "I2CA_SDA", "I2CA_SCL", "GPIO_K3_ON", "GPIO_FAN_PWM",

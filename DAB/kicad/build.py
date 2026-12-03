@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Wired, review-style KiCad project.   python3 build.py"""
 import csv
+import re
 import json
 import os
 import sys
@@ -23,24 +24,6 @@ def sheet(fname, title, paper="A1"):
     sheets.append(sh)
     return sh
 
-
-# ---------------------------------------------------------------- gate drive sheets
-t = 0
-for fname, title, defs in (
-        ("03_gatedrive_main_series", "Gate drive and MOSFETs: series switch Q1, Q2", (("Q1", "PWM_Q1", "VHV", "SRC_A", "A"), ("Q2", "PWM_Q2", "SW", "SRC_A", "A"))),
-        ("04_gatedrive_main_shunt", "Gate drive and MOSFETs: shunt switch Q3, Q4", (("Q3", "PWM_Q3", "SW", "SRC_B", "B"), ("Q4", "PWM_Q4", "N", "SRC_B", "B")))):
-    sh = sheet(fname, title, "A1")
-    k = 0
-    for name, pwm, drain, src, sup in defs:
-        for s in "AB":
-            gate_cell(sh, 30, 28 + k * 140, name + s, pwm, "DGND", sup, drain, src, 5, f"TEMP_{t}")
-            t += 1
-            k += 1
-sh = sheet("05_gatedrive_statcom", "Gate drive and MOSFETs: STATCOM bridge QA-QD", "A1")
-for k, (name, pwm, inm, drain, src, sup) in enumerate((("QA", "PWM_QA", "PWM_QB", "DCP", "ST_A", "C"), ("QB", "PWM_QB", "PWM_QA", "ST_A", "DCN", "E"),
-                                                      ("QC", "PWM_QC", "PWM_QD", "DCP", "N", "D"), ("QD", "PWM_QD", "PWM_QC", "N", "DCN", "E"))):
-    gate_cell(sh, 30, 28 + k * 140, name, pwm, inm, sup, drain, src, 3, f"TEMP_{t}")
-    t += 1
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wired_sheets.py")).read()) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wired_sheets.py")) else None
 
@@ -74,6 +57,18 @@ with open(os.path.join(OUT, "bom.csv"), "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["sheet", "reference", "value", "symbol", "footprint", "mpn", "manufacturer", "verify"])
     w.writerows(sorted(parts.values(), key=lambda r: (r[0], r[1])))
+groups = {}
+for fname, ref, value, lib_id, fp, mpn, mfr, verify in parts.values():
+    groups.setdefault((value, mpn, mfr, fp, verify), []).append(ref)
+nat = lambda r: (re.sub(r"\d+$", "", r), int(re.search(r"(\d+)$", r).group(1)) if re.search(r"(\d+)$", r) else 0)
+rows = sorted(((sorted(refs, key=nat), k) for k, refs in groups.items()), key=lambda r: nat(r[0][0]))
+for path in (os.path.join(OUT, "bom_grouped.csv"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "bom_full.csv")):
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["qty", "references", "value", "mpn (candidate, unverified)", "manufacturer", "footprint", "note"])
+        for refs, (value, mpn, mfr, fp, verify) in rows:
+            w.writerow([len(refs), " ".join(refs), value, mpn, mfr, fp, verify])
+print(f"{len(rows)} BOM lines")
 with open(os.path.join(OUT, "nets.txt"), "w") as fh:
     for n in sorted(nets):
         fh.write(f"{n}: {' '.join(nets[n])}\n")

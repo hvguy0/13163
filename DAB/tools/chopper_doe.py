@@ -7,6 +7,13 @@ Efficiency is taken the way transformer standards define it:
     eta = P_out / (P_out + P_loss)   at P_out = 35 % of the 10 kW rating,
 so the whole block may lose at most 33.2 W at 3.5 kW.
 
+Revision F: the chopper is two interleaved phases (180 degrees apart), each with
+its own inductor and half of the switches.  Interleaving does not change
+conduction loss, but it cancels most of the ripple current in the port
+capacitors, which lets the port capacitance and its damping networks shrink.
+Body-diode conduction during dead time is now modelled (adaptive dead time
+assumed), and the Ethernet controller is idled when no link is active.
+
 That budget forces three changes to the earlier chopper model, all made here:
   1. Soft switching at light load.  The inductor ripple is made larger than the
      load current so the current reverses every cycle and the switches turn on
@@ -28,7 +35,7 @@ import dab_design as dd
 import dab_cost as dc                     # 20 kW-peak spec, device table, cost model
 
 TARGET = 0.9906
-DESIGN_TO = 0.9912        # design aim. 99.20 % was the aim before the IEEE 519 damping networks (2.9 W) were added; holding it would need 16 devices per group
+DESIGN_TO = 0.9915        # design aim; keeps 5 devices per group per phase (the 40 devices already drawn)
 LOAD_FRAC = 0.35
 V_LO = 120.0
 RATIOS = (277.0, 230.0)
@@ -43,12 +50,16 @@ ESR_CAP = 3.0e-3        # ohm, C1 and C2 each
 FR_RIPPLE = 3.0         # ac/dc resistance of the inductor winding for the ripple current
 GATE_SUPPLY_EFF = 0.85
 T_RISE = 15e-9          # s, hard turn-on voltage/current overlap
+N_PH = 2                # interleaved phases
+V_SD = 4.0              # V, SiC body-diode drop at these currents (EST)
+T_BODY = 40e-9          # s per transition spent in the body diode with adaptive dead time (120e-9 with fixed 200 ns)
+dd.V_GATE_SWING = 20.0  # +15 / -5 V bipolar drive (MGJ2D121505SC)
 STANDBY = {             # W, always on
-    "controller, sensing, comms": 2.5,
-    "isolated gate supplies (quiescent)": 0.6,
+    "controller, sensing, comms (Ethernet idled)": 2.1,
+    "isolated gate supplies (quiescent, 7 off)": 0.85,
     "aux supply loss": 1.0,
 }
-P_DAMP = 2.9            # W: 10R + 4.7 uF on the HV port and 2R2 + 10 uF on the LV port (IEEE 519 resonance damping)
+P_DAMP = 2.4            # W: 10R + 4.7 uF on the HV port (IEEE 519 resonance damping); the LV port needs none after interleaving
 P_FAN = 6.0             # W, only when the block dissipates more than FAN_ON
 FAN_ON = 80.0
 
@@ -60,8 +71,9 @@ K_CU = 0.30
 
 
 def inductor(l, stacks):
+    """One phase inductor (there are N_PH of them); l is the per-phase inductance."""
     ae, ve = AE1 * stacks, VE1 * stacks
-    i_pk = math.sqrt(2) * dd.I_PEAK + math.sqrt(2) * V_LO * (1 - V_LO / max(RATIOS)) / (F_MIN * l) / 2
+    i_pk = math.sqrt(2) * dd.I_PEAK / N_PH + math.sqrt(2) * V_LO * (1 - V_LO / max(RATIOS)) / (F_MIN * l) / 2
     n = math.ceil(l * i_pk / (B_MAX * ae))
     a_cu = K_CU * WINDOW / n
     mlt = 2 * (27.5e-3 + 27.5e-3 * stacks) + math.pi * 22.8e-3
@@ -71,31 +83,51 @@ def inductor(l, stacks):
                 a_cu_mm2=a_cu * 1e6)
 
 
+_T = (np.arange(400) + 0.5) / 400
+
+
+def cap_ripple(duty, i_avg_ph, dlt):
+    """Mean-square AC current in the input and output capacitors over the line cycle, with N_PH interleaved phases."""
+    ms_in = ms_out = 0.0
+    for ia, d_ in zip(i_avg_ph[::12], dlt[::12]):
+        tot_in = np.zeros_like(_T)
+        tot_out = np.zeros_like(_T)
+        for k in range(N_PH):
+            t = (_T - k / N_PH) % 1.0
+            on = t < duty
+            il = np.where(on, ia + d_ * (t / duty - 0.5), ia + d_ * (0.5 - (t - duty) / (1 - duty)))
+            tot_in += np.where(on, il, 0.0)
+            tot_out += il
+        ms_in += np.var(tot_in)
+        ms_out += np.var(tot_out)
+    n = len(i_avg_ph[::12])
+    return ms_in / n, ms_out / n
+
+
 def losses(mod, m, ind, p_out, v_hi, f, tj):
-    """Loss breakdown at one operating point and one switching frequency."""
+    """Loss breakdown at one operating point and one switching frequency.  mod = m devices per group per phase."""
     duty = V_LO / v_hi
     v = math.sqrt(2) * v_hi * SIN                       # switched voltage
-    i_avg = math.sqrt(2) * p_out / V_LO * SIN           # inductor average current
-    dlt = (V_LO * math.sqrt(2) * SIN) * (1 - duty) / (f * ind["l"])   # peak-to-peak ripple
+    i_avg = math.sqrt(2) * p_out / V_LO * SIN / N_PH    # average current of ONE phase inductor
+    dlt = (V_LO * math.sqrt(2) * SIN) * (1 - duty) / (f * ind["l"])   # peak-to-peak ripple of one phase
     i_pk, i_val = i_avg + dlt / 2, i_avg - dlt / 2
     i2_avg, i2_rip = float(np.mean(i_avg ** 2)), float(np.mean(dlt ** 2 / 12))
     q = mod.qoss(v)
-    # turn-off of the control switch at the current peak (capacitively snubbed)
     e_off = dd.e_off(mod, v, i_pk)
-    # turn-off of the synchronous switch at a negative valley
     e_off2 = np.where(i_val < 0, dd.e_off(mod, v, np.abs(i_val)), 0.0)
-    # turn-on of the control switch at the valley
     need = q * v
     avail = 0.5 * ind["l"] * np.minimum(i_val, 0.0) ** 2
     resid = np.clip(1 - avail / np.maximum(need, 1e-12), 0, 1)
     e_on = resid * need + 0.5 * v * np.maximum(i_val, 0.0) * T_RISE
+    ms_in, ms_out = cap_ripple(duty, i_avg, dlt)
     parts = {
-        "switch conduction": 2 * mod.rds(tj) * (i2_avg + i2_rip),
-        "switching": f * float(np.mean(e_off + e_off2 + e_on)),
-        "gate drive": 2 * mod.qg * dd.V_GATE_SWING * f / GATE_SUPPLY_EFF,
-        "inductor copper": ind["rdc"] * (i2_avg + FR_RIPPLE * i2_rip),
-        "inductor core": dd.pv_core(f, ind["l"] * float(dlt.max()) / 2 / (ind["n"] * ind["ae"])) * dd.ENV_FACTOR * ind["ve"],
-        "capacitor ESR": ESR_CAP * (duty * (1 - duty) * (i2_avg + i2_rip) + i2_rip),
+        "switch conduction": N_PH * 2 * mod.rds(tj) * (i2_avg + i2_rip),
+        "switching": N_PH * f * float(np.mean(e_off + e_off2 + e_on)),
+        "body diode (dead time)": N_PH * f * T_BODY * V_SD * float(np.mean(np.abs(i_pk) + np.abs(i_val))),
+        "gate drive": N_PH * 2 * mod.qg * dd.V_GATE_SWING * f / GATE_SUPPLY_EFF,
+        "inductor copper": N_PH * ind["rdc"] * (i2_avg + FR_RIPPLE * i2_rip),
+        "inductor core": N_PH * dd.pv_core(f, ind["l"] * float(dlt.max()) / 2 / (ind["n"] * ind["ae"])) * dd.ENV_FACTOR * ind["ve"],
+        "capacitor ESR": ESR_CAP * (ms_in + ms_out),
         "fuses, EMI chokes, bus": R_PATH_LV * (p_out / V_LO) ** 2 + R_PATH_HV * (p_out / v_hi) ** 2,
         "harmonic damping networks": P_DAMP,
         "standby": sum(STANDBY.values()),
@@ -106,6 +138,7 @@ def losses(mod, m, ind, p_out, v_hi, f, tj):
         tot += P_FAN
     parts["total"] = tot
     parts["zvs_fraction"] = float(np.mean(resid < 0.02))
+    parts["cap_rms_in"], parts["cap_rms_out"] = math.sqrt(ms_in), math.sqrt(ms_out)
     return parts
 
 
@@ -133,23 +166,25 @@ def evaluate(base, m, l, stacks):
         for _ in range(10):
             pk = losses(mod, m, ind, V_LO * dd.I_PEAK, v_hi, F_MIN, tj)
             duty = V_LO / v_hi
-            p_grp = max(duty, 1 - duty) * pk["switch conduction"] / 2 + pk["switching"]
+            p_grp = (max(duty, 1 - duty) * pk["switch conduction"] / 2 + pk["switching"] + pk["body diode (dead time)"]) / N_PH
             tj = min(dd.T_SINK_CONT + dd.DT_SINK_PEAK + p_grp * (mod.rth_jc + mod.rth_cs), 400.0)
         res["pts"][str(int(v_hi))] = dict(f35=f35, p35=p35, eta35=eta, f100=f100, p100=p100,
                                           eta100=dd.P_CONT / (dd.P_CONT + p100["total"]), peak=pk, tj_pk=tj)
         worst_eta = min(worst_eta, eta)
     res["eta35"] = worst_eta
     res["tj_pk"] = max(p["tj_pk"] for p in res["pts"].values())
-    n_drv = 4 * math.ceil(m / 8)
+    n_drv = 4 * N_PH
     fixed = dict(dc.FIX_CHOP)
     # no port contactors (a transformer has none); over-voltage protection is duplicated instead
     del fixed["Contactors, fuses, surge"], fixed["Low-side crowbar"]
     fixed["Fuses, surge protection"] = (150, 55)
     fixed["Redundant low-side crowbar"] = (210, 65)
-    fixed["Inductor"] = (160 + 60 * (stacks - 2), 70 + 25 * (stacks - 2))
+    fixed["Inductors (2 phases)"] = (N_PH * (100 + 60 * (stacks - 1)), N_PH * (42 + 25 * (stacks - 1)))
+    del fixed["Inductor"]
+    fixed["Two extra isolated gate supplies"] = (30, 14)
     semis_pk = max(p["peak"]["switch conduction"] + p["peak"]["switching"] for p in res["pts"].values())
     m_sink = dd.sink_mass(max(2.0, semis_pk * dd.T_PEAK / (900 * dd.DT_SINK_PEAK)), 60.0)
-    items, n_dev = dc.bom([(mod, 4)], 0, None, m_sink, fixed)
+    items, n_dev = dc.bom([(mod, 4 * N_PH)], 0, None, m_sink, fixed)
     items["Gate drives"] = (18 * n_drv, 9 * n_drv)
     res.update(items=items, devices=n_dev, k1=sum(v[1] for v in items.values()), proto=sum(v[0] for v in items.values()))
     return res
@@ -163,10 +198,10 @@ def main():
     print(f"Cost-optimised chopper (6 x 40 mohm, 20 uH), fixed 50 kHz, with its original 25 W standby: about "
           f"{100*3500/(3500 + losses(dc.D40.par(6), 6, old['ind'], 3500, 277.0, 50e3, 50.0)['total'] - sum(STANDBY.values()) + 25):.2f} % at 35 % load\n")
     rows = []
-    for base, ms in ((dc.D40, (6, 8, 10, 12, 16, 20, 24)), (dc.D16, (3, 4, 5, 6, 8, 10))):
+    for base, ms in ((dc.D40, (3, 4, 5, 6, 8, 10)), (dc.D16, (2, 3, 4, 5))):
         for m in ms:
-            for l in (8e-6, 10e-6, 12e-6, 14e-6, 16e-6, 18e-6, 20e-6, 25e-6):
-                for stacks in (2, 3):
+            for l in (20e-6, 24e-6, 28e-6, 32e-6, 36e-6, 40e-6, 50e-6):
+                for stacks in (1, 2):
                     r = evaluate(base, m, l, stacks)
                     if r["tj_pk"] <= dd.TJ_LIMIT:
                         rows.append(r)
@@ -189,7 +224,8 @@ def main():
         return
     sel = min(cand, key=lambda r: (round(r["k1"]), -r["eta35"]))
     ind = sel["ind"]
-    print(f"\n=== Selected: {sel['m']} x {sel['base']} per group ({sel['devices']} devices), L1 = {ind['l']*1e6:.0f} uH ===")
+    print(f"\n=== Selected: 2 interleaved phases, {sel['m']} x {sel['base']} per group per phase ({sel['devices']} devices), {ind['l']*1e6:.0f} uH per phase ===")
+    print(f"  capacitor ripple current at 100 % load: input {q_['cap_rms_in']:.1f} A rms, output {q_['cap_rms_out']:.1f} A rms" if (q_ := sel["pts"]["277"]["p100"]) else "")
     print(f"  inductor: {ind['stacks']} stacked E100/60/28 sets, {ind['n']} turns, {ind['a_cu_mm2']:.0f} mm^2 litz, gap {ind['gap_mm']:.1f} mm, "
           f"Rdc {ind['rdc']*1e3:.2f} mohm, {ind['mass']:.1f} kg, {B_MAX*1e3:.0f} mT at {ind['i_pk']:.0f} A")
     for v_hi, p in sel["pts"].items():
@@ -201,7 +237,7 @@ def main():
     q = sel["pts"]["277"]["p100"]
     print("\n  Loss budget, 120 <-> 277 V            35 % load    100 % load")
     for k in p:
-        if k not in ("total", "zvs_fraction"):
+        if k not in ("total", "zvs_fraction", "fans", "cap_rms_in", "cap_rms_out"):
             print(f"    {k:36s} {p[k]:6.1f} W    {q.get(k, 0):6.1f} W")
     print(f"    {'fans':36s} {p.get('fans', 0):6.1f} W    {q.get('fans', 0):6.1f} W")
     print(f"    {'TOTAL':36s} {p['total']:6.1f} W    {q['total']:6.1f} W")
@@ -250,7 +286,7 @@ def main():
     a.set_title("Redesigned non-isolated block")
     a.grid(alpha=0.3)
     a.legend(fontsize=8)
-    keys = [k for k in p if k not in ("total", "zvs_fraction", "fans")]
+    keys = [k for k in p if k not in ("total", "zvs_fraction", "fans", "cap_rms_in", "cap_rms_out")]
     b.barh(range(len(keys)), [p[k] for k in keys])
     b.set_yticks(range(len(keys)), keys, fontsize=8)
     b.invert_yaxis()

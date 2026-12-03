@@ -1,5 +1,8 @@
 # Schematic: non-isolated single block (revision E)
 
+> **Superseded.** Revision F splits this power stage into two interleaved
+> phases; the current schematics are in `../kicad/`.
+
 Bidirectional AC chopper, 120 V to 277 V or 230 V, 10 kW continuous, 20 kW for
 10 s. This is the current design from `DESIGN_DOE.md`: ten 40 mohm devices per
 switch group, a 16 uH inductor, 50 kHz minimum with the frequency rising at

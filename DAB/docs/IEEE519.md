@@ -6,6 +6,23 @@ Compliance can only be shown by measurement at the installed point of common
 coupling. I am quoting the limits from memory of IEEE 519; check them against
 the current edition before relying on them.
 
+> **Revision F update (interleaved power stage).** With two interleaved phases
+> the port capacitors are smaller: 12.2 uF total on the 277 V port (including
+> the STATCOM filter capacitor) and 11.6 uF on the 120 V port. Re-running
+> `tools/ieee519.py` with these values gives:
+>
+> * **277 V port:** the resonance with the supply is still inside the 2nd to
+>   50th range for weak supplies, so the **10 ohm + 4.7 uF damper stays**
+>   (2.4 W). No-load amplification of background distortion is about 7 times
+>   at Isc/IL = 20, falling to about 2 times at 35 % load.
+> * **120 V port:** the resonance is now above the 50th harmonic for every
+>   supply stiffness examined, and a small damper makes it slightly worse, so
+>   the **2.2 ohm + 10 uF damper is removed**.
+>
+> Damper loss falls from 2.9 W to 2.4 W. Where the sections below quote the
+> revision E capacitor and damper values, this note takes precedence. The
+> STATCOM control requirements are unchanged.
+
 ## 1. What IEEE 519 asks for
 
 IEEE 519 is a recommended practice applied **at the point of common coupling

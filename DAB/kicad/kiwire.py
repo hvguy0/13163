@@ -304,3 +304,61 @@ class WSheet(kigen.Sheet):
             if n + (1 if p in pinset else 0) >= 3:
                 self.items.append(f"(junction (at {p[0]} {p[1]}) (diameter 0) (color 0 0 0 0) (uuid {uid()}))")
         self.segs = final
+
+
+class PartView:
+    """A placed part seen in the local coordinates of a Shifted region."""
+    def __init__(self, real, dx, dy):
+        self.real, self.dx, self.dy = real, dx, dy
+        self.ref, self.pins = real.ref, real.pins
+
+    def pin(self, key):
+        return self.real.pin(key)
+
+    def p(self, key):
+        x, y = self.real.p(key)
+        return r2(x - self.dx), r2(y - self.dy)
+
+    def out(self, key, length):
+        (pt, ang) = self.real.out(key, length)
+        return (r2(pt[0] - self.dx), r2(pt[1] - self.dy)), ang
+
+
+class Shifted:
+    """Lets layout code written for its own page be placed at an offset on a shared page."""
+    def __init__(self, sh, dx, dy):
+        self.sh, self.dx, self.dy = sh, dx, dy
+
+    def _s(self, pt):
+        return (r2(pt[0] + self.dx), r2(pt[1] + self.dy))
+
+    def put(self, lib_id, prefix, value, x, y, rot=0, nets=None, **kw):
+        return PartView(self.sh.put(lib_id, prefix, value, r2(x + self.dx), r2(y + self.dy), rot, nets, **kw), self.dx, self.dy)
+
+    def wire(self, *pts, **kw):
+        end = self.sh.wire(*[self._s(p) for p in pts], **kw)
+        return (r2(end[0] - self.dx), r2(end[1] - self.dy))
+
+    def lab(self, net, pt, ang=0, local=False):
+        self.sh.lab(net, self._s(pt), ang, local)
+
+    def pwr(self, net, pt, style=None, rot=0):
+        self.sh.pwr(net, self._s(pt), style, rot)
+
+    def term(self, net, pt, ang, kind="auto"):
+        self.sh.term(net, self._s(pt), ang, kind)
+
+    def end(self, part, key, net, length=5.08, kind="auto"):
+        (pt, ang) = part.out(key, length)
+        self.wire(part.p(key), pt)
+        self.term(net, pt, ang, kind)
+        return pt
+
+    def fanout(self, part, nets, length=5.08, label_rails=False):
+        self.sh.fanout(part.real, nets, length, label_rails)
+
+    def heading(self, text, x, y, size=2.2):
+        self.sh.heading(text, x + self.dx, y + self.dy, size)
+
+    def remark(self, text, x, y, size=1.5):
+        self.sh.remark(text, x + self.dx, y + self.dy, size)

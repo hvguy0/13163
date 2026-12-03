@@ -1,4 +1,4 @@
-# Non-isolated block: current design (revision E)
+# Non-isolated block: current design (revision F, interleaved)
 
 Bidirectional AC chopper, 120 V to 277 V or 230 V, 10 kW continuous, 20 kW for
 10 s, designed for at least 99.06 % efficiency at 35 % load, with no port
@@ -21,48 +21,55 @@ auxiliaries, which was harmless at 10 kW and is fatal here.
 
 ## 2. What changed from the cost-optimised chopper
 
-1. **Soft switching at light load.** The inductor is reduced to 16 uH so that
-   below about 40 % load its ripple current is larger than the load current.
+1. **Soft switching at light load.** Each phase inductor is sized so that
+   below about 40 % load its ripple current is larger than its load current.
    The current then reverses every switching cycle and the switches turn on at
    zero voltage. The controller raises the frequency above 50 kHz as load
-   falls (60 kHz at 35 % load, about 110 kHz at 10 %) to hold that condition
-   with the least ripple, and returns to 50 kHz, hard-switched, above about
-   half load. The frequency never goes below 50 kHz.
-2. **Every milliohm is counted.** Fuses, both windings of both EMI chokes,
+   falls (60 kHz at 35 % load, about 105 kHz at 10 %) and returns to 50 kHz,
+   hard-switched, above about half load. The frequency never goes below
+   50 kHz.
+2. **Two interleaved phases (revision F).** The power stage is split into two
+   identical phases switching 180 degrees apart, each with its own inductor
+   and current sensor. The silicon is unchanged in total (40 devices). What
+   interleaving buys: the ripple current in the port capacitors falls sharply
+   (output 2.9 A rms at full load), so capacitor loss drops from 2.2 W to
+   0.4 W at 35 % load, the low-voltage port capacitance can be halved, and the
+   120 V port no longer needs a resonance damper. Each inductor is smaller
+   and the two together use less ferrite than the single one did.
+3. **Every milliohm is counted.** Fuses, both windings of both EMI chokes,
    busbars and capacitor ESR are in the model with explicit resistance
    targets.
-3. **Standby is budgeted item by item** and held to 4.1 W: 2.5 W for
-   controller, sensing and communications, 0.6 W for the gate supplies, 1.0 W
-   of auxiliary-supply loss. Fans stay off below 80 W of dissipation.
-4. **No port contactors.** A transformer has none, and here they did nothing
-   that the fuses and crowbar do not. Removing them saves 1.4 W of coil power
-   and about 0.5 mohm in each current path. The low-side over-voltage
-   protection is duplicated instead: two crowbar devices, each with its own
-   hardware trip.
-5. **More silicon**: 10 devices per group instead of 6.
+4. **Standby is budgeted item by item** and held to 4.0 W: 2.1 W for
+   controller, sensing and communications with the Ethernet controller
+   powered down whenever no link is in use, 0.85 W for the seven isolated
+   gate supplies, 1.0 W of auxiliary-supply loss. Fans stay off below 80 W of
+   dissipation.
+5. **No port contactors.** The low-side over-voltage protection is duplicated
+   instead: two crowbar devices, each with its own hardware trip.
+6. **Bipolar gate drive kept** (+15 V / -5 V), with adaptive dead time. The
+   model now includes the body-diode conduction loss during dead time.
 
 ## 3. Selected design
 
 | Item | Value |
 |---|---|
-| Topology | Bidirectional AC chopper, see `SCHEMATIC_NONISO.md` |
-| Switches | 4 groups of 10 x 1200 V 40 mohm SiC (40 devices); each group is two sets of 5 with a driver each |
-| Inductor L1 | 16 uH on 3 stacked E100/60/28 ferrite sets, 8 turns of 80 mm^2 litz, 11 mm total gap, 0.58 mohm, 4.6 kg |
-| Switching frequency | 50 kHz minimum, raised automatically at light load |
-| Standby | 4.1 W |
-| Path resistance targets | 2.5 mohm total on the 120 V side, 5.5 mohm on the high side, 3 mohm ESR per capacitor bank |
+| Topology | Two-phase interleaved bidirectional AC chopper; see `../kicad/` |
+| Switches | 8 groups of 5 x 1200 V 40 mohm SiC TO-247-4 (40 devices), one driver per group |
+| Inductors | 2 x 32 uH, each on 2 stacked E100/60/28 ferrite sets, 11 turns of 58 mm^2 litz, 7 mm total gap, 0.89 mohm, 3.3 kg |
+| Switching frequency | 50 kHz minimum per phase, raised automatically at light load |
+| Standby | 4.0 W |
+| Path resistance targets | 2.5 mohm total on the 120 V side, 5.5 mohm on the high side |
 | Protection | Fuse and MOV on each port, two independent crowbars on the 120 V side, desaturation detection on every driver, neutral-loss detection |
 
 | | 120 V to 277 V | 120 V to 230 V |
 |---|---|---|
-| **Efficiency at 35 % load** | **99.13 %** (30.8 W, 60 kHz) | **99.14 %** (30.2 W, 50 kHz) |
-| Efficiency at 100 % load | 98.50 % (152 W) | 98.53 % (149 W) |
-| 20 kW for 10 s | 503 W, junction 91 C | 505 W, junction 90 C |
+| **Efficiency at 35 % load** | **99.16 %** (29.6 W, 60 kHz) | **99.19 %** (28.6 W, 50 kHz) |
+| Efficiency at 100 % load | 98.56 % (146 W) | 98.59 % (143 W) |
+| 20 kW for 10 s | 482 W, junction 92 C | 482 W, junction 90 C |
 
-These figures include 2.9 W for the resonance dampers added for IEEE 519 (see
-`IEEE519.md`). Before the dampers this hardware gave 99.21 %; it now gives
-99.13 %, which leaves about 2.4 W of margin to 99.06 %. Restoring a 99.20 %
-aim needs 16 devices per group, about $185 more per block at volume.
+These figures include 2.4 W for the high-voltage port resonance damper (see
+`IEEE519.md`). Margin to 99.06 % is about 3.6 W. The single-phase revision E
+gave 99.13 %.
 
 ![Efficiency against load and loss breakdown](img/doe_efficiency.png)
 
@@ -70,26 +77,27 @@ Efficiency against load, 120 V to 277 V:
 
 | Load | 10 % | 20 % | 35 % | 50 % | 75 % | 100 % |
 |---|---|---|---|---|---|---|
-| Efficiency | 98.4 % | 99.0 % | 99.13 % | 98.9 % | 98.7 % | 98.50 % |
-| Loss | 16 W | 20 W | 31 W | 56 W | 102 W | 152 W |
+| Efficiency | 98.4 % | 99.0 % | 99.16 % | 98.9 % | 98.7 % | 98.56 % |
+| Loss | 16 W | 19 W | 30 W | 53 W | 98 W | 146 W |
 
 The step down between 35 % and 50 % is where soft switching is lost.
 
-## 4. Where the 30.8 W goes (35 % load, 120 V to 277 V)
+## 4. Where the 29.6 W goes (35 % load, 120 V to 277 V)
 
 | Item | 35 % load | 100 % load |
 |---|---|---|
 | Switch conduction | 11.6 W | 78.9 W |
-| Standby | 4.1 W | 4.1 W |
-| Harmonic damping networks | 2.9 W | 2.9 W |
+| Standby | 4.0 W | 4.0 W |
 | Fuses, EMI chokes, busbars | 3.0 W | 24.5 W |
-| Gate drive | 2.7 W | 2.2 W |
-| Capacitor ESR | 2.2 W | 7.4 W |
+| Gate drive | 2.8 W | 2.3 W |
+| Harmonic damping network | 2.4 W | 2.4 W |
 | Switching | 2.0 W | 19.8 W |
-| Inductor copper | 1.2 W | 5.1 W |
-| Inductor core | 1.2 W | 1.5 W |
+| Inductor core | 2.0 W | 2.4 W |
+| Inductor copper | 0.9 W | 3.9 W |
+| Body diode during dead time | 0.6 W | 1.2 W |
+| Capacitor ESR | 0.4 W | 1.0 W |
 | Fans | 0 | 6.0 W |
-| **Total** | **30.8 W** | **152.4 W** |
+| **Total** | **29.6 W** | **146.4 W** |
 
 ## 5. How firm the result is
 
@@ -97,17 +105,16 @@ Each line changes one assumption and shows the 35 % efficiency that results:
 
 | If this turns out worse | Efficiency at 35 % load |
 |---|---|
-| As designed | 99.13 % |
-| Standby 3 W higher | 99.04 % |
-| On-resistance 20 % higher | 99.06 % |
-| Switching loss doubled | 99.07 % |
-| Path resistance 50 % higher | 99.09 % |
-| Inductor loss 50 % higher | 99.09 % |
-| All five together | about 98.85 % |
+| As designed | 99.16 % |
+| Standby 3 W higher | 99.08 % |
+| On-resistance 20 % higher | 99.10 % |
+| Switching loss doubled | 99.11 % |
+| Path resistance 50 % higher | 99.12 % |
+| Inductor loss 50 % higher | 99.12 % |
 
-With the dampers included the margin is thin: one of these cases falls below 99.06 % and another only just meets it.
-99.06 % is achievable but has to be proven on hardware, with standby power and
-the passive path as the items to watch.
+Every single case now stays above 99.06 %; all five together would not.
+99.06 % still has to be proven on hardware, with standby power and the
+passive path as the items to watch.
 
 ## 6. Cost
 
@@ -115,7 +122,8 @@ the passive path as the items to watch.
 |---|---|---|
 | SiC switches | $480 | $260 |
 | Gate drives | $144 | $72 |
-| Inductor | $220 | $95 |
+| Inductors (2 phases) | $320 | $134 |
+| Two extra isolated gate supplies | $30 | $14 |
 | Heatsink and fans | $84 | $37 |
 | Port capacitors, snubber | $60 | $25 |
 | Fuses, surge protection | $150 | $55 |
@@ -124,22 +132,18 @@ the passive path as the items to watch.
 | Sensing, control, aux supply | $550 | $190 |
 | PCBs, busbars, enclosure | $400 | $180 |
 | Assembly and test | $400 | $158 |
-| **Total** | **$3,078** | **$1,297** |
+| **Total** | **$3,208** | **$1,350** |
 
-Manufactured cost (parts, assembly, test); not a selling price. That is $129
-more than the cost-optimised chopper ($1,168) at volume, about 11 %, and $117
-less than the same efficiency design with contactors. The model does not yet
-price the lower-resistance chokes and low-power controller that the targets
-imply; allow perhaps $50 more.
+Manufactured cost (parts, assembly, test); not a selling price, and it does
+not include the STATCOM. Interleaving adds about $53 at volume over revision
+E ($1,297), almost all of it the second inductor. The heatsink line predates
+the mechanical concept in `MECHANICAL.md` and is probably low by $30 to $60.
 
 | Configuration | Continuous / peak | 1000-unit cost |
 |---|---|---|
-| One block | 10 / 20 kW | $1,297 |
-| Three-phase bank | 30 / 60 kW | $3,891 |
-| Three-phase, 5 in parallel | 150 / 300 kW | $19,455 |
-
-A design using six 16 mohm devices per group reaches 99.29 % with 24 devices
-for about $1,581, if fewer parts matter more than cost.
+| One block | 10 / 20 kW | $1,350 |
+| Three-phase bank | 30 / 60 kW | $4,050 |
+| Three-phase, 5 in parallel | 150 / 300 kW | $20,250 |
 
 ## 7. Behaviour that differs from a transformer
 
@@ -152,7 +156,8 @@ for about $1,581, if fewer parts matter more than cost.
 * **Fault current is limited** to about 167 A on the 120 V side, twice rated
   current. Downstream protection must be chosen for that.
 * **Emissions.** The switching frequency moves between 50 and about 110 kHz
-  with load, so the EMI filter must cover that range.
+  with load, so the EMI filter must cover that range. With two phases the
+  ripple seen at the ports is at twice the switching frequency.
 
 ## 8. Isolated block
 
@@ -171,7 +176,7 @@ the same reasoning for removing them applies.
    voltage zero crossing the energy is too small. The model accounts for the
    residual loss but it has not been simulated at circuit level.
 4. Variable-frequency control, zero-crossing commutation and current sharing
-   among ten paralleled devices are not simulated.
+   among five paralleled devices and between the two phases are not simulated.
 5. The inductor's ripple-current loss uses an assumed AC resistance factor of
-   3; with an 11 mm gap, fringing loss needs a proper design.
+   3; with a 7 mm gap, fringing loss needs a proper design.
 6. Crowbar and fuse coordination is not calculated.

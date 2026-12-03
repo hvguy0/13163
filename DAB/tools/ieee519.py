@@ -19,6 +19,8 @@ S = 10e3
 V_HV, V_LV = 277.0, 120.0
 I_L = S / V_HV                      # rated (maximum demand) current at the high-voltage PCC, A rms
 H = np.arange(2, 51)
+# Port capacitance, revision F (interleaved): HV = 2 x 2.2 uF + 2 x 0.47 uF + 2.2 uF X2 + 4.7 uF STATCOM filter; LV = 2 x 4.7 uF + 2.2 uF X2
+C_HV, C_LV = 5.34e-6 + 2.2e-6 + 4.7e-6, 9.4e-6 + 2.2e-6
 
 # IEEE 519 current limits for systems 120 V - 69 kV, as % of I_L (odd harmonics; even are 25 % of these).
 LIMITS = {  # Isc/IL upper bound: (h<11, 11-16, 17-22, 23-34, 35-50, TDD)
@@ -79,7 +81,7 @@ def z_par(*zs):
 def resonance(ratio, side, load_frac, damper):
     """Impedance seen by a harmonic current source at the port (ohms) and voltage amplification of
     background harmonics, versus harmonic order.  ratio = Isc/IL at that port."""
-    v, c_main = (V_HV, 10e-6 + 1e-6 + 2.2e-6 + 4.7e-6) if side == "HV" else (V_LV, 20e-6 + 2.2e-6)
+    v, c_main = (V_HV, C_HV) if side == "HV" else (V_LV, C_LV)
     i_l = S / v
     xs = v / (ratio * i_l)
     ls, rs = xs / (2 * math.pi * F1), xs / 5.0                  # X/R = 5
@@ -137,8 +139,8 @@ def main():
     print(f"Chopper voltage distortion added on the load side: {thd1:.2f} % at PF 1, {thd6:.2f} % at PF 0.6 (limit 8 % THD, 5 % individual)\n")
 
     print("=== B. Resonance of the port capacitors with the supply ===")
-    options = {"HV": [("as drawn (2R2 + 1 uF)", (2.2, 1e-6)), ("10R + 4.7 uF", (10.0, 4.7e-6)), ("6R8 + 18 uF", (6.8, 18e-6))],
-               "LV": [("none", None), ("2R2 + 10 uF", (2.2, 10e-6)), ("1R5 + 22 uF", (1.5, 22e-6))]}
+    options = {"HV": [("none", None), ("10R + 2.2 uF", (10.0, 2.2e-6)), ("10R + 4.7 uF (fitted)", (10.0, 4.7e-6))],
+               "LV": [("none (fitted)", None), ("2R2 + 4.7 uF", (2.2, 4.7e-6)), ("2R2 + 10 uF", (2.2, 10e-6))]}
     for side in ("HV", "LV"):
         print(f"-- {side} port --")
         print("damper                | loss W | Isc/IL | resonance (order) | background amplification: no load / 35 % / 100 %")
@@ -150,7 +152,7 @@ def main():
                     r, ls = resonance(ratio, side, lf, dmp)
                     hpk = max(r, key=lambda h: r[h][1])
                     amps.append((r[hpk][1], hpk))
-                c = (17.9e-6 if side == "HV" else 22.2e-6)
+                c = (C_HV if side == "HV" else C_LV)
                 f0 = 1 / (2 * math.pi * math.sqrt(ls * c)) / F1
                 inr = "in range" if f0 <= 50 else "above 50th"
                 print(f"{name:21s} | {loss:5.1f}  | {ratio:5d}  | {f0:5.1f} ({inr:10s}) | x{amps[0][0]:5.1f} at h{amps[0][1]:<2d} / x{amps[1][0]:4.1f} / x{amps[2][0]:4.1f}")

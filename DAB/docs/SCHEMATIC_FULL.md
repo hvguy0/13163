@@ -1,5 +1,9 @@
 # Full schematic set: 10 kVA non-isolated unit with STATCOM
 
+> **Superseded.** These sheets show revision E (single phase). The current
+> design is revision F, two interleaved phases: see `../kicad/` for the wired
+> schematics and `bom_full.csv` (now generated from the KiCad project).
+
 Six sheets, a bill of materials (`bom_full.csv`), the controller pin plan and
 the isolation map.
 

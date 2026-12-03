@@ -3,20 +3,20 @@
  "budget_W": 33.212194629516965,
  "selected": {
   "base": "40 mOhm TO-247-4",
-  "m": 10,
-  "l": 1.6e-05,
-  "stacks": 3,
+  "m": 5,
+  "l": 3.2e-05,
+  "stacks": 2,
   "ind": {
-   "l": 1.6e-05,
-   "stacks": 3,
-   "n": 8,
-   "ae": 0.0022140000000000003,
-   "ve": 0.000606,
-   "rdc": 0.0005796299771206368,
-   "i_pk": 295.81910045668263,
-   "gap_mm": 11.128777816076486,
-   "mass": 4.613785989840048,
-   "a_cu_mm2": 80.1135
+   "l": 3.2e-05,
+   "stacks": 2,
+   "n": 11,
+   "ae": 0.001476,
+   "ve": 0.000404,
+   "rdc": 0.0008891873102727988,
+   "i_pk": 147.90955022834132,
+   "gap_mm": 7.013448519506535,
+   "mass": 3.3182465274400483,
+   "a_cu_mm2": 58.26436363636364
   },
   "pts": {
    "277": {
@@ -24,103 +24,121 @@
     "p35": {
      "switch conduction": 11.579934259093914,
      "switching": 1.9589750186068196,
-     "gate drive": 2.655529411764706,
-     "inductor copper": 1.223849636035547,
-     "inductor core": 1.1922362415183176,
-     "capacitor ESR": 2.1957304859839524,
+     "body diode (dead time)": 0.6140469043414296,
+     "gate drive": 2.795294117647059,
+     "inductor copper": 0.9387295421215777,
+     "inductor core": 1.9759341090067675,
+     "capacitor ESR": 0.36209396589860604,
      "fuses, EMI chokes, bus": 3.004826533246158,
-     "harmonic damping networks": 2.9,
-     "standby": 4.1,
-     "total": 30.811081586249415,
-     "zvs_fraction": 0.8328690807799443
+     "harmonic damping networks": 2.4,
+     "standby": 3.95,
+     "total": 29.57983444996233,
+     "zvs_fraction": 0.8328690807799443,
+     "cap_rms_in": 10.718707519225578,
+     "cap_rms_out": 2.4098335523777847
     },
-    "eta35": 0.9912736533124261,
+    "eta35": 0.9916194459858217,
     "f100": 50000.0,
     "p100": {
      "switch conduction": 78.85653020537393,
      "switching": 19.8232791597273,
-     "gate drive": 2.2129411764705886,
-     "inductor copper": 5.086739361382531,
-     "inductor core": 1.468387260735925,
-     "capacitor ESR": 7.3866359324381605,
+     "body diode (dead time)": 1.2037579087231138,
+     "gate drive": 2.3294117647058825,
+     "inductor copper": 3.9016823398914147,
+     "inductor core": 2.4336086865000315,
+     "capacitor ESR": 1.0217390867087355,
      "fuses, EMI chokes, bus": 24.529196189764555,
-     "harmonic damping networks": 2.9,
-     "standby": 4.1,
+     "harmonic damping networks": 2.4,
+     "standby": 3.95,
      "fans": 6.0,
-     "total": 152.36370928589298,
-     "zvs_fraction": 0.0
+     "total": 146.44920534139496,
+     "zvs_fraction": 0.0,
+     "cap_rms_in": 18.226826021261623,
+     "cap_rms_out": 2.8918002628533417
     },
-    "eta100": 0.9849922920761267,
+    "eta100": 0.9855664575480949,
     "peak": {
-     "switch conduction": 310.82396172220757,
+     "switch conduction": 311.1074541696624,
      "switching": 37.226877922427626,
-     "gate drive": 2.2129411764705886,
-     "inductor copper": 17.19600072184152,
-     "inductor core": 1.468387260735925,
-     "capacitor ESR": 22.77560156850398,
+     "body diode (dead time)": 2.4075158174462277,
+     "gate drive": 2.3294117647058825,
+     "inductor copper": 13.189850622685277,
+     "inductor core": 2.4336086865000315,
+     "capacitor ESR": 2.8453272238893264,
      "fuses, EMI chokes, bus": 98.11678475905822,
-     "harmonic damping networks": 2.9,
-     "standby": 4.1,
+     "harmonic damping networks": 2.4,
+     "standby": 3.95,
      "fans": 6.0,
-     "total": 502.82055513124544,
-     "zvs_fraction": 0.0
+     "total": 482.00683096637493,
+     "zvs_fraction": 0.0,
+     "cap_rms_in": 30.660722418150392,
+     "cap_rms_out": 2.8918002628533417
     },
-    "tj_pk": 91.40342556806218
+    "tj_pk": 91.62982043993496
    },
    "230": {
     "f35": 50000.0,
     "p35": {
      "switch conduction": 11.676518869365125,
      "switching": 1.5033607740660637,
-     "gate drive": 2.2129411764705886,
-     "inductor copper": 1.2423056806866597,
-     "inductor core": 0.960401926468002,
-     "capacitor ESR": 2.2507408927666144,
+     "body diode (dead time)": 0.5181392737547316,
+     "gate drive": 2.3294117647058825,
+     "inductor copper": 0.9528858843997325,
+     "inductor core": 1.5917071288213973,
+     "capacitor ESR": 0.2871472618384262,
      "fuses, EMI chokes, bus": 3.4003656007141356,
-     "harmonic damping networks": 2.9,
-     "standby": 4.1,
-     "total": 30.24663492053719,
-     "zvs_fraction": 0.9387186629526463
+     "harmonic damping networks": 2.4,
+     "standby": 3.95,
+     "total": 28.609536557665496,
+     "zvs_fraction": 0.9387186629526463,
+     "cap_rms_in": 9.745326425450608,
+     "cap_rms_out": 0.8627669485765849
     },
-    "eta35": 0.9914321468020554,
+    "eta35": 0.9918921217376815,
     "f100": 50000.0,
     "p100": {
      "switch conduction": 77.0440021904998,
      "switching": 16.200545181934363,
-     "gate drive": 2.2129411764705886,
-     "inductor copper": 4.784264628620915,
-     "inductor core": 0.960401926468002,
-     "capacitor ESR": 6.825120470568851,
+     "body diode (dead time)": 1.2037579087231138,
+     "gate drive": 2.3294117647058825,
+     "inductor copper": 3.6696751071169373,
+     "inductor core": 1.5917071288213973,
+     "capacitor ESR": 0.4837390925746697,
      "fuses, EMI chokes, bus": 27.758086536441922,
-     "harmonic damping networks": 2.9,
-     "standby": 4.1,
+     "harmonic damping networks": 2.4,
+     "standby": 3.95,
      "fans": 6.0,
-     "total": 148.78536211100445,
-     "zvs_fraction": 0.0
+     "total": 142.63092491081807,
+     "zvs_fraction": 0.0,
+     "cap_rms_in": 12.6689382895332,
+     "cap_rms_out": 0.862766948576585
     },
-    "eta100": 0.9853395892412433,
+    "eta100": 0.9859374824967249,
     "peak": {
-     "switch conduction": 307.30677865763033,
+     "switch conduction": 307.5877404172084,
      "switching": 30.864417094092417,
-     "gate drive": 2.2129411764705886,
-     "inductor copper": 16.893525989079908,
-     "inductor core": 0.960401926468002,
-     "capacitor ESR": 22.464025010063672,
+     "body diode (dead time)": 2.4075158174462277,
+     "gate drive": 2.3294117647058825,
+     "inductor copper": 12.957843389910801,
+     "inductor core": 1.5917071288213973,
+     "capacitor ESR": 1.1555044691881209,
      "fuses, EMI chokes, bus": 111.03234614576769,
-     "harmonic damping networks": 2.9,
-     "standby": 4.1,
+     "harmonic damping networks": 2.4,
+     "standby": 3.95,
      "fans": 6.0,
-     "total": 504.7344359995726,
-     "zvs_fraction": 0.0
+     "total": 482.27648622714094,
+     "zvs_fraction": 0.0,
+     "cap_rms_in": 19.606728171433502,
+     "cap_rms_out": 0.8627669485765852
     },
-    "tj_pk": 90.10385765760876
+    "tj_pk": 90.32961138485418
    }
   },
-  "eta35": 0.9912736533124261,
-  "tj_pk": 91.40342556806218,
+  "eta35": 0.9916194459858217,
+  "tj_pk": 91.62982043993496,
   "devices": 40,
-  "k1": 1297.0,
-  "proto": 3078.0
+  "k1": 1350.0,
+  "proto": 3208.0
  },
  "items": {
   "SiC switches": [
@@ -134,10 +152,6 @@
   "Heatsink and fans": [
    84.0,
    37.0
-  ],
-  "Inductor": [
-   220,
-   95
   ],
   "Port capacitors, snubber": [
    60,
@@ -163,6 +177,14 @@
    210,
    65
   ],
+  "Inductors (2 phases)": [
+   320,
+   134
+  ],
+  "Two extra isolated gate supplies": [
+   30,
+   14
+  ],
   "Assembly and test": [
    400.0,
    158.0
@@ -171,39 +193,39 @@
  "curve": [
   [
    0.1,
-   0.98427009586465,
-   110000.0,
-   15.981288267761352
+   0.9841904503768649,
+   105000.0,
+   16.063506425083993
   ],
   [
    0.2,
-   0.9903479764176752,
-   95000.0,
-   19.492186205577006
+   0.9904425859220839,
+   90000.0,
+   19.299279360081883
   ],
   [
    0.35,
-   0.9912736533124261,
+   0.9916194459858217,
    60000.0,
-   30.811081586249415
+   29.57983444996233
   ],
   [
    0.5,
-   0.9889662965056584,
+   0.9894374230905818,
    50000.0,
-   55.784021828283215
+   53.37667983299595
   ],
   [
    0.75,
-   0.9865893747329564,
+   0.9870861211046992,
    50000.0,
-   101.94686064813075
+   98.12121723113842
   ],
   [
    1.0,
-   0.9849922920761267,
+   0.9855664575480949,
    50000.0,
-   152.36370928589298
+   146.44920534139496
   ]
  ]
 }
