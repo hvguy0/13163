@@ -57,7 +57,43 @@ if "--import-only" not in sys.argv:
     except subprocess.TimeoutExpired:
         print("router stopped at the time limit")
 assert os.path.exists(ses), "no session file written (see route.log)"
-assert pcbnew.ImportSpecctraSES(board, ses), "SES import failed"
+
+
+def import_ses(board, path):
+    """Read wires and vias from a Specctra session file (pcbnew's own importer only works inside the editor)."""
+    import re
+    txt = open(path).read()
+    unit = 1e-3 / float(re.search(r"\(resolution um (\d+)\)", txt).group(1))        # file units to mm
+    layers = [board.GetLayerID(n) for n in ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu")]
+    for t in list(board.GetTracks()):
+        board.Remove(t)
+    body = txt[txt.index("(network_out"):]
+    for chunk in re.split(r"\(net ", body)[1:]:
+        name = chunk.split(None, 1)[0].strip('"')
+        net = board.FindNet(name)
+        assert net, name
+        for layer, width, pts in re.findall(r"\(path L(\d)\S* (\d+)([\s\d.-]+)\)", chunk):
+            v = [float(x) * unit for x in pts.split()]
+            xy = list(zip(v[0::2], v[1::2]))
+            for (x0, y0), (x1, y1) in zip(xy, xy[1:]):
+                t = pcbnew.PCB_TRACK(board)
+                t.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x0), pcbnew.FromMM(-y0)))
+                t.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x1), pcbnew.FromMM(-y1)))
+                t.SetWidth(pcbnew.FromMM(float(width) * unit))
+                t.SetLayer(layers[int(layer) - 1])
+                t.SetNet(net)
+                board.Add(t)
+        for dia, drill, x, y in re.findall(r'\(via "?Via\[0-5\]_(\d+):(\d+)_um"? (-?[\d.]+) (-?[\d.]+)', chunk):
+            t = pcbnew.PCB_VIA(board)
+            t.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(float(x) * unit), pcbnew.FromMM(-float(y) * unit)))
+            t.SetWidth(pcbnew.FromMM(int(dia) / 1000))
+            t.SetDrill(pcbnew.FromMM(int(drill) / 1000))
+            t.SetLayerPair(layers[0], layers[-1])
+            t.SetNet(net)
+            board.Add(t)
+
+
+import_ses(board, ses)
 pcbnew.SaveBoard(PCB, board)
 board = pcbnew.LoadBoard(PCB)
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
