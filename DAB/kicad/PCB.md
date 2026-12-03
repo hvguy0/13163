@@ -18,12 +18,12 @@ and it is not ready for fabrication.**
 
 | Item | State |
 |---|---|
-| Outline | 410 x 400 mm, 2.0 mm, 6 copper layers |
+| Outline | 359 x 383 mm, 2.0 mm, 6 copper layers (computed from the placement) |
 | Footprints | All 710 on-board parts placed, none overlapping, every pad carrying its schematic net |
 | Power devices | 52 TO-247-4 at the exact positions of the heatsink model; lead holes in five straight rows |
-| Holes | 15 clamp-screw access holes (6.5 mm), 18 M3 standoff holes, matched to `docs/mech/heatsink_drill.csv` |
-| Board terminals | 16 bolted M6 pads on the board edges for the chassis-mounted parts |
-| Power planes | 17 filled zones: VHV, N, VLV, both switch nodes, both common-source nodes per phase, STATCOM DC+ / DC- / leg A, logic ground |
+| Holes | 15 clamp-screw access holes (6.5 mm), 11 M3 standoff holes matched to `docs/mech/heatsink_drill.csv`, 8 more M3 holes off the heatsink |
+| Board terminals | 16 bolted M6 pads for the chassis-mounted parts, each placed with its own circuit |
+| Power planes | 23 filled zones, including pours for the six high-current links between terminals, sensors and filters: VHV, N, VLV, both switch nodes, both common-source nodes per phase, STATCOM DC+ / DC- / leg A, logic ground |
 | Signal routing | **Not done: 1,343 connections remain as ratsnest** |
 | Design-rule check | **Not run** (KiCad 7's command-line tool has none; run it in the PCB editor) |
 
@@ -46,18 +46,26 @@ commutation loop closes vertically through the board, not around it.
 
 * The power devices, their gate resistors and their Kelvin-source resistors
   are placed by rule: each resistor sits within 4 mm of its lead.
-* Each gate-drive cell (driver, desaturation network, decoupling, NTC) is
-  packed on the top side just beyond its own row of leads. The device bodies
-  are under the board, so that area is free.
-* The seven isolated gate supplies stand in the 50 mm gap between the two
-  phases, beside the clamp-screw access holes.
+* Everything else is placed by a gap-filling packer (`pack()` in
+  `pcb_build.py`). It takes one connected circuit group at a time, puts the
+  largest part first and every other part in the free spot nearest the
+  group's centre, with 0.3 mm between footprint outlines. Small parts fill the
+  holes beside large ones, and there is no reserved space between groups.
+* Each gate-drive cell sits on the top side just beyond its own row of leads
+  (the device bodies are under the board). The six isolated supplies of the
+  chopper and STATCOM high side stand in the gap between the two phases.
 * Port capacitors, current sensors and port terminals are along the bottom
   edge; the STATCOM DC link, filter and relay along the top edge; controller,
   sensing, auxiliary supply and crowbar in a strip on the right, off the
-  heatsink.
-* Everything except the power devices is packed automatically, grouped by
-  circuit connectivity. It is tidy and legal but not optimised. A layout
-  engineer should treat it as a floor plan.
+  heatsink. In that strip the groups that touch primary-side nets are placed
+  first, nearest the power area, and the SELV groups beyond them.
+* The board outline is then drawn 1.5 mm outside the parts.
+
+The first version of this placement used fixed regions and row-by-row packing
+and came to 410 x 400 mm. The current one is 359 x 383 mm, 16 % less area, with
+the heatsink section (300 x 250 mm, fixed by the 52 devices) unchanged. What is
+left to recover by hand is mostly the band above the DC-link capacitors and
+the lower end of the right-hand strip.
 
 ## What has to happen before fabrication
 
@@ -72,9 +80,10 @@ commutation loop closes vertically through the board, not around it.
    voltage-sense amplifiers are packed with the controller, so their
    high-voltage sides sit in the SELV strip. They need to move to the edge of
    the power area.
-4. **High-current nets without planes.** The nets between terminals, current
-   sensors and filter parts (HV_CM, IL_SA, IL_SB, ST_K, ST_L, LV_CM and
-   similar) carry up to 83 A and need pours, not tracks.
+4. **High-current links.** The nets between terminals, current sensors and
+   filter parts (HV_CM, IL_SA, IL_SB, ST_F, ST_K, ST_L) now have pours on layer
+   2, drawn as simple rectangles round their pads. They need shaping and a
+   current-density check.
 5. **Placeholder footprints** in `sst10kva/sst.pretty`: the M6 terminal, DC-link
    capacitor, pulse transformer, relay and the microcontroller. The
    microcontroller's pad names are provisional (taken in order from the
@@ -84,11 +93,10 @@ commutation loop closes vertically through the board, not around it.
 6. **TO-247-4 pin order** (drain, source, Kelvin source, gate) and lead
    pitch are from memory and the KiCad library; check against the device
    drawing, because the lead-forming and the mirror sense depend on it.
-7. **Board size.** 410 x 400 mm is larger than the 320 x 270 mm guessed in the
+7. **Board size.** 359 x 383 mm is larger than the 320 x 270 mm guessed in the
    mechanical concept, because the film capacitors, terminals and the control
-   strip sit outside the heatsink footprint. Hand placement should recover
-   some of it. Check the size against the fabricator's limit for 6-layer 2 oz
-   boards.
+   strip sit outside the heatsink footprint. Check the size against the
+   fabricator's limit for 6-layer 2 oz boards.
 8. Loop-inductance extraction and a thermal check of the planes.
 
 ## Regenerating

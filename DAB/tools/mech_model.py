@@ -64,7 +64,7 @@ for row, y in ROW_Y.items():
     for x in xs:
         holes.append((f"clamp_{row}", x, y - 2.0, "M4 x 8 deep"))
 for x in (8.0, HS_W - 8.0):
-    for y in (8.0, 91.0, 182.0):
+    for y in (8.0, 133.0, 182.0):
         holes.append(("pcb_standoff", x, y, "M3 x 6 deep"))
         box("standoff", "#d9d9d9", x - 3, y - 3, 0, 6, 6, PCB_Z)
 for x, y in ((150.0, 49.0), (150.0, 133.0), (150.0, 182.0), (8.0, 242.0), (292.0, 242.0)):
@@ -79,6 +79,8 @@ top_parts = []
 if os.path.exists(ENV):
     for row in csv.DictReader(open(ENV)):
         v = [float(row[k]) for k in ("x0_mm", "y0_mm", "dx_mm", "dy_mm", "height_mm")]
+        if row["ref"] == "HOLE":
+            continue
         if row["ref"] == "BOARD":
             PX0, PY0, PCB_W, PCB_L = v[0], v[1], v[2], v[3]
         else:

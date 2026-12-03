@@ -90,7 +90,7 @@ heatsink as a part you supply, with JLCPCB building the board.
 
 | Item | Recommendation |
 |---|---|
-| Size | 410 x 400 mm in the first-pass layout (`../kicad/PCB.md`); the heatsink sits under the 300 x 250 mm power section |
+| Size | 359 x 383 mm in the first-pass layout (`../kicad/PCB.md`); the heatsink sits under the 300 x 250 mm power section |
 | Thickness | **2.0 mm** |
 | Layers | **6 layers, 2 oz (70 um) copper on all layers** |
 | Power connections | Bolted or press-fit terminals at the board edge for both ports, both inductors and neutral |
@@ -106,8 +106,8 @@ Reasoning:
   adjacent layers, which is what keeps the loop inductance low with five
   paralleled devices. Four layers would work electrically but leaves no room
   for the gate-drive and sensing routing under the rows.
-* 2.0 mm rather than 1.6 mm for stiffness: the board is 410 mm long, is
-  supported on 18 standoffs and carries film capacitors. Thicker than 2.0 mm
+* 2.0 mm rather than 1.6 mm for stiffness: the board is 383 mm long, is
+  supported on 19 standoffs and carries film capacitors. Thicker than 2.0 mm
   is not needed.
 * Ask JLCPCB to confirm 2 oz inner copper at this size and layer count before
   committing; it is a standard option but the limits change.

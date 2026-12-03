@@ -11,6 +11,7 @@ import os
 import re
 import sys
 
+import numpy as np
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,14 +26,15 @@ ROW_Y = {"Q1": 28.0, "Q2": 70.0, "Q3": 112.0, "Q4": 154.0, "ST": 210.0}
 X_A, X_B, X_ST = 26.0, 186.0, 29.0
 LEAD = 20.9 / 2 + 3.3                      # lead row is this far beyond the body centre
 CLAMP_X = (9.0, 150.0, 291.0)
-STANDOFF = [(x, y) for x in (8.0, 292.0) for y in (8.0, 91.0, 182.0, 242.0)] + [(150.0, 49.0), (150.0, 133.0), (150.0, 182.0)]
-BX0, BX1, BY0, BY1 = -14.0, 396.0, -60.0, 340.0   # board outline
+STANDOFF = [(x, y) for x in (8.0, 292.0) for y in (8.0, 133.0, 182.0, 242.0)] + [(150.0, 49.0), (150.0, 133.0), (150.0, 182.0)]
+FX0, FY1 = -30.0, 400.0                    # drawing frame; the board outline is computed from the placement
+BX0 = BY0 = BX1 = BY1 = None
 OFFX, OFFY = 30.0, 30.0
 
 
 def K(x, y):
     """Mechanical (x right, y up) to KiCad (y down) coordinates."""
-    return pcbnew.VECTOR2I(MM(OFFX + x - BX0), MM(OFFY + BY1 - y))
+    return pcbnew.VECTOR2I(MM(OFFX + x - FX0), MM(OFFY + FY1 - y))
 
 
 # ---------------------------------------------------------------- inputs
@@ -81,7 +83,25 @@ def load(fpname):
 
 
 placed = {}          # ref -> footprint
-obstacles = []       # (x0, y0, x1, y1) in KiCad mm, absolute
+CELL = 0.25          # occupancy grid pitch, mm (KiCad coordinates)
+occ = np.zeros((int(560 / CELL), int(560 / CELL)), dtype=bool)   # [y, x]
+
+
+class Obstacles(list):
+    """Rectangles (x0, y0, x1, y1) in KiCad mm; every one added is also marked in the occupancy grid."""
+    def mark(self, o):
+        occ[max(0, int(np.floor(o[1] / CELL))):int(np.ceil(o[3] / CELL)), max(0, int(np.floor(o[0] / CELL))):int(np.ceil(o[2] / CELL))] = True
+
+    def append(self, o):
+        super().append(o)
+        self.mark(o)
+
+    def __setitem__(self, k, o):
+        super().__setitem__(k, o)
+        self.mark(o)
+
+
+obstacles = Obstacles()
 
 
 def bbox(fp):
@@ -128,34 +148,83 @@ def keepout(x, y, r):
     obstacles.append((pcbnew.ToMM(k.x) - r, pcbnew.ToMM(k.y) - r, pcbnew.ToMM(k.x) + r, pcbnew.ToMM(k.y) + r))
 
 
-def pack(refs, x0, y0, x1, y1, gap=0.7, rots=None, from_bottom=False):
-    """Shelf-pack footprints into a mechanical rectangle, top-left first, stepping round obstacles."""
+def subclusters(refs):
+    """Groups of parts joined by small nets (connected components), largest part first inside each group."""
+    rs = set(refs)
+    adj = collections.defaultdict(set)
+    for n, m in members.items():
+        m = [r for r in set(m) if r in rs]
+        if 1 < len(m) <= 6:
+            for r in m:
+                adj[r] |= set(m) - {r}
+    seen, out = set(), []
+    for s0 in refs:
+        if s0 in seen:
+            continue
+        comp, queue = [], [s0]
+        seen.add(s0)
+        while queue:
+            r = queue.pop()
+            comp.append(r)
+            for nb in adj[r] - seen:
+                seen.add(nb)
+                queue.append(nb)
+        out.append(comp)
+    return out
+
+
+_area = {}
+
+
+def area(ref):
+    if ref not in _area:
+        b = bbox(load(by_ref[ref]["footprint"]))
+        _area[ref] = (b[2] - b[0]) * (b[3] - b[1])
+    return _area[ref]
+
+
+def pack(refs, x0, y0, x1, y1, gap=0.3, rots=None, first="top", side="left", groups=None, wx=1.0, wy=1.0):
+    """Gap-filling placement inside a mechanical rectangle.
+
+    Parts are taken one connected group at a time, largest part first.  The first part of a group goes to the first free spot in
+    scan order (`first` edge, then `side`); every other part goes to the free spot nearest the group's centre, so groups stay
+    tight and small parts fill the holes left beside large ones.  `gap` is the space left between footprint outlines.
+    """
     a, b = K(x0, y1), K(x1, y0)
-    rx0, ry0, rx1, ry1 = pcbnew.ToMM(a.x), pcbnew.ToMM(a.y), pcbnew.ToMM(b.x), pcbnew.ToMM(b.y)
-    cx, cy, shelf = rx0, ry0, 0.0
+    gx0, gy0 = int(round(pcbnew.ToMM(a.x) / CELL)), int(round(pcbnew.ToMM(a.y) / CELL))
+    gx1, gy1 = int(round(pcbnew.ToMM(b.x) / CELL)), int(round(pcbnew.ToMM(b.y) / CELL))
     overflow = []
-    for ref in refs:
-        fp = add(ref, (rots or {}).get(ref, 0.0))
-        bx0, by0, bx1, by1 = bbox(fp)
-        w, h = bx1 - bx0, by1 - by0
-        tries = 0
-        while True:
-            tries += 1
-            if cx + w > rx1:
-                cx, cy, shelf = rx0, cy + shelf + gap, 0.0
-            if cy + h > ry1 or tries > 4000:
+    for comp in (groups if groups is not None else subclusters(refs)):
+        comp = sorted(comp, key=lambda r: -area(r))
+        cxs, cys = [], []
+        for ref in comp:
+            fp = add(ref, (rots or {}).get(ref, 0.0))
+            bx0, by0, bx1, by1 = bbox(fp)
+            w, h = int(np.ceil((bx1 - bx0 + gap) / CELL)), int(np.ceil((by1 - by0 + gap) / CELL))
+            sub = occ[gy0:gy1, gx0:gx1]
+            if sub.shape[0] < h or sub.shape[1] < w:
                 overflow.append(ref)
-                break
-            py = ry1 - (cy - ry0) - h if from_bottom else cy      # from_bottom: first shelf at the low-y (mechanical) edge
-            hit = [o for o in obstacles if cx < o[2] and cx + w > o[0] and py < o[3] and py + h > o[1]]
-            if not hit:
-                break
-            cx = max(o[2] for o in hit) + gap
-        py = ry1 - (cy - ry0) - h if from_bottom else cy
-        fp.SetPosition(pcbnew.VECTOR2I(MM(cx - bx0), MM(py - by0)))
-        obstacles.append((cx - 0.25, py - 0.25, cx + w + 0.25, py + h + 0.25))
-        cx += w + gap
-        shelf = max(shelf, h)
+                continue
+            ii = np.zeros((sub.shape[0] + 1, sub.shape[1] + 1), dtype=np.int32)
+            ii[1:, 1:] = np.cumsum(np.cumsum(sub, axis=0), axis=1)
+            win = ii[h:, w:] - ii[:-h, w:] - ii[h:, :-w] + ii[:-h, :-w]
+            free = win == 0
+            if not free.any():
+                overflow.append(ref)
+                continue
+            ys, xs = np.nonzero(free)
+            if cxs:
+                key = wx * np.abs(xs + w / 2 - np.mean(cxs)) + wy * np.abs(ys + h / 2 - np.mean(cys))
+            else:
+                py = ys if first in ("top", "left") else free.shape[0] - ys
+                px = xs if side == "left" else free.shape[1] - xs
+                key = (py * 100000.0 + px) if first in ("top", "bottom") else (px * 100000.0 + py)
+            k = int(np.argmin(key))
+            px0, py0 = float((gx0 + xs[k]) * CELL + gap / 2), float((gy0 + ys[k]) * CELL + gap / 2)
+            fp.SetPosition(pcbnew.VECTOR2I(MM(px0 - bx0), MM(py0 - by0)))
+            obstacles.append((px0 - gap / 2, py0 - gap / 2, px0 + (bx1 - bx0) + gap / 2, py0 + (by1 - by0) + gap / 2))
+            cxs.append(xs[k] + w / 2)
+            cys.append(ys[k] + h / 2)
     if overflow:
         print(f"  OVERFLOW in region ({x0},{y0})-({x1},{y1}): {len(overflow)} parts, e.g. {overflow[:6]}")
     return overflow
@@ -192,7 +261,8 @@ def order(refs, seed=None):
 
 def hole(x, y, dia, name):
     fp = pcbnew.FOOTPRINT(board)
-    fp.SetReference(name)
+    hole.count = getattr(hole, "count", 0) + 1
+    fp.SetReference(f"{name}{hole.count}")
     fp.Reference().SetVisible(False)
     fp.Value().SetVisible(False)
     pad = pcbnew.PAD(fp)
@@ -230,14 +300,13 @@ def text(layer, x, y, txt, size=1.5):
 
 
 # ---------------------------------------------------------------- outline, holes, heatsink reference
-line(pcbnew.Edge_Cuts, [(BX0, BY0), (BX1, BY0), (BX1, BY1), (BX0, BY1), (BX0, BY0)], 0.1)
 line(pcbnew.Dwgs_User, [(0, 0), (HS_W, 0), (HS_W, HS_L), (0, HS_L), (0, 0)], 0.2)
 text(pcbnew.Dwgs_User, 2, HS_L + 1, "heatsink 300 x 250 below board", 1.5)
 for row, y in ROW_Y.items():
     for x in CLAMP_X:
         hole(x, y - 2.0, 6.5, "H_CLAMP")           # access to the clamp-bar screws
     line(pcbnew.Dwgs_User, [(4, y - 7), (296, y - 7), (296, y + 3), (4, y + 3), (4, y - 7)], 0.1)
-for x, y in STANDOFF + [(BX1 - 6, BY0 + 6), (BX1 - 6, BY1 - 6), (BX1 - 6, 130.0), (BX0 + 6, BY1 - 6), (BX0 + 6, BY0 + 6), (47.0, BY1 - 6), (150.0, BY0 + 6)]:
+for x, y in STANDOFF:
     hole(x, y, 3.2, "H_M3")
 
 # ---------------------------------------------------------------- power devices on the heatsink rows
@@ -265,16 +334,6 @@ for (tag, i), ref in sorted(fet_of.items()):
     rk = next(r for r in members[f"KS_{tag}_{i}"] if r != ref)
     put_at(rg, x - 5.08, yl + 3.6, rot=90.0, centre=True)
     put_at(rk, x - 2.3, yl + 3.6, rot=90.0, centre=True)
-
-def big_first(refs):
-    """Large parts first so that they share shelves; order otherwise unchanged."""
-    area = {}
-    for r in refs:
-        fp = load(by_ref[r]["footprint"])
-        b = bbox(fp)
-        area[r] = (b[2] - b[0]) * (b[3] - b[1])
-    return sorted(refs, key=lambda r: -round(area[r] / 300.0))
-
 
 # ---------------------------------------------------------------- clusters
 TAG = re.compile(r"_(Q[1-4][AB]|Q[A-D])(?:_|$)")
@@ -311,35 +370,82 @@ for ref in todo:
     else:
         cluster["aux"].append(ref)
 
-# board terminals at fixed places on the edges
-TERM_XY = {"SWN_A": (-4, 98), "SWN_B": (303, 98), "HV_CM": (-4, -50), "HV_F": (16, -50), "N_HV": (36, -50), "VHV": (60, -50), "N": (84, -50),
-           "IL_SA": (206, -50), "IL_SB": (226, -50), "VLV": (250, -50), "LV_CM": (274, -50), "N_LV": (294, -50), "PE": (386, -50),
-           "ST_F": (-4, 330), "ST_K": (16, 330), "ST_L": (36, 330)}
+# switch-node terminals sit inside the switch-node plane, between the clamp bars; the other terminals are placed with their circuits
+PRIMARY = {"VHV", "N", "VLV", "DCP", "DCN", "ST_A", "SWN_A", "SWN_B", "N_HV", "N_LV", "HV_L", "LV_L", "HV_F", "HV_CM", "LV_CM", "PE"}
+TERM_FIXED = {"SWN_A": (6.0, 89.0), "SWN_B": (294.0, 89.0)}
+term_cluster = {"HV_CM": "hv", "HV_F": "hv", "N_HV": "hv", "VHV": "hv", "N": "hv", "IL_SA": "lv", "IL_SB": "lv", "VLV": "lv", "LV_CM": "lv",
+                "N_LV": "lv", "ST_F": "st", "ST_K": "st", "ST_L": "st", "PE": "aux"}
+term_net = {}
 for ref in cluster.pop("terminals"):
     net = netof[ref]["1"]
-    put_at(ref, *TERM_XY[net])
-    text(pcbnew.F_SilkS, TERM_XY[net][0] - 7, TERM_XY[net][1] + (9.5 if TERM_XY[net][1] < 0 else -11), net, 1.2)
+    term_net[ref] = net
+    if net in TERM_FIXED:
+        put_at(ref, *TERM_FIXED[net])
+    else:
+        cluster[term_cluster[net]].append(ref)
 
-# isolated gate supplies in the gap between the two phases / beside the STATCOM row
+# isolated gate supplies in the gap between the two phases, beside the clamp-screw access holes
 SUP_XY = {"SA": (125.5, 88, 144.5, 46), "SB": (155.5, 88, 174.5, 46), "PA": (125.5, 172, 144.5, 130), "PB": (155.5, 172, 174.5, 130),
-          "C": (125.5, 228, 144.5, 186), "D": (155.5, 228, 174.5, 186), "E": (-12, 318, 42, 262)}
+          "C": (125.5, 228, 144.5, 186), "D": (155.5, 228, 174.5, 186)}
 for dom, (x0, y1, x1, y0) in SUP_XY.items():
     refs = cluster.pop("sup_" + dom, [])
-    pack(order(refs, seed=[r for r in refs if prefix(r) == "PS"]), x0, y0, x1, y1, rots={r: 90.0 for r in refs if prefix(r) == "PS" and dom != "E"})
+    pack(refs, x0, y0, x1, y1, rots={r: 90.0 for r in refs if prefix(r) == "PS"}, first="bottom", groups=[refs])
+cluster["st"] += cluster.pop("sup_E", [])
 
-# gate-drive cells on the top side, between a row's leads and the next row's leads (the device bodies are under the board)
+# gate-drive cells on the top side, just beyond each row's leads (the device bodies are under the board)
 for tag, (x0, n, y) in groups.items():
     refs = cluster.pop("cell_" + tag)
     yl = y + LEAD
-    drv = [r for r in refs if prefix(r) == "U"]
-    pack(order(refs, seed=drv), x0 - 10.5, yl + 6.5, x0 + (n - 1) * PITCH + 10.5, yl + 36.0, from_bottom=True)
+    pack(refs, x0 - 10.5, yl + 6.3, x0 + (n - 1) * PITCH + 10.5, yl + 30.0, first="bottom", groups=[refs], wy=3.0)
 
-pack(big_first(order(cluster.pop("hv"))), -12, -40, 168, 12, gap=0.8)
-pack(big_first(order(cluster.pop("lv"))), 172, -41, 313, 16, gap=0.8)
-pack(big_first(order(cluster.pop("st"))), 52, 262, 312, 338, gap=0.8)
-pack(big_first(order(cluster.pop("control"))), 330, 150, 394, 338, gap=0.8)
-pack(big_first(order(cluster.pop("aux"))), 316, -40, 394, 146, gap=0.8)
+
+def primary_first(refs):
+    """Connected groups, those touching a primary-side net first, so they land next to the power area and SELV parts beyond them."""
+    gs = subclusters(sorted(refs, key=lambda r: -area(r)))
+    touch = lambda g: any(n in PRIMARY for r in g for n in netof[r].values())
+    return sorted(gs, key=lambda g: (not touch(g), -max(area(r) for r in g)))
+
+
+def extent(refs):
+    bs = [bbox(placed[r]) for r in refs if r in placed]
+    return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
+
+
+FRAME_K = lambda kx, ky: (kx - OFFX + FX0, FY1 - (ky - OFFY))     # KiCad mm -> mechanical mm
+hv, lv, st = cluster.pop("hv"), cluster.pop("lv"), cluster.pop("st")
+pack(hv, 0, -90, 172, 13, first="top", side="left", wy=6.0)     # "top" of the KiCad view = nearest the heatsink edge here
+pack(lv, 172, -90, 300, 13, first="top", side="right", wy=6.0)
+pack(st, 0, 261, 300, 380, first="bottom", side="left", wy=8.0)
+BY0 = min(FRAME_K(0, extent(hv + lv)[3])[1], -2.0) - 1.5
+BY1 = FRAME_K(0, extent(st)[1])[1] + 1.5
+BX0 = -2.0
+right = cluster.pop("aux") + cluster.pop("control")
+pack(right, 302, BY0 + 1.5, 480, BY1 - 1.5, first="left", side="left", groups=primary_first(right), wx=10.0)
+BX1 = FRAME_K(extent(right)[2], 0)[0] + 1.5
+selv_groups = [g for g in primary_first(right) if not any(n in PRIMARY for r in g for n in netof[r].values())]
+X_SELV = FRAME_K(min(bbox(placed[r])[0] for g in selv_groups for r in g), 0)[0]
 assert not cluster, list(cluster)
+
+# outline and the remaining support holes, each put in the free spot nearest its corner
+line(pcbnew.Edge_Cuts, [(BX0, BY0), (BX1, BY0), (BX1, BY1), (BX0, BY1), (BX0, BY0)], 0.1)
+extra_holes = []
+for tx, ty in ((BX0 + 5, BY0 + 5), (BX1 - 5, BY0 + 5), (BX1 - 5, BY1 - 5), (BX0 + 5, BY1 - 5), (150.0, BY0 + 5), (150.0, BY1 - 5), (BX1 - 5, (BY0 + BY1) / 2), ((300 + BX1) / 2, (BY0 + BY1) / 2)):
+    a, b = K(BX0 + 1, BY1 - 1), K(BX1 - 1, BY0 + 1)
+    gx0, gy0, gx1, gy1 = (int(round(pcbnew.ToMM(v) / CELL)) for v in (a.x, a.y, b.x, b.y))
+    n = int(7.0 / CELL)
+    sub = occ[gy0:gy1, gx0:gx1]
+    ii = np.zeros((sub.shape[0] + 1, sub.shape[1] + 1), dtype=np.int32)
+    ii[1:, 1:] = np.cumsum(np.cumsum(sub, axis=0), axis=1)
+    ys, xs = np.nonzero((ii[n:, n:] - ii[:-n, n:] - ii[n:, :-n] + ii[:-n, :-n]) == 0)
+    t = K(tx, ty)
+    k = int(np.argmin(np.abs((gx0 + xs + n / 2) * CELL - pcbnew.ToMM(t.x)) + np.abs((gy0 + ys + n / 2) * CELL - pcbnew.ToMM(t.y))))
+    hx, hy = (float(v) for v in FRAME_K((gx0 + xs[k] + n / 2) * CELL, (gy0 + ys[k] + n / 2) * CELL))
+    hole(hx, hy, 3.2, "H_M3")
+    extra_holes.append((round(hx, 1), round(hy, 1)))
+for ref, net in term_net.items():
+    b = bbox(placed[ref])
+    cx, cy = FRAME_K((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+    text(pcbnew.F_SilkS, cx - 7, cy + 9.6, net, 1.1)
 
 # ---------------------------------------------------------------- power planes
 def zone(net, layer, x0, y0, x1, y1, prio=0, clearance=1.5):
@@ -373,14 +479,20 @@ zone("VHV", "In3", BX0 + 1, BY0 + 1, 300.0, YL["Q1"] + 4)
 zone("N", "B", BX0 + 1, BY0 + 1, 300.0, YL["Q4"] + 4)
 zone("N", "In4", 13.0, YL["Q1"] + 8, 287.0, YL["Q4"] + 4)
 zone("N", "B", 150.0, YL["Q4"] + 4, 287.0, YL["ST"] + 4)
-zone("VLV", "In2", 196.0, BY0 + 1, 300.0, 12.0)
+zone("VLV", "In2", 150.0, BY0 + 1, 300.0, 12.0)
 zone("ST_A", "In2", 16.0, YL["ST"] - 4, 150.0, YL["ST"] + 4)
 zone("ST_A", "In2", 16.0, YL["ST"] - 4, 60.0, BY1 - 1)
 zone("DCP", "In3", 14.0, YL["ST"] - 4, 300.0, BY1 - 1)
 zone("DCN", "In4", 14.0, YL["ST"] - 4, 300.0, BY1 - 1)
-zone("DGND", "In1", 330.0, BY0 + 1, BX1 - 1, BY1 - 1, clearance=0.3)
+zone("DGND", "In1", X_SELV - 1.0, BY0 + 1, BX1 - 1, BY1 - 1, clearance=0.3)
+# high-current links that have no plane of their own: a pour on layer 2 spanning the pads of each
+for k, net in enumerate(("HV_CM", "IL_SA", "IL_SB", "ST_F", "ST_K", "ST_L")):
+    pts = [FRAME_K(pcbnew.ToMM(pad.GetPosition().x), pcbnew.ToMM(pad.GetPosition().y)) for fp in placed.values() for pad in fp.Pads() if pad.GetNetname() == net]
+    if len(pts) > 1:
+        xs_, ys_ = [p_[0] for p_ in pts], [p_[1] for p_ in pts]
+        zone(net, "In1", max(BX0 + 1, min(xs_) - 6), max(BY0 + 1, min(ys_) - 6), min(BX1 - 1, max(xs_) + 6), min(BY1 - 1, max(ys_) + 6), prio=k + 1)
 
-text(pcbnew.F_SilkS, 314, BY1 - 4, "SST10KVA rev F  FIRST-PASS LAYOUT - NOT FOR FABRICATION", 1.6)
+text(pcbnew.Dwgs_User, BX0 + 2, BY0 - 4, "SST10KVA rev F  FIRST-PASS LAYOUT - NOT FOR FABRICATION", 2.0)
 out = os.path.join(PRJ, "sst10kva.kicad_pcb")
 pcbnew.SaveBoard(out, board)
 print("saved unfilled board", flush=True)
@@ -394,12 +506,14 @@ TALL = (("C_Film", 56.0), ("C_Rect", 30.0), ("MGJ2", 11.0), ("IRM-20", 24.0), ("
 with open(os.path.join(PRJ, "pcb_envelopes.csv"), "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["ref", "x0_mm", "y0_mm", "dx_mm", "dy_mm", "height_mm"])
-    w.writerow(["BOARD", BX0, BY0, BX1 - BX0, BY1 - BY0, 2.0])
+    w.writerow(["BOARD", round(BX0, 2), round(BY0, 2), round(BX1 - BX0, 2), round(BY1 - BY0, 2), 2.0])
+    for hx, hy in extra_holes:
+        w.writerow(["HOLE", hx, hy, 0, 0, 0])
     for fp in board.GetFootprints():
         for key, hgt in TALL:
             if key in fp.GetFPID().GetUniStringLibItemName():
                 b = bbox(fp)
-                w.writerow([fp.GetReference(), round(b[0] - OFFX + BX0, 2), round(BY1 - (b[3] - OFFY), 2), round(b[2] - b[0], 2), round(b[3] - b[1], 2), hgt])
+                w.writerow([fp.GetReference(), round(b[0] - OFFX + FX0, 2), round(FY1 - (b[3] - OFFY), 2), round(b[2] - b[0], 2), round(b[3] - b[1], 2), hgt])
 board.BuildConnectivity()
 print("connections still to route (ratsnest):", board.GetConnectivity().GetUnconnectedCount(False))
 unconnected = sum(1 for fp in board.GetFootprints() for pad in fp.Pads() if pad.GetNetname() == "" and pad.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH)
