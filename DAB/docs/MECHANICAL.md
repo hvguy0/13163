@@ -134,8 +134,8 @@ Layout rules that follow from the mounting:
   and source/gate leads of each TO-247-4 if the creepage target for the chosen
   pollution degree is not met by pad spacing alone.
 * The drivers are on the card, so each group's gate signal and its return
-  cross a connector and then run along the row: up to about 135 mm to the
-  farthest device. Route them as a wide track directly over its return plane
+  cross a connector and then run along the row: up to about 210 mm to the
+  farthest device (`GATE_TIMING.md`). Route them as a wide track directly over its return plane
   and check ringing on the first board; this is the main electrical cost of
   moving the drivers off the power board.
 * Give each device its own Kelvin-source return and gate resistor at the

@@ -125,6 +125,11 @@ Each line changes one assumption and shows the 35 % efficiency that results:
 | Inductor loss 50 % higher | 99.10 % |
 
 Every single case now stays above 99.06 %; all five together would not.
+**Switching speed:** `GATE_TIMING.md` shows that the gate resistors as drawn
+switch far more slowly than this model assumes, which would cost about 7 W at
+35 % load. Lower resistor values and a gate bus routed over its return are
+needed for the figures here to hold; the schematic has not been changed yet.
+
 **Not yet in the model:** the standby budget of 4.0 W was drawn up for the
 earlier controller with its Ethernet port powered down. Revision G uses the
 TMS320F28P650DK with two EtherCAT ports, and an EtherCAT link cannot be idled

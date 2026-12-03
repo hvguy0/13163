@@ -125,8 +125,9 @@ barrier; L4 signals and the second driver of each two-driver domain.
    fan-out are among them. More passes will close some; the dense area beside
    the microcontroller probably needs hand placement first.
 2. **Gate-drive path length.** With the drivers on the card, each gate signal
-   crosses a connector and runs along its row, up to about 135 mm to the
-   farthest device. The router laid the gate bus as a 0.7 mm track; it should
+   crosses a connector and runs along its row, up to about 210 mm to the
+   farthest device (see `../docs/GATE_TIMING.md`, which also shows the gate
+   resistors as drawn are too slow). The router laid the gate bus as a 0.7 mm track; it should
    be a wide trace directly over its return, and the six branches should be
    balanced. Ringing and current sharing must be checked on hardware or in
    simulation. If it is not acceptable, the fallback is to put the driver IC

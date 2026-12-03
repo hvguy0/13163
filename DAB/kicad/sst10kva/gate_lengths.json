@@ -1,0 +1,314 @@
+{
+ "GATE_Q1A": {
+  "card_mm": 15.7,
+  "card_routed": true,
+  "main": [
+   [
+    48.4,
+    false
+   ],
+   [
+    68.4,
+    false
+   ],
+   [
+    88.4,
+    false
+   ],
+   [
+    108.4,
+    false
+   ],
+   [
+    128.4,
+    false
+   ],
+   [
+    148.4,
+    false
+   ]
+  ]
+ },
+ "GATE_Q1B": {
+  "card_mm": 16.2,
+  "card_routed": true,
+  "main": [
+   [
+    27.6,
+    false
+   ],
+   [
+    47.6,
+    false
+   ],
+   [
+    67.6,
+    false
+   ],
+   [
+    87.6,
+    false
+   ],
+   [
+    107.6,
+    false
+   ],
+   [
+    127.6,
+    false
+   ]
+  ]
+ },
+ "GATE_Q2A": {
+  "card_mm": 21.2,
+  "card_routed": true,
+  "main": [
+   [
+    87.4,
+    false
+   ],
+   [
+    107.4,
+    false
+   ],
+   [
+    127.4,
+    false
+   ],
+   [
+    147.4,
+    false
+   ],
+   [
+    167.4,
+    false
+   ],
+   [
+    187.4,
+    false
+   ]
+  ]
+ },
+ "GATE_Q2B": {
+  "card_mm": 19.3,
+  "card_routed": true,
+  "main": [
+   [
+    31.3,
+    false
+   ],
+   [
+    51.3,
+    false
+   ],
+   [
+    71.3,
+    false
+   ],
+   [
+    91.3,
+    false
+   ],
+   [
+    111.3,
+    false
+   ],
+   [
+    131.3,
+    false
+   ]
+  ]
+ },
+ "GATE_Q3A": {
+  "card_mm": 17.7,
+  "card_routed": true,
+  "main": [
+   [
+    48.4,
+    false
+   ],
+   [
+    68.4,
+    false
+   ],
+   [
+    88.4,
+    false
+   ],
+   [
+    108.4,
+    false
+   ],
+   [
+    128.4,
+    false
+   ],
+   [
+    148.4,
+    false
+   ]
+  ]
+ },
+ "GATE_Q3B": {
+  "card_mm": 20.0,
+  "card_routed": true,
+  "main": [
+   [
+    27.6,
+    false
+   ],
+   [
+    47.6,
+    false
+   ],
+   [
+    67.6,
+    false
+   ],
+   [
+    87.6,
+    false
+   ],
+   [
+    107.6,
+    false
+   ],
+   [
+    127.6,
+    false
+   ]
+  ]
+ },
+ "GATE_Q4A": {
+  "card_mm": 34.0,
+  "card_routed": true,
+  "main": [
+   [
+    87.4,
+    false
+   ],
+   [
+    107.4,
+    false
+   ],
+   [
+    127.4,
+    false
+   ],
+   [
+    147.4,
+    false
+   ],
+   [
+    167.4,
+    false
+   ],
+   [
+    187.4,
+    false
+   ]
+  ]
+ },
+ "GATE_Q4B": {
+  "card_mm": 29.3,
+  "card_routed": true,
+  "main": [
+   [
+    31.3,
+    false
+   ],
+   [
+    51.3,
+    false
+   ],
+   [
+    71.3,
+    false
+   ],
+   [
+    91.3,
+    false
+   ],
+   [
+    111.3,
+    false
+   ],
+   [
+    131.3,
+    false
+   ]
+  ]
+ },
+ "GATE_QA": {
+  "card_mm": 17.5,
+  "card_routed": true,
+  "main": [
+   [
+    62.0,
+    false
+   ],
+   [
+    82.0,
+    false
+   ],
+   [
+    102.0,
+    false
+   ]
+  ]
+ },
+ "GATE_QB": {
+  "card_mm": 17.7,
+  "card_routed": true,
+  "main": [
+   [
+    135.8,
+    false
+   ],
+   [
+    155.8,
+    false
+   ],
+   [
+    175.8,
+    false
+   ]
+  ]
+ },
+ "GATE_QC": {
+  "card_mm": 19.7,
+  "card_routed": true,
+  "main": [
+   [
+    11.8,
+    false
+   ],
+   [
+    31.8,
+    false
+   ],
+   [
+    51.8,
+    false
+   ]
+  ]
+ },
+ "GATE_QD": {
+  "card_mm": 31.8,
+  "card_routed": true,
+  "main": [
+   [
+    106.6,
+    false
+   ],
+   [
+    126.6,
+    false
+   ],
+   [
+    146.6,
+    false
+   ]
+  ]
+ }
+}
