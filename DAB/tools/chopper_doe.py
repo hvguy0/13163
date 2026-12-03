@@ -70,15 +70,23 @@ B_MAX = 0.30
 K_CU = 0.30
 
 
-def inductor(l, stacks):
+# alternative core for the lighter rev G inductor: Ae m2, Ve m3, window m2, mean turn m, core depth m (estimates)
+ALT_CORES = {"E65/32/27": (535e-6, 78.7e-6, 537e-6, 0.150, 0.027)}
+
+
+def inductor(l, stacks, core="E100/60/28"):
     """One phase inductor (there are N_PH of them); l is the per-phase inductance."""
-    ae, ve = AE1 * stacks, VE1 * stacks
     i_pk = math.sqrt(2) * dd.I_PEAK / N_PH + math.sqrt(2) * V_LO * (1 - V_LO / max(RATIOS)) / (F_MIN * l) / 2
+    if core in ALT_CORES:
+        ae1, ve1, window, mlt1, depth = ALT_CORES[core]
+        ae, ve, mlt = ae1 * stacks, ve1 * stacks, mlt1 + 2 * depth * (stacks - 1)
+    else:
+        ae, ve, window = AE1 * stacks, VE1 * stacks, WINDOW
+        mlt = 2 * (27.5e-3 + 27.5e-3 * stacks) + math.pi * 22.8e-3
     n = math.ceil(l * i_pk / (B_MAX * ae))
-    a_cu = K_CU * WINDOW / n
-    mlt = 2 * (27.5e-3 + 27.5e-3 * stacks) + math.pi * 22.8e-3
+    a_cu = K_CU * window / n
     rdc = dd.rho_cu(60.0) * n * mlt / a_cu
-    return dict(l=l, stacks=stacks, n=n, ae=ae, ve=ve, rdc=rdc, i_pk=i_pk,
+    return dict(l=l, stacks=stacks, core=core, n=n, ae=ae, ve=ve, rdc=rdc, i_pk=i_pk,
                 gap_mm=dd.MU0 * n * n * ae / l * 1e3, mass=ve * 4850 + n * mlt * a_cu * 8960,
                 a_cu_mm2=a_cu * 1e6)
 
@@ -152,9 +160,9 @@ def best_f(mod, m, ind, p_out, v_hi, tj):
     return best
 
 
-def evaluate(base, m, l, stacks):
+def evaluate(base, m, l, stacks, core="E100/60/28"):
     mod = base.par(m)
-    ind = inductor(l, stacks)
+    ind = inductor(l, stacks, core)
     res = dict(base=base.name, m=m, l=l, stacks=stacks, ind=ind, pts={})
     worst_eta = 1.0
     for v_hi in RATIOS:
@@ -179,7 +187,8 @@ def evaluate(base, m, l, stacks):
     del fixed["Contactors, fuses, surge"], fixed["Low-side crowbar"]
     fixed["Fuses, surge protection"] = (150, 55)
     fixed["Redundant low-side crowbar"] = (210, 65)
-    fixed["Inductors (2 phases)"] = (N_PH * (100 + 60 * (stacks - 1)), N_PH * (42 + 25 * (stacks - 1)))
+    fixed["Inductors (2 phases)"] = ((N_PH * (100 + 60 * (stacks - 1)), N_PH * (42 + 25 * (stacks - 1))) if core not in ALT_CORES
+                                     else (N_PH * 2.4 * (12 + 16 * ind["mass"]), N_PH * (12 + 16 * ind["mass"])))
     del fixed["Inductor"]
     fixed["Two extra isolated gate supplies"] = (30, 14)
     semis_pk = max(p["peak"]["switch conduction"] + p["peak"]["switching"] for p in res["pts"].values())
@@ -223,10 +232,15 @@ def main():
         print("\nNo design in the search meets the target.")
         return
     sel = min(cand, key=lambda r: (round(r["k1"]), -r["eta35"]))
+    swept = sel
+    sel = evaluate(dc.D40, 6, 32e-6, 3, core="E65/32/27")        # rev G: lighter inductor chosen, paid for with one more switch per group
+    print(f"\nCheapest design in the sweep: {swept['m']} per group, {swept['ind']['stacks']}x E100/60/28, {swept['ind']['mass']:.1f} kg per inductor, "
+          f"{swept['eta35']*100:.3f} %, ${swept['k1']:.0f} at 1000.")
+    print(f"Rev G instead uses 6 per group and 3x E65/32/27: {sel['ind']['mass']:.1f} kg per inductor, {sel['eta35']*100:.3f} %, ${sel['k1']:.0f} at 1000.")
     ind = sel["ind"]
-    print(f"\n=== Selected: 2 interleaved phases, {sel['m']} x {sel['base']} per group per phase ({sel['devices']} devices), {ind['l']*1e6:.0f} uH per phase ===")
+    print(f"\n=== Selected (rev G): 2 interleaved phases, {sel['m']} x {sel['base']} per group per phase ({sel['devices']} devices), {ind['l']*1e6:.0f} uH per phase ===")
     print(f"  capacitor ripple current at 100 % load: input {q_['cap_rms_in']:.1f} A rms, output {q_['cap_rms_out']:.1f} A rms" if (q_ := sel["pts"]["277"]["p100"]) else "")
-    print(f"  inductor: {ind['stacks']} stacked E100/60/28 sets, {ind['n']} turns, {ind['a_cu_mm2']:.0f} mm^2 litz, gap {ind['gap_mm']:.1f} mm, "
+    print(f"  inductor: {ind['stacks']} stacked {ind['core']} sets, {ind['n']} turns, {ind['a_cu_mm2']:.0f} mm^2 litz, gap {ind['gap_mm']:.1f} mm, "
           f"Rdc {ind['rdc']*1e3:.2f} mohm, {ind['mass']:.1f} kg, {B_MAX*1e3:.0f} mT at {ind['i_pk']:.0f} A")
     for v_hi, p in sel["pts"].items():
         print(f"\n  120 V <-> {v_hi} V")

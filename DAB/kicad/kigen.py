@@ -21,6 +21,9 @@ PROJECT = "sst10kva"
 ROOT_UUID = str(uuid.uuid5(NS, "root"))
 REFS = {}
 ALL_PARTS = []          # (sheet, ref, value, lib_id, footprint, mpn, mfr, verify, {pin: net})
+CUR_BOARD = "MAIN"     # board the parts being placed belong to: MAIN (power board) or CARD (plug-in control and gate-drive card)
+BOARD_OF = {}           # ref -> board
+NET_DOMAIN = {}         # net -> isolated gate-drive domain, for nets that cross between the boards
 CUSTOM = {}             # name -> s-expression for project-local symbols
 
 
@@ -61,7 +64,6 @@ FP_DEFAULT = {
     "Device:Varistor": "Varistor:RV_Disc_D21.5mm_W4.5mm_P10mm",
     "20 MHz": "Crystal:Crystal_SMD_HC49-SD", "25 MHz": "Crystal:Crystal_SMD_HC49-SD", "32.768 kHz": "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
     "470u 25V": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
-    "SST:TMS320F280039C_functional": "SST:MCU_LQFP100_PROVISIONAL",
 }
 
 
@@ -202,6 +204,7 @@ class Sheet:
         missing = set(nets) - used
         if missing:
             raise KeyError(f"{ref} {lib_id}: no such pin(s) {sorted(missing)}; have {[(p['number'], p['name']) for p in pins]}")
+        BOARD_OF.setdefault(ref, CUR_BOARD)
         ALL_PARTS.append((self.fname, ref, value, lib_id, fp, mpn, mfr, verify, netmap))
         return ref
 

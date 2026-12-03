@@ -49,9 +49,12 @@ def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp, d_ext,
     The buses run to x_R + d_ext and x_R + s_ext, where the caller wires them into the power circuit.
     Returns dict(D=(x, y) drain-bus end, S=(x, y) source-bus end, xR=right edge)."""
     vdd, com, vee = f"VDD_{sup}", f"COM_{sup}", f"VEE_{sup}"
+    g = f"GATE_{tag}"
+    for n_ in (g, com, f"DESA_{tag}", f"AIN_{tag}"):
+        kigen.NET_DOMAIN[n_] = sup
+    kigen.CUR_BOARD = "CARD"            # driver, its supply decoupling and the gate network are on the plug-in card
     sh.heading(f"{tag}:  {pwm},  isolated supply {sup},  {n_dev} x C3M0040120K", ox, oy - 2, 2.0)
     ux, uy = ox + 71.12, oy + 50.8
-    g = f"GATE_{tag}"
     u = sh.put("SST:UCC21750", "U", "UCC21750DWR", ux, uy, 0,
                {15: "+3V3", 9: "DGND", 10: pwm, 11: inm, 12: "DRV_RDY", 13: "DRV_FLT_N", 14: "DRV_EN", 16: temp,
                 5: vdd, 4: f"OH_{tag}", 6: f"OL_{tag}", 7: g, 2: f"DES_{tag}", 1: f"AIN_{tag}", 3: com, 8: vee},
@@ -70,8 +73,10 @@ def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp, d_ext,
     # ---- secondary side
     xr = u.p("AIN")[0]
     ya, yd_, yh, yl, yc, yv, ym, ye = (u.p(n)[1] for n in ("AIN", "DESAT", "OUTH", "OUTL", "CLMPI", "VDD", "COM", "VEE"))
+    kigen.CUR_BOARD = "MAIN"
     nt = sh.put("Device:Thermistor_NTC", "RT", "10k NTC", xr + 12.7, ya, 90, {1: f"AIN_{tag}", 2: com}, fp="", mpn="NXFT15XH103FA2B",
                 mfr="Murata", verify=CAND, show_value=False, text_at=(-9.0, -14.5))
+    kigen.CUR_BOARD = "CARD"
     cn = Ch(sh, "10n", xr + 12.7, ya - 7.62, f"AIN_{tag}", com)
     sh.wire(u.p("AIN"), nt.p(1), label=f"AIN_{tag}", lab_frac=0.1)
     sh.wire((xr + 5.08, ya), (xr + 5.08, ya - 7.62), cn.p(1))
@@ -81,10 +86,12 @@ def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp, d_ext,
     r1 = Rh(sh, "1k", xr + 34.29, yd_, f"DES_{tag}", f"DESA_{tag}", fp=R0805)
     shunt(sh, "Device:C", "C", "100p", xr + 22.86, ya, yd_, com, f"DES_{tag}", fp=C0603, text="right")
     sh.wire(u.p("DESAT"), r1.p(1), label=f"DES_{tag}", lab_frac=0.05)
+    kigen.CUR_BOARD = "MAIN"            # high-voltage DESAT diodes stay beside the switches
     d1 = sh.put("Device:D", "D", "STTH112", xr + 46.99, yd_, 180, {2: f"DESA_{tag}", 1: f"DESB_{tag}"}, fp="Diode_SMD:D_SMA", mpn="STTH112A", mfr="STMicroelectronics", verify=CAND)
     d2 = sh.put("Device:D", "D", "STTH112", xr + 60.96, yd_, 180, {2: f"DESB_{tag}", 1: drain}, fp="Diode_SMD:D_SMA", mpn="STTH112A", mfr="STMicroelectronics", verify=CAND)
     sh.wire(r1.p(2), d1.p(2), label=f"DESA_{tag}", lab_frac=0.05)
     sh.wire(d1.p(1), d2.p(2), label=f"DESB_{tag}", lab_frac=0.05)
+    kigen.CUR_BOARD = "CARD"
     # gate network
     xb = xr + 20.32
     ron = Rh(sh, "2R2 1W", xr + 10.16, yh, f"OH_{tag}", g, fp=R2512)
@@ -119,6 +126,9 @@ def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp, d_ext,
     shunt(sh, "Device:C", "C", "100n", xr + 20.32, yv, ym, vdd, com, fp=C0603, text="right")
     shunt(sh, "Device:C", "C", "10u 25V", xr + 7.62, ym, ye, com, vee, fp=C1206, text="right")
     shunt(sh, "Device:C", "C", "100n", xr + 20.32, ym, ye, com, vee, fp=C0603, text="right")
+    kigen.CUR_BOARD = "MAIN"
+    sh.remark("On the plug-in card: driver, supply decoupling, gate resistors, clamp.  On the power board: switches, their gate and Kelvin resistors, DESAT diodes, NTC.\n"
+              f"Crossing the card connector of domain {sup}: {g}, {com}, DESA_{tag}, AIN_{tag}.", ox, oy + 4, 1.3)
     # MOSFETs between a drain bus and a source bus, each with its own gate and Kelvin-source resistor
     yq = yl + 38.1
     ybd, ybs = yq - 12.7, yq + 25.4
@@ -148,13 +158,15 @@ def gate_cell(sh, ox, oy, tag, pwm, inm, sup, drain, source, n_dev, temp, d_ext,
 custom_symbol("Relay_SPST_power", "K", [("11", "COM"), ("A1", "COIL+")], [("14", "NO"), ("A2", "COIL-")], PLACE, width=20.32, pitch=7.62)
 MCU_L = ["EPWM1A", "EPWM1B", "EPWM2A", "EPWM2B", "EPWM3A", "EPWM3B", "EPWM4A", "EPWM4B", "EPWM5A", "EPWM5B", "EPWM6A", "EPWM6B",
          "TZ1", "TZ2", "GPIO_DRV_EN", "GPIO_DRV_RDY", "ADC_I_LA", "ADC_I_LB", "ADC_I_HV", "ADC_I_STAT", "ADC_V_HV", "ADC_V_LV", "ADC_V_DC", "ADC_V_NDET", "ADC_T_L1", "ADC_T_L4", "ADC_T_AMB",
-         "VREFHI", "VREFLO", "X1", "X2", "~{XRS}", "VDDIO", "VDDA", "VSS", "VSSA"]
-MCU_R = ["MCAN_TX", "MCAN_RX", "SPIA_SIMO", "SPIA_SOMI", "SPIA_CLK", "SPIA_STE", "GPIO_ETH_INT", "GPIO_ETH_RST", "ECAP1_TEMP",
-         "GPIO_TMUX_S0", "GPIO_TMUX_S1", "GPIO_TMUX_S2", "GPIO_TMUX_S3", "I2CA_SDA", "I2CA_SCL", "GPIO_K3_ON", "GPIO_FAN_PWM",
+         "VREFHI", "VREFLO", "X1", "X2", "~{XRS}", "VDDIO", "VDDA", "VDD", "VSS", "VSSA",
+         "MCAN_TX", "MCAN_RX", "ECAP1_TEMP", "GPIO_TMUX_S0", "GPIO_TMUX_S1", "GPIO_TMUX_S2", "GPIO_TMUX_S3", "I2CA_SDA", "I2CA_SCL", "GPIO_K3_ON", "GPIO_FAN_PWM",
          "ECAP2_FAN_TACH", "GPIO_CB_A_OK", "GPIO_CB_B_OK", "GPIO_RATIO_SEL", "GPIO_LED_RUN", "GPIO_LED_FAULT", "GPIO_LED_COMM",
-         "SCIA_TX", "SCIA_RX", "TMS", "TCK", "TDI", "TDO"]
-custom_symbol("TMS320F280039C_functional", "U", [(f"L{i+1}", n) for i, n in enumerate(MCU_L)],
-              [(f"R{i+1}", n) for i, n in enumerate(MCU_R)], PLACE, width=50.8, fp="SST:MCU_LQFP100_PROVISIONAL", pitch=5.08)
+         "SCIA_TX", "SCIA_RX", "TMS", "TCK", "TDI", "TDO", "GPIO_PHY_PDN"]
+ESC_PORT = ["TX_ENA", "TX_CLK", "TX_D0", "TX_D1", "TX_D2", "TX_D3", "RX_DV", "RX_CLK", "RX_ERR", "RX_D0", "RX_D1", "RX_D2", "RX_D3", "LINK"]
+MCU_R = [f"ESC_P{k}_{n}" for k in (0, 1) for n in ESC_PORT] + ["ESC_MDIO_CLK", "ESC_MDIO_DATA", "ESC_PHY_CLK", "ESC_PHY_RESETn", "ESC_I2C_SDA", "ESC_I2C_SCL",
+                                                             "ESC_LED_RUN", "ESC_LED_ERR", "ESC_LED_LINK0", "ESC_LED_LINK1"]
+custom_symbol("TMS320F28P650DK_functional", "U", [(f"L{i+1}", n) for i, n in enumerate(MCU_L)],
+              [(f"R{i+1}", n) for i, n in enumerate(MCU_R)], PLACE, width=60.96, fp="SST:MCU_HLQFP176_PROVISIONAL", pitch=5.08)
 
 
 def shunt(sh, lib, prefix, value, x, yt, yb, top, bot, **kw):

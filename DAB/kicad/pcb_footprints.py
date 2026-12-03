@@ -43,18 +43,24 @@ write("PulseXfmr_6", "".join(tht(n, x, y, 1.8, 0.9) for n, x, y in ((1, 0, 0), (
 write("Relay_4T", tht("A1", 0, 0, 2.6, 1.3) + tht("A2", 0, 10.16, 2.6, 1.3) + tht("11", 25.4, 0, 4.5, 2.2) + tht("14", 25.4, 10.16, 4.5, 2.2),
       (-4, -4, 31, 14.5), descr="50 A PCB power relay, pin positions to be taken from the chosen relay")
 
-# microcontroller: LQFP-100 land pattern with PROVISIONAL pad names taken in order from the functional schematic symbol
+# microcontroller: 176-pin HLQFP land pattern (24 x 24 mm body, 0.5 mm pitch, exposed pad) with PROVISIONAL pad names taken in order from the functional symbol
 sym = open(os.path.join(PRJ, "sst.kicad_sym")).read()
-i = sym.index("TMS320F280039C_functional")
+i = sym.index("TMS320F28P650DK_functional")
 nums = re.findall(r'\[Symbol\("number"\), "([LR]\d+)"', sym[i:]) or re.findall(r'\(number "([LR]\d+)"', sym[i:])
 nums = sorted(set(nums), key=lambda n: (n[0], int(n[1:])))
-assert 0 < len(nums) <= 100, len(nums)
+assert 0 < len(nums) <= 176, len(nums)
 body = ""
-for k in range(100):
-    side, j = divmod(k, 25)
-    off = -6.0 + j * 0.5
-    x, y, w, h = {0: (-7.675, off, 1.475, 0.3), 1: (off, 7.675, 0.3, 1.475), 2: (7.675, -off, 1.475, 0.3), 3: (-off, -7.675, 0.3, 1.475)}[side]
-    body += smd(nums[k] if k < len(nums) else f"NC{k+1}", x, y, w, h)
-write("MCU_LQFP100_PROVISIONAL", body, (-8.7, -8.7, 8.7, 8.7), attr="smd", descr="LQFP-100 lands; pad NAMES are provisional, do not fabricate before the pin-mux is fixed")
+for k in range(176):
+    side, j = divmod(k, 44)
+    off = -10.75 + j * 0.5
+    x, y, w, h = {0: (-12.95, off, 1.5, 0.28), 1: (off, 12.95, 0.28, 1.5), 2: (12.95, -off, 1.5, 0.28), 3: (-off, -12.95, 0.28, 1.5)}[side]
+    # spread the named pads over the four sides (every other position), the rest are NC until the pin-mux is fixed
+    idx = k // 2 if k % 2 == 0 else None
+    body += smd(nums[idx] if idx is not None and idx < len(nums) else f"NC{k+1}", x, y, w, h)
+body += smd("EP", 0, 0, 8.0, 8.0)
+write("MCU_HLQFP176_PROVISIONAL", body, (-14.0, -14.0, 14.0, 14.0), attr="smd", descr="HLQFP-176 lands; pad NAMES are provisional, do not fabricate before the pin-mux is fixed")
+for old in ("MCU_LQFP100_PROVISIONAL.kicad_mod",):
+    if os.path.exists(os.path.join(LIB, old)):
+        os.remove(os.path.join(LIB, old))
 open(os.path.join(PRJ, "fp-lib-table"), "w").write('(fp_lib_table\n  (lib (name "SST")(type "KiCad")(uri "${KIPRJMOD}/sst.pretty")(options "")(descr "Project footprints - placeholders"))\n)\n')
 print(f"{len(os.listdir(LIB))} footprints, MCU pads named: {len(nums)}")

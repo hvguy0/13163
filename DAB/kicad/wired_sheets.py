@@ -40,11 +40,11 @@ YVL = G(OY0 + 4 * CELL + 28)
 YNB = YVL + 83.82
 phase = {}
 tnum = 0
-for ph, ox in (("A", 30.48), ("B", G(600))):
+for ph, ox in (("A", 30.48), ("B", G(660))):
     pts = {}
     for k, (q, drain, src, sup) in enumerate((("Q1", "VHV", f"SRC_S{ph}", f"S{ph}"), ("Q2", f"SWN_{ph}", f"SRC_S{ph}", f"S{ph}"),
                                               ("Q3", f"SWN_{ph}", f"SRC_P{ph}", f"P{ph}"), ("Q4", "N", f"SRC_P{ph}", f"P{ph}"))):
-        pts[q] = gate_cell(p, ox, OY0 + k * CELL, f"{q}{ph}", f"PWM_{q}{ph}", "DGND", sup, drain, src, 5, f"TEMP_{tnum}", *EXT[q])
+        pts[q] = gate_cell(p, ox, OY0 + k * CELL, f"{q}{ph}", f"PWM_{q}{ph}", "DGND", sup, drain, src, 6, f"TEMP_{tnum}", *EXT[q])
         tnum += 1
     xr_ = pts["Q1"]["xR"]
     p.wire(pts["Q1"]["S"], pts["Q2"]["S"])                       # common source of the series switch
@@ -54,7 +54,7 @@ for ph, ox in (("A", 30.48), ("B", G(600))):
     p.wire(pts["Q4"]["D"], (pts["Q4"]["D"][0], YNB))             # N trunk to the bottom rail
     ysw = pts["Q3"]["D"][1]
     lph = p.put("Device:L", "L", f"32 uH 150 A pk (L1{ph})", xr_ + 50.8, ysw, 90, {1: f"SWN_{ph}", 2: f"IL_S{ph}"}, fp="",
-                verify="custom: 2x E100/60/28 N97, 11 t 58 mm2 litz, 7 mm total gap")
+                verify="custom: 3x E65/32/27 N97 stacked, about 13 t litz, gap to be set for 32 uH (see docs/DESIGN_DOE.md)")
     p.wire(pts["Q3"]["D"], lph.p(1))
     h_in, h_out = hall(p, xr_ + 86.36, ysw, "ACS772ECB-200B-PFF-T", f"IL_S{ph}", "VLV", f"I_L{ph}", 200)
     p.wire(lph.p(2), h_in, label=f"IL_S{ph}", lab_frac=0.2)
@@ -100,7 +100,7 @@ p.wire(l3.p(4), (xl3 + 12.7, l3.p(4)[1]), (xl3 + 12.7, YNB), (xl3 + 88.9, YNB), 
 j3 = p.put("Connector:Screw_Terminal_01x01", "J", "PE stud", G(x0 + 250), YNB + 12.7, 180, {1: "PE"}, fp="", text="above")
 p.wire(j3.p(1), (G(x0 + 250) + 15.24, YNB + 12.7))
 p.pwr("PE", (G(x0 + 250) + 15.24, YNB + 12.7), "gnd", 90)
-p.remark("Phase A and phase B switch 180 degrees apart.  Each phase: series switch Q1/Q2 (common source SRC_S), shunt switch Q3/Q4 (common source SRC_P), inductor, current sensor.\n"
+p.remark("Phase A and phase B switch 180 degrees apart.  Six paralleled switches per position.  Each phase: series switch Q1/Q2 (common source SRC_S), shunt switch Q3/Q4 (common source SRC_P), inductor, current sensor.\n"
          "Neutral N runs straight through, interrupted only by the two common-mode choke windings.  No contactors: the upstream breaker is the disconnecting means.", 30, YNB + 30)
 
 # =====================================================================================
@@ -126,10 +126,11 @@ cd = Cv(s2, "1u X2 305Vac", 160.02, YT + 55.88, "ST_DAMP", "N", fp="")
 s2.wire((160.02, YT), rd.p(1))
 s2.wire(rd.p(2), cd.p(1), label="ST_DAMP")
 s2.wire(cd.p(2), (160.02, YN))
-l4 = s2.put("Device:L", "L", "130 uH 54 A pk (L4)", 187.96, YT, 90, {1: "ST_K", 2: "ST_L"}, fp="", verify="custom: 2x E65/32/27 N87, 22 t litz")
-s2.wire(k3.p("14"), l4.p(1), label="ST_K", lab_frac=0.75)
-c_in, c_out = hall(s2, 226.06, YT, "ACS772LCB-050B-PFF-T", "ST_L", "ST_A", "I_STAT", 50)
-s2.wire(l4.p(2), c_in, label="ST_L", lab_frac=0.2)
+c_in, c_out = hall(s2, 187.96, YT, "ACS772LCB-050B-PFF-T", "ST_K", "ST_H", "I_STAT", 50)
+s2.wire(k3.p("14"), c_in, label="ST_K", lab_frac=0.75)
+l4 = s2.put("Device:L", "L", "130 uH 54 A pk (L4)", 226.06, YT, 90, {1: "ST_H", 2: "ST_A"}, fp="", verify="custom: 2x E65/32/27 N87, 22 t litz")
+s2.wire(c_out, l4.p(1), label="ST_H", lab_frac=0.3)
+c_out = l4.p(2)
 s2.lab("N", (30.48, YN), 180)
 s2.wire((30.48, YN), (160.02, YN), label="N", lab_frac=0.3)
 
@@ -192,7 +193,8 @@ rl.lab("K3_COIL", (378.46, 76.2), 0)
 # =====================================================================================
 # 03  Controller, communications, sensing
 # =====================================================================================
-c = sheet("03_control", "Controller, communications and sensing (SELV, referenced to PE)", "A0")
+kigen.CUR_BOARD = "CARD"
+c = sheet("03_control", "Controller (F28P650DK), EtherCAT, CAN and sensing (SELV, referenced to PE) - on the plug-in card unless marked", "A0")
 G = lambda v: round(v / 2.54) * 2.54
 
 
@@ -223,14 +225,17 @@ mcu_nets = {"EPWM1A": "PWM_Q1A_M", "EPWM1B": "PWM_Q3A_M", "EPWM2A": "PWM_Q2A_M",
             "TZ1": "DRV_FLT_N", "TZ2": "OV_TRIP_N", "GPIO_DRV_EN": "DRV_EN", "GPIO_DRV_RDY": "DRV_RDY",
             "ADC_I_LA": "I_LA", "ADC_I_LB": "I_LB", "ADC_I_HV": "I_HV", "ADC_I_STAT": "I_STAT", "ADC_V_HV": "V_HV", "ADC_V_LV": "V_LV", "ADC_V_DC": "V_DC",
             "ADC_V_NDET": "V_NDET", "ADC_T_L1": "T_L1", "ADC_T_L4": "T_L4", "ADC_T_AMB": "T_AMB", "VREFHI": "REF_3V0", "VREFLO": "DGND",
-            "X1": "XTAL1", "X2": "XTAL2", "~{XRS}": "RESET_N", "MCAN_TX": "CAN_TXD", "MCAN_RX": "CAN_RXD", "SPIA_SIMO": "ETH_MOSI",
-            "SPIA_SOMI": "ETH_MISO", "SPIA_CLK": "ETH_SCLK", "SPIA_STE": "ETH_CS_N", "GPIO_ETH_INT": "ETH_INT_N", "GPIO_ETH_RST": "ETH_RST_N",
+            "X1": "XTAL1", "X2": "XTAL2", "~{XRS}": "RESET_N", "MCAN_TX": "CAN_TXD", "MCAN_RX": "CAN_RXD",
             "ECAP1_TEMP": "TEMP_MUX", "GPIO_TMUX_S0": "TMUX_S0", "GPIO_TMUX_S1": "TMUX_S1", "GPIO_TMUX_S2": "TMUX_S2", "GPIO_TMUX_S3": "TMUX_S3",
             "I2CA_SDA": "I2C_SDA", "I2CA_SCL": "I2C_SCL", "GPIO_K3_ON": "K3_ON", "GPIO_FAN_PWM": "FAN_PWM", "ECAP2_FAN_TACH": "FAN_TACH",
             "GPIO_CB_A_OK": "CROWBAR_A_OK", "GPIO_CB_B_OK": "CROWBAR_B_OK", "GPIO_RATIO_SEL": "RATIO_SEL", "GPIO_LED_RUN": "LED_RUN",
             "GPIO_LED_FAULT": "LED_FAULT", "GPIO_LED_COMM": "LED_COMM", "SCIA_TX": "UART_TX", "SCIA_RX": "UART_RX", "TMS": "JTAG_TMS",
-            "TCK": "JTAG_TCK", "TDI": "JTAG_TDI", "TDO": "JTAG_TDO", "VDDIO": "+3V3", "VDDA": "+3V3A", "VSS": "DGND", "VSSA": "DGND"}
-mcu = c.put("SST:TMS320F280039C_functional", "U", "TMS320F280039CPZ", G(400), G(130), 0, mcu_nets, mpn="TMS320F280039CPZ", mfr="Texas Instruments", verify=PLACE, show_value=False)
+            "TCK": "JTAG_TCK", "TDI": "JTAG_TDI", "TDO": "JTAG_TDO", "VDDIO": "+3V3", "VDDA": "+3V3A", "VDD": "+1V2", "VSS": "DGND", "VSSA": "DGND", "GPIO_PHY_PDN": "EC_PHY_PD_N",
+            "ESC_MDIO_CLK": "EC_MDC", "ESC_MDIO_DATA": "EC_MDIO", "ESC_PHY_CLK": "EC_PHY_CLK", "ESC_PHY_RESETn": "EC_PHY_RST_N", "ESC_I2C_SDA": "EC_SDA", "ESC_I2C_SCL": "EC_SCL",
+            "ESC_LED_RUN": "LED_ECRUN", "ESC_LED_ERR": "LED_ECERR", "ESC_LED_LINK0": "LED_ECL0", "ESC_LED_LINK1": "LED_ECL1"}
+mcu_nets.update({f"ESC_P{k}_{n}": f"EC{k}_{n}" for k in (0, 1) for n in ESC_PORT})
+mcu = c.put("SST:TMS320F28P650DK_functional", "U", "TMS320F28P650DK9PTP", G(400), G(200), 0, mcu_nets, mpn="TMS320F28P650DK9PTP", mfr="Texas Instruments",
+            verify=PLACE + "; orderable code and 176-pin package to be confirmed; EtherCAT pins are fixed-function choices in the pin-mux", show_value=False)
 for name, net in mcu_nets.items():
     c.end(mcu, name, net, 7.62)
 
@@ -295,6 +300,9 @@ for k in range(6):
     decouple(c, "100n", G(40 + k * 18), G(418), "+3V3", "DGND")
 decouple(c, "10u", G(150), G(418), "+3V3", "DGND", fp=C1206)
 decouple(c, "2.2u", G(170), G(418), "+3V3A", "DGND")
+for k in range(4):
+    decouple(c, "100n" if k else "10u", G(40 + k * 18), G(438), "+1V2", "DGND", **({} if k else {"fp": C1206}))
+c.remark("+1V2 core rail: internal regulator assumed, external capacitors only - confirm in the datasheet.", 115, 440)
 
 c.heading("Power-stage temperature multiplexer (12 gate-driver APWM signals)", 25, 455)
 mux = {f"I{i}": f"TEMP_{i}" for i in range(12)}
@@ -338,45 +346,49 @@ jc = c.put("Connector_Generic:Conn_01x04", "J", "CAN", G(790), G(90), 180, {1: "
 for pin, net in ((1, "CANH"), (2, "CANL"), (3, "CAN_GND"), (4, "PE")):
     c.end(jc, pin, net, 7.62, kind="label")
 
-# ------------------------------------------------------------------ Ethernet
-c.heading("Ethernet", 560, 175)
-eth = {"TXN": "ETH_TXN", "TXP": "ETH_TXP", "RXN": "ETH_RXN", "RXP": "ETH_RXP", "AVDD": "+3V3_ETH", "AGND": "DGND", "VDD": "+3V3", "GND": "DGND",
-       "EXRES1": "ETH_EXRES", "TOCAP": "ETH_TOCAP", "1V2O": "ETH_1V2", "XI/CLKIN": "ETH_XI", "XO": "ETH_XO", "~{SCS}": "ETH_CS_N", "SCLK": "ETH_SCLK",
-       "MISO": "ETH_MISO", "MOSI": "ETH_MOSI", "~{INT}": "ETH_INT_N", "~{RST}": "ETH_RST_N", "PMODE0": "+3V3", "PMODE1": "+3V3", "PMODE2": "+3V3",
-       "RSVD": "DGND", "LINKLED": "ETH_LED_LINK", "ACTLED": "ETH_LED_ACT"}
-ue = c.put("Interface_Ethernet:W5500", "U", "W5500", G(660), G(280), 0, eth, mpn="W5500", mfr="WIZnet",
-           verify="library symbol; strap and reserved-pin wiring from memory - VERIFY against reference design", show_value=False, text_at=(35.56, -40.64))
-c.fanout(ue, eth, 7.62, label_rails=True)
-jr = c.put("Connector:RJ45_Hanrun_HR911105A_Horizontal", "J", "RJ45 with magnetics", G(790), G(290), 180,
-           {"TD+": "ETH_TXP", "TD-": "ETH_TXN", "RD+": "ETH_RXP", "RD-": "ETH_RXN", "TCT": "ETH_CT", "RCT": "ETH_CT", "SH": "PE"},
-           mpn="HR911105A", mfr="HanRun", verify="library symbol; LED pins unconnected; termination network per WIZnet reference design to be added", text="above", show_value=False)
-for name, net in (("TD+", "ETH_TXP"), ("TD-", "ETH_TXN"), ("RD+", "ETH_RXP"), ("RD-", "ETH_RXN"), ("TCT", "ETH_CT"), ("RCT", "ETH_CT"), ("SH", "PE")):
-    c.end(jr, name, net, 7.62, kind="label")
-yb_ = G(390)
-fb = c.put("Device:FerriteBead", "FB", "600R@100MHz", G(575), yb_, 90, {1: "+3V3", 2: "+3V3_ETH"}, fp="Inductor_SMD:L_0805_2012Metric")
+# ------------------------------------------------------------------ EtherCAT (two ports)
+c.heading("EtherCAT: on-chip slave controller, two MII PHYs (in power-down whenever EtherCAT is not used)", 860, 185)
+for k in (0, 1):
+    yk = G(270 + k * 190)
+    phy = {"TX_CLK": f"EC{k}_TX_CLK", "TX_EN": f"EC{k}_TX_ENA", "TXD_0": f"EC{k}_TX_D0", "TXD_1": f"EC{k}_TX_D1", "TXD_2": f"EC{k}_TX_D2", "TXD_3/SNI_MODE": f"EC{k}_TX_D3",
+           "RX_CLK": f"EC{k}_RX_CLK", "RX_DV/MII_MODE": f"EC{k}_RX_DV", "RX_ER/MDIX_EN": f"EC{k}_RX_ERR", "RXD_0/PHY_AD1": f"EC{k}_RX_D0", "RXD_1/PHY_AD2": f"EC{k}_RX_D1",
+           "RXD_2/PHY_AD3": f"EC{k}_RX_D2", "RXD_3/PHY_AD4": f"EC{k}_RX_D3", "MDIO": "EC_MDIO", "MDC": "EC_MDC", "~{RESET}": "EC_PHY_RST_N", "X1": "EC_PHY_CLK",
+           "AN0/LED_LINK": f"EC{k}_LINK", "PWR_DOWN/INT": "EC_PHY_PD_N", "TD+": f"EC{k}_TXP", "TD-": f"EC{k}_TXN", "RD+": f"EC{k}_RXP", "RD-": f"EC{k}_RXN",
+           "AVDD33": "+3V3_ETH", "IOVDD33": "+3V3_ETH", "AGND": "DGND", "DGND": "DGND", "IOGND": "DGND", "PFBIN1": f"EC{k}_PFB", "PFBIN2": f"EC{k}_PFB", "PFBOUT": f"EC{k}_PFB",
+           "RBIAS": f"EC{k}_RBIAS"}
+    up = c.put("Interface_Ethernet:DP83848C", "U", "DP83848C (candidate PHY)", G(930), yk, 0, phy, mpn="DP83848CVV", mfr="Texas Instruments",
+               verify="candidate MII PHY; confirm against the EtherCAT PHY selection guide (DP83822 is the usual choice); address and mode strap resistors not drawn", show_value=False,
+               text_at=(30.48, -45.72))
+    c.fanout(up, phy, 7.62, label_rails=True)
+    jr = c.put("Connector:RJ45_Hanrun_HR911105A_Horizontal", "J", f"EtherCAT {'IN' if k == 0 else 'OUT'} (RJ45 with magnetics)", G(1100), yk, 180,
+               {"TD+": f"EC{k}_TXP", "TD-": f"EC{k}_TXN", "RD+": f"EC{k}_RXP", "RD-": f"EC{k}_RXN", "TCT": "+3V3_ETH", "RCT": "+3V3_ETH", "SH": "PE"},
+               mpn="HR911105A", mfr="HanRun", verify="library symbol; LED pins unconnected", text="above", show_value=False)
+    for name, net in (("TD+", f"EC{k}_TXP"), ("TD-", f"EC{k}_TXN"), ("RD+", f"EC{k}_RXP"), ("RD-", f"EC{k}_RXN"), ("TCT", "+3V3_ETH"), ("RCT", "+3V3_ETH"), ("SH", "PE")):
+        c.end(jr, name, net, 7.62, kind="label")
+    yp_ = yk + G(85)
+    for j, net in enumerate((f"EC{k}_TXP", f"EC{k}_TXN", f"EC{k}_RXP", f"EC{k}_RXN")):
+        two(c, "Device:R", "R", "49R9 1%", G(870 + j * 20), yp_, "+3V3_ETH", net, fp=R0603, text="right")
+    two(c, "Device:R", "R", "4k87 1%", G(955), yp_, f"EC{k}_RBIAS", "DGND", fp=R0603, text="right")
+    two(c, "Device:C", "C", "10u", G(980), yp_, f"EC{k}_PFB", "DGND", fp=C1206, text="right")
+    two(c, "Device:C", "C", "100n", G(1000), yp_, f"EC{k}_PFB", "DGND", fp=C0603, text="right")
+    for j in range(3):
+        decouple(c, "100n", G(1025 + j * 16), yp_, "+3V3_ETH", "DGND")
+yb_ = G(650)
+fb = c.put("Device:FerriteBead", "FB", "600R@100MHz", G(875), yb_, 90, {1: "+3V3", 2: "+3V3_ETH"}, fp="Inductor_SMD:L_0805_2012Metric")
 c.wire(fb.p(1), (fb.p(1)[0] - 5.08, yb_))
 c.term("+3V3", (fb.p(1)[0] - 5.08, yb_), 180)
 c.wire(fb.p(2), (fb.p(2)[0] + 5.08, yb_))
 c.term("+3V3_ETH", (fb.p(2)[0] + 5.08, yb_), 0, kind="label")
-for k in range(4):
-    decouple(c, "100n", G(625 + k * 16), yb_ + 2.54, "+3V3_ETH", "DGND")
-decouple(c, "10u", G(690), yb_ + 2.54, "+3V3_ETH", "DGND", fp=C1206)
-two(c, "Device:R", "R", "12k4 1%", G(712), yb_ + 2.54, "ETH_EXRES", "DGND", fp=R0603, text="right")
-two(c, "Device:C", "C", "4.7u", G(736), yb_ + 2.54, "ETH_TOCAP", "DGND", fp=C0603, text="right")
-two(c, "Device:C", "C", "10n", G(758), yb_ + 2.54, "ETH_1V2", "DGND", fp=C0603, text="right")
-two(c, "Device:C", "C", "100n", G(780), yb_ + 2.54, "ETH_CT", "DGND", fp=C0603, text="right")
-yx_ = G(425)
-c.lab("ETH_XI", (G(575), yx_), 180)
-ye_ = c.put("Device:Crystal", "Y", "25 MHz", G(598), yx_, 0, {1: "ETH_XI", 2: "ETH_XO"}, fp="")
-c.wire((G(575), yx_), ye_.p(1))
-c.wire(ye_.p(2), (G(621), yx_))
-c.lab("ETH_XO", (G(621), yx_), 0)
-for xx, net in ((G(583), "ETH_XI"), (G(613), "ETH_XO")):
-    cc = Cv(c, "18p", xx, yx_ + 7.62, net, "DGND", text="left")
-    c.wire((xx, yx_), cc.p(1))
-    c.pwr("DGND", cc.p(2), "gnd")
-led(c, G(660), yx_, "ETH_LED_LINK", "LINK", "330R")
-led(c, G(660), yx_ + 12.7, "ETH_LED_ACT", "ACT", "330R")
+decouple(c, "10u", G(905), yb_ + 2.54, "+3V3_ETH", "DGND", fp=C1206)
+ee2 = c.put("Memory_EEPROM:24LC256", "U", "24LC256 (EtherCAT configuration)", G(960), yb_ + 20, 0,
+            {"A0": "DGND", "A1": "DGND", "A2": "DGND", "GND": "DGND", "SDA": "EC_SDA", "SCL": "EC_SCL", "WP": "DGND", "VCC": "+3V3"},
+            fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", mpn="24LC256-I/SN", mfr="Microchip", verify=CAND + "; size per the EtherCAT slave information file", show_value=False)
+for name, net in (("A0", "DGND"), ("A1", "DGND"), ("A2", "DGND"), ("GND", "DGND"), ("SDA", "EC_SDA"), ("SCL", "EC_SCL"), ("WP", "DGND"), ("VCC", "+3V3")):
+    c.end(ee2, name, net, 5.08)
+for j, (net, rail, val) in enumerate((("EC_SDA", "+3V3", "2k2"), ("EC_SCL", "+3V3", "2k2"), ("EC_PHY_PD_N", "DGND", "10k"), ("EC_PHY_RST_N", "DGND", "10k"), ("EC0_LINK", "+3V3", "10k"), ("EC1_LINK", "+3V3", "10k"))):
+    pull(c, G(1030 + j * 30), yb_ + 20, net, rail, val)
+for j, n in enumerate(("ECRUN", "ECERR", "ECL0", "ECL1")):
+    led(c, G(870 + (j % 2) * 60), yb_ + 55 + (j // 2) * 13, f"LED_{n}", n)
 
 # ------------------------------------------------------------------ memory, clock, status, fans, service
 c.heading("Memory, real-time clock", 560, 465)
@@ -396,12 +408,14 @@ c.wire(yr2.p(2), (G(708), yr_))
 c.lab("RTC_XO", (G(708), yr_), 0)
 decouple(c, "100n", G(750), G(505), "+3V3", "DGND")
 
-c.heading("Crowbar status (isolated), fans, indicators, service connectors", 560, 590)
+c.heading("Crowbar status (isolated, on the power board), fans, indicators, service connectors", 560, 590)
+kigen.CUR_BOARD = "MAIN"                # optocouplers bridge the isolation barrier on the power board
 for k, ab in enumerate("AB"):
     oc = c.put("Isolator:TLP291", "U", "TLP291", G(600 + k * 80), G(620), 0, {1: f"CB{ab}_MON_A", 2: f"CB{ab}_MON_K", 3: "DGND", 4: f"CROWBAR_{ab}_OK"}, mpn="TLP291", mfr="Toshiba",
                verify="pin roles assumed 1=anode 2=cathode 3=emitter 4=collector - VERIFY", show_value=False)
     for pin, net in ((1, f"CB{ab}_MON_A"), (2, f"CB{ab}_MON_K"), (3, "DGND"), (4, f"CROWBAR_{ab}_OK")):
         c.end(oc, pin, net, 5.08)
+kigen.CUR_BOARD = "CARD"
 xq_, yq_ = G(600), G(690)
 qf_ = c.put("Transistor_FET:BSS138", "Q", "BSS138", xq_, yq_, 0, {1: "FAN_GATE", 2: "DGND", 3: "FAN_NEG"}, text="right")
 rg_ = Rh(c, "100R", xq_ - 22.86, yq_, "FAN_PWM", "FAN_GATE")
@@ -433,7 +447,7 @@ for pin, net in ((1, "JTAG_TMS"), (2, "DGND"), (3, "JTAG_TDI"), (4, "DGND"), (5,
 ju = c.put("Connector_Generic:Conn_01x04", "J", "Service UART (isolated adapter only)", G(1000), G(150), 180, {1: "+3V3", 2: "UART_TX", 3: "UART_RX", 4: "DGND"}, fp="", text="above")
 for pin, net in ((1, "+3V3"), (2, "UART_TX"), (3, "UART_RX"), (4, "DGND")):
     c.end(ju, pin, net, 7.62, kind="label")
-c.remark("OV_TRIP_N: reserved trip-zone input for a hardware over-voltage signal; pulled up, not yet driven.\nEthernet: the W5500 is put into power-down by firmware whenever no link is active (saves about 0.4 W).", 25, 600)
+c.remark("OV_TRIP_N: reserved trip-zone input for a hardware over-voltage signal; pulled up, not yet driven.\nEtherCAT: firmware holds both PHYs in power-down whenever the bus is not in use (each draws a few tenths of a watt).", 25, 600)
 
 # ---- sensing, on the same page
 sn = kiwire.Shifted(c, 0, G(790))
@@ -442,7 +456,7 @@ OPA = dict(mpn="OPA2376AIDR", mfr="Texas Instruments", verify="candidate op amp 
 
 def iso_amp(sh, ox, oy, tag, hi, lo, r_series, n_series, out, opref, unit):
     hg, hv1, hv2, ldo = f"{tag}_HG", f"{tag}_HV1", f"{tag}_HV2", f"{tag}_LDO"
-    sh.heading(f"{out}: {hi} to {lo}, isolated", ox, oy - 4)
+    sh.heading(f"{out}: {hi} to {lo}, isolated (on the power board)", ox, oy - 4)
     x, y = ox + 150, oy + 38
     u = sh.put("Isolator_Analog:AMC3330", "U", "AMC3330DWER", x, y, 0,
                {6: f"{tag}_INP", 7: hg, 8: hg, 2: hg, 1: hv1, 3: hv1, 5: hv2, 16: "+3V3A", 12: "+3V3A", 15: "DGND", 9: "DGND", 13: ldo, 11: f"{tag}_OP", 10: f"{tag}_ON"},
@@ -513,6 +527,7 @@ def iso_amp(sh, ox, oy, tag, hi, lo, r_series, n_series, out, opref, unit):
     return op.ref
 
 
+kigen.CUR_BOARD = "MAIN"                # isolation amplifiers and their dividers are on the power board, beside the card connector
 chans = [("VSH", "VHV", "N", "499k", 4, "V_HV"), ("VSL", "VLV", "N", "220k", 4, "V_LV"), ("VSD", "DCP", "DCN", "499k", 6, "V_DC"), ("VSN", "N", "PE", "1M", 2, "V_NDET")]
 opref = None
 for k, ch in enumerate(chans):
@@ -524,6 +539,7 @@ for k, ch in enumerate(chans):
         sn.end(pw, 8, "+3V3A", 3.81)
         sn.end(pw, 4, "DGND", 3.81)
         decouple(sn, "100n", 440, 85 + (k // 2) * 105, "+3V3A", "DGND", text="right")
+kigen.CUR_BOARD = "CARD"
 sn.heading("Magnetics and ambient temperature (NTC dividers)", 25, 255)
 for k, n in enumerate(("T_L1", "T_L4", "T_AMB")):
     x = 50 + k * 60
@@ -543,6 +559,7 @@ for k, n in enumerate(("T_L1", "T_L4", "T_AMB")):
 # =====================================================================================
 # 04  Auxiliary power and protection
 # =====================================================================================
+kigen.CUR_BOARD = "MAIN"
 ap = sheet("04_aux_protection", "Auxiliary power, rails and protection hardware", "A1")
 ax = ap
 ax.heading("Three-input rectifier: the supply starts from whichever port is live", 25, 35)
@@ -586,7 +603,8 @@ ax.wire(rbond.p(2), (299.72, YG))
 ax.pwr("PE", (299.72, YG), "gnd", 90)
 ax.remark("Reinforced isolation: PS1 (line to SELV) and PS2-PS8 (SELV to each gate-drive domain).", 25, 155)
 
-ax.heading("Isolated gate-drive supplies: +15 V / -5 V, 2 W each, one per switching source node", 25, 185)
+kigen.CUR_BOARD = "CARD"
+ax.heading("Isolated gate-drive supplies: +15 V / -5 V, 2 W each, one per switching source node (on the plug-in card)", 25, 185)
 for k, (sup, what) in enumerate((("SA", "Q1A, Q2A"), ("PA", "Q3A, Q4A"), ("SB", "Q1B, Q2B"), ("PB", "Q3B, Q4B"), ("C", "QA"), ("D", "QC"), ("E", "QB, QD"))):
     x, y = 66.04 + k * 109.22, 215.9
     m = ax.put("Converter_DCDC:MGJ2D121505SC", "PS", "MGJ2D121505SC", x, y, 0, {1: "+12V", 2: "DGND", 7: f"VDD_{sup}", 6: f"COM_{sup}", 5: f"VEE_{sup}"},
@@ -607,7 +625,7 @@ for k, (sup, what) in enumerate((("SA", "Q1A, Q2A"), ("PA", "Q3A, Q4A"), ("SB", 
     shunt(ax, "Device:C", "C", "4.7u 25V", x + 22.86, m.p(7)[1], m.p(6)[1], f"VDD_{sup}", f"COM_{sup}", fp=C1206, text="right")
     shunt(ax, "Device:C", "C", "4.7u 25V", x + 33.02, m.p(6)[1], m.p(5)[1], f"COM_{sup}", f"VEE_{sup}", fp=C1206, text="right")
 
-ax.heading("Logic rails", 25, 275)
+ax.heading("Logic rails (on the plug-in card)", 25, 275)
 for k, (rail, rtop, rbot, sw) in enumerate((("+5V", "100k 1%", "13k3 1%", "A"), ("+3V3", "100k 1%", "22k1 1%", "B"))):
     x, y = 91.44 + k * 215.9, 325.12
     u = ax.put("Regulator_Switching:TPS54202DDC", "U", "TPS54202", x, y, 0, {"GND": "DGND", "SW": f"SW_{sw}", "VIN": "+12V", "FB": f"FB_{sw}", "EN": f"EN_{sw}", "BOOT": f"BOOT_{sw}"},
@@ -660,6 +678,7 @@ co = Cv(ax, "1u", xo_, ld.p("OUT")[1] + 10.16, "+3V3A", "DGND")
 ax.wire((xo_, ld.p("OUT")[1]), co.p(1))
 ax.pwr("DGND", co.p(2), "gnd")
 
+kigen.CUR_BOARD = "MAIN"
 pr = kiwire.Shifted(ap, 0, G(400))
 pr.heading("PROTECTION HARDWARE ON THE 120 V PORT - unvalidated first-pass circuits", 25, 22, 2.6)
 SCR = dict(fp="Package_TO_SOT_THT:TO-247-3_Vertical", mpn="VS-70TPS12PBF", mfr="Vishay", verify=CAND + "; pin order K-A-G assumed - VERIFY")

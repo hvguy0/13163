@@ -1,4 +1,4 @@
-# Non-isolated block: current design (revision F, interleaved)
+# Non-isolated block: current design (revision G, interleaved)
 
 Bidirectional AC chopper, 120 V to 277 V or 230 V, 10 kW continuous, 20 kW for
 10 s, designed for at least 99.06 % efficiency at 35 % load, with no port
@@ -30,7 +30,7 @@ auxiliaries, which was harmless at 10 kW and is fatal here.
    50 kHz.
 2. **Two interleaved phases (revision F).** The power stage is split into two
    identical phases switching 180 degrees apart, each with its own inductor
-   and current sensor. The silicon is unchanged in total (40 devices). What
+   and current sensor. What
    interleaving buys: the ripple current in the port capacitors falls sharply
    (output 2.9 A rms at full load), so capacitor loss drops from 2.2 W to
    0.4 W at 35 % load, the low-voltage port capacitance can be halved, and the
@@ -46,7 +46,15 @@ auxiliaries, which was harmless at 10 kW and is fatal here.
    dissipation.
 5. **No port contactors.** The low-side over-voltage protection is duplicated
    instead: two crowbar devices, each with its own hardware trip.
-6. **Bipolar gate drive kept** (+15 V / -5 V), with adaptive dead time. The
+6. **Lighter inductors, paid for with more silicon (revision G).** Each
+   switch group has six devices, not five (48 in the chopper). The lower
+   conduction loss is spent on a smaller inductor: three stacked E65/32/27
+   ferrite sets per phase, 1.5 kg, against 3.3 kg on two E100/60/28 sets in
+   revision F. Predicted efficiency and cost are unchanged to within the
+   accuracy of the model; inductor weight falls from 6.6 kg to 3.0 kg for the
+   pair. `INTERLEAVING.md` has the comparison, including why two phases were
+   kept.
+7. **Bipolar gate drive kept** (+15 V / -5 V), with adaptive dead time. The
    model now includes the body-diode conduction loss during dead time.
 
 ## 3. Selected design
@@ -54,8 +62,8 @@ auxiliaries, which was harmless at 10 kW and is fatal here.
 | Item | Value |
 |---|---|
 | Topology | Two-phase interleaved bidirectional AC chopper; see `../kicad/` |
-| Switches | 8 groups of 5 x 1200 V 40 mohm SiC TO-247-4 (40 devices), one driver per group |
-| Inductors | 2 x 32 uH, each on 2 stacked E100/60/28 ferrite sets, 11 turns of 58 mm^2 litz, 7 mm total gap, 0.89 mohm, 3.3 kg |
+| Switches | 8 groups of 6 x 1200 V 40 mohm SiC TO-247-4 (48 devices), one driver per group |
+| Inductors | 2 x 32 uH, each on 3 stacked E65/32/27 ferrite sets, 10 turns of 16 mm^2 litz, 6.3 mm total gap, 3.2 mohm, 1.5 kg (model values; a winding design is still to be done) |
 | Switching frequency | 50 kHz minimum per phase, raised automatically at light load |
 | Standby | 4.0 W |
 | Path resistance targets | 2.5 mohm total on the 120 V side, 5.5 mohm on the high side |
@@ -63,9 +71,9 @@ auxiliaries, which was harmless at 10 kW and is fatal here.
 
 | | 120 V to 277 V | 120 V to 230 V |
 |---|---|---|
-| **Efficiency at 35 % load** | **99.16 %** (29.6 W, 60 kHz) | **99.19 %** (28.6 W, 50 kHz) |
-| Efficiency at 100 % load | 98.56 % (146 W) | 98.59 % (143 W) |
-| 20 kW for 10 s | 482 W, junction 92 C | 482 W, junction 90 C |
+| **Efficiency at 35 % load** | **99.16 %** (29.6 W, 60 kHz) | **99.19 %** (28.7 W, 50 kHz) |
+| Efficiency at 100 % load | 98.58 % (144 W) | 98.62 % (140 W) |
+| 20 kW for 10 s | 461 W, junction 89 C | 461 W, junction 88 C |
 
 These figures include 2.4 W for the high-voltage port resonance damper (see
 `IEEE519.md`). Margin to 99.06 % is about 3.6 W. The single-phase revision E
@@ -77,8 +85,8 @@ Efficiency against load, 120 V to 277 V:
 
 | Load | 10 % | 20 % | 35 % | 50 % | 75 % | 100 % |
 |---|---|---|---|---|---|---|
-| Efficiency | 98.4 % | 99.0 % | 99.16 % | 98.9 % | 98.7 % | 98.56 % |
-| Loss | 16 W | 19 W | 30 W | 53 W | 98 W | 146 W |
+| Efficiency | 98.4 % | 99.0 % | 99.16 % | 98.9 % | 98.7 % | 98.58 % |
+| Loss | 17 W | 20 W | 30 W | 55 W | 98 W | 144 W |
 
 The step down between 35 % and 50 % is where soft switching is lost.
 
@@ -86,18 +94,22 @@ The step down between 35 % and 50 % is where soft switching is lost.
 
 | Item | 35 % load | 100 % load |
 |---|---|---|
-| Switch conduction | 11.6 W | 78.9 W |
+| Switch conduction | 9.6 W | 65.7 W |
 | Standby | 4.0 W | 4.0 W |
+| Gate drive | 3.4 W | 2.8 W |
+| Inductor copper | 3.4 W | 14.0 W |
 | Fuses, EMI chokes, busbars | 3.0 W | 24.5 W |
-| Gate drive | 2.8 W | 2.3 W |
 | Harmonic damping network | 2.4 W | 2.4 W |
-| Switching | 2.0 W | 19.8 W |
-| Inductor core | 2.0 W | 2.4 W |
-| Inductor copper | 0.9 W | 3.9 W |
+| Switching | 1.7 W | 20.8 W |
+| Inductor core | 1.2 W | 1.5 W |
 | Body diode during dead time | 0.6 W | 1.2 W |
 | Capacitor ESR | 0.4 W | 1.0 W |
 | Fans | 0 | 6.0 W |
-| **Total** | **29.6 W** | **146.4 W** |
+| **Total** | **29.6 W** | **143.9 W** |
+
+Against revision F the switches lose 2 W less at 35 % load and the smaller
+inductor loses 1.7 W more (its winding window is a quarter of the size, so
+its copper loss is nearly four times higher).
 
 ## 5. How firm the result is
 
@@ -110,9 +122,16 @@ Each line changes one assumption and shows the 35 % efficiency that results:
 | On-resistance 20 % higher | 99.10 % |
 | Switching loss doubled | 99.11 % |
 | Path resistance 50 % higher | 99.12 % |
-| Inductor loss 50 % higher | 99.12 % |
+| Inductor loss 50 % higher | 99.10 % |
 
 Every single case now stays above 99.06 %; all five together would not.
+**Not yet in the model:** the standby budget of 4.0 W was drawn up for the
+earlier controller with its Ethernet port powered down. Revision G uses the
+TMS320F28P650DK with two EtherCAT ports, and an EtherCAT link cannot be idled
+while the unit is on the bus. My estimate is 0.8 to 1.2 W more (two PHYs and a
+larger processor), which would put the 35 % point at about 99.13 %. This is an
+estimate from typical figures, not from the datasheets.
+
 99.06 % still has to be proven on hardware, with standby power and the
 passive path as the items to watch.
 
@@ -120,9 +139,9 @@ passive path as the items to watch.
 
 | Item | Prototype | 1000 units |
 |---|---|---|
-| SiC switches | $480 | $260 |
+| SiC switches | $576 | $312 |
 | Gate drives | $144 | $72 |
-| Inductors (2 phases) | $320 | $134 |
+| Inductors (2 phases) | $174 | $73 |
 | Two extra isolated gate supplies | $30 | $14 |
 | Heatsink and fans | $84 | $37 |
 | Port capacitors, snubber | $60 | $25 |
@@ -131,13 +150,16 @@ passive path as the items to watch.
 | EMI filters (2 ports) | $380 | $160 |
 | Sensing, control, aux supply | $550 | $190 |
 | PCBs, busbars, enclosure | $400 | $180 |
-| Assembly and test | $400 | $158 |
-| **Total** | **$3,208** | **$1,350** |
+| Assembly and test | $420 | $168 |
+| **Total** | **$3,178** | **$1,350** |
 
 Manufactured cost (parts, assembly, test); not a selling price, and it does
 not include the STATCOM. Interleaving adds about $53 at volume over revision
 E ($1,297), almost all of it the second inductor. The heatsink line predates
 the mechanical concept in `MECHANICAL.md` and is probably low by $30 to $60.
+The inductor price is scaled from ferrite and copper weight, not quoted. The
+plug-in card, its eight connector pairs and the EtherCAT parts are not
+priced separately; expect $40 to $70 more at volume.
 
 | Configuration | Continuous / peak | 1000-unit cost |
 |---|---|---|
@@ -172,11 +194,13 @@ the same reasoning for removing them applies.
 1. Regulatory applicability of the 99.06 % figure: see `CERTIFICATION.md`.
 2. Replace estimated device data with datasheet values, especially output
    charge and turn-off energy, which set the soft-switching boundary.
-3. Zero-voltage switching holds over 83 % of the line cycle at 277 V; near the
+3. Zero-voltage switching holds over 75 % of the line cycle at 277 V (six
+   devices have more output capacitance to discharge than five); near the
    voltage zero crossing the energy is too small. The model accounts for the
    residual loss but it has not been simulated at circuit level.
 4. Variable-frequency control, zero-crossing commutation and current sharing
-   among five paralleled devices and between the two phases are not simulated.
+   among six paralleled devices and between the two phases are not simulated.
 5. The inductor's ripple-current loss uses an assumed AC resistance factor of
-   3; with a 7 mm gap, fringing loss needs a proper design.
+   3; with a 6 mm gap in a small window, fringing loss needs a proper design,
+   and the smaller inductor makes this the least certain loss in the table.
 6. Crowbar and fuse coordination is not calculated.

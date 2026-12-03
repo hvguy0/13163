@@ -170,6 +170,7 @@ class WSheet(kigen.Sheet):
                 self.pinpts.append(pt)
         if set(nets) - used:
             raise KeyError(f"{ref} {lib_id}: no such pin(s) {sorted(set(nets) - used)}")
+        kigen.BOARD_OF.setdefault(ref, kigen.CUR_BOARD)
         kigen.ALL_PARTS.append((self.fname, ref, value, lib_id, fp, mpn, mfr, verify, netmap))
         return part
 
@@ -249,7 +250,7 @@ class WSheet(kigen.Sheet):
                 self.wire(p0, pt)
                 self.term(net, pt, a, kind="label" if (label_rails and (net in self.RAILS)) else "auto")
 
-    RAILS = ("DGND", "PE", "+3V3", "+3V3A", "+5V", "+12V", "+3V3_ETH", "CAN_GND")
+    RAILS = ("DGND", "PE", "+3V3", "+3V3A", "+5V", "+12V", "+3V3_ETH", "CAN_GND", "+1V2")
 
     def term(self, net, pt, ang, kind="auto"):
         """Power symbol for rails (oriented along `ang`), global label otherwise."""
