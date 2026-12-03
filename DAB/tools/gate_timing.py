@@ -19,16 +19,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GL = json.load(open(os.path.join(HERE, "..", "kicad", "sst10kva", "gate_lengths.json")))
 
 # ---- device (C3M0040120K)
-VTH_MIN, VTH_TYP, VTH_MAX = 1.8, 2.7, 3.6      # V at 25 C (distributor listing of the datasheet table)
+VTH_MIN, VTH_TYP, VTH_MAX = 1.8, 2.7, 3.6      # V at 25 C (Wolfspeed datasheet, 2023)
 VTH_LOT = 0.3                                  # V, +/- spread assumed inside one production lot (EST)
 VTH_TC = -3.3e-3                               # V/K (2.7 V at 25 C, 2.2 V at 175 C)
-CISS, CGD, CDS = 2.9e-9, 60e-12, 150e-12       # F; CGD and CDS are charge-equivalent values at about 400 V (EST)
-RG_INT, RG_INT_TOL = 3.5, 0.20                 # ohm (EST), relative spread (EST)
+CISS, CGD, CDS = 2.9e-9, 60e-12, 150e-12       # F; Ciss from the datasheet; CGD and CDS are charge-equivalent values at about 400 V
+                                               # (EST from Qgd = 28 nC at 800 V and Co(tr) = 197 pF)
+RG_INT, RG_INT_TOL = 3.5, 0.20                 # ohm (datasheet), relative spread (EST)
 CISS_TOL = 0.10                                # (EST)
 GFS, I_GFS = 21.0, 33.0                        # S at A  -> square-law constant
 KSQ = GFS ** 2 / (4 * I_GFS)
 RDS = 0.040 * 1.3                              # ohm, hot
-I_PULSE_LIMIT = 160.0                          # A, pulsed drain-current rating (EST, recalled)
+I_PULSE_LIMIT = 223.0                          # A, pulsed drain-current rating (datasheet)
 RTH_JS = 0.46 + 0.45 + 0.3                     # K/W junction to sink including pad (EST)
 # ---- drive
 VON, VOFF = 15.0, -5.0
@@ -55,12 +56,13 @@ def ladder(net, lmm):
     return np.array(seg), d
 
 
-def switch(net, lmm, vth, rg, cgs, i0, vbus, on, vdd=VON, t_end=260e-9):
+def switch(net, lmm, vth, rg, cgs, i0, vbus, on, vdd=VON, t_end=260e-9, rsh=None):
     """Hard-switched event of one group.  vth, rg, cgs: arrays (samples, devices), device 0 nearest the driver.
     Returns per device: time the channel starts (on) or stops (off) conducting, peak current, energy."""
     L, _ = ladder(net, lmm)
     S, N = vth.shape
-    vd, rsh = (vdd, R_ON + R_DRV_ON) if on else (VOFF, R_OFF + R_DRV_OFF)
+    vd, rsh0 = (vdd, R_ON + R_DRV_ON) if on else (VOFF, R_OFF + R_DRV_OFF)
+    rsh = rsh0 if rsh is None else rsh
     i = np.zeros((S, N)); vgs = np.full((S, N), VOFF if on else vdd)
     vds = np.full(S, vbus if on else i0 * RDS / N)
     tx = np.full((S, N), np.nan); ipk = np.zeros((S, N)); e = np.zeros((S, N))
@@ -113,6 +115,49 @@ def group_case(net, lname, kind, i0, vbus, rng):
         out["on" if on else "off"] = dict(spread_ns=float(spread.max() * 1e9), spread_typ_ns=float(np.median(spread) * 1e9),
                                          mean_delay_ns=float(np.nanmean(tx) * 1e9), ipk_max=float(ipk.max()), ipk_share=float(ipk.max() / (i0[0 if on else 1] / n)),
                                          e_ratio=float((e.max(1) / e.mean(1)).max()), e_mean_uj=float(e.mean() * 1e6), e_max_uj=float(e.max() * 1e6))
+    return out
+
+
+def architectures(rng):
+    """The gate network as drawn against alternatives, including a local booster at each row with separate turn-on and
+    turn-off resistors per device (the arrangement described for Tesla's paralleled-discrete inverters)."""
+    GL["ROW"] = dict(card_mm=0.0, main=[[15 + 20 * k, True] for k in range(6)])     # booster at the row end
+    long_net = max((k for k in GL if len(GL[k]["main"]) == 6 and k != "ROW"), key=lambda k: GL[k]["main"][-1][0])
+    cases = [  # name, net, H/mm, shared R on, shared R off, per-device R on, per-device R off (external, including Kelvin resistor)
+        ("As drawn: driver on card, shared 2.2 / 1.0 ohm, 3.3 + 1 ohm per device", long_net, 0.9e-9, 3.2, 1.4, 4.3, 4.3),
+        ("Driver on card, lower values, bus over return plane", long_net, 0.4e-9, 2.0, 0.4, 2.0, 2.0),
+        ("Booster at the row, bus over return plane, 10 ohm on / 4.7 ohm off per device", "ROW", 0.4e-9, 0.1, 0.1, 10.5, 5.2),
+        ("Booster at the row, bus over return plane, 4.7 ohm on / 2.2 ohm off per device", "ROW", 0.4e-9, 0.1, 0.1, 5.2, 2.7),
+        ("Booster at the row, bus over return plane, 2.2 ohm on / 1.0 ohm off per device", "ROW", 0.4e-9, 0.1, 0.1, 2.7, 1.5),
+    ]
+    out = []
+    print("\nGate-network alternatives (switching loss over the line cycle; worst-corner sharing at 20 kW peak)")
+    for name, net, lmm, rs_on, rs_off, rd_on, rd_off in cases:
+        v, _, cg = population(6, "nominal", rng)
+        sw = []
+        for p_frac, f_sw in ((1.0, 50e3), (0.35, 60e3)):
+            tot = 0.0; th = (np.arange(6) + 0.5) / 6 * np.pi / 2
+            for t_ in th:
+                s_ = np.sin(t_); vb = V_PK * s_; ia = 83.3 * np.sqrt(2) / 2 * p_frac * s_
+                rip = V_LO_PK * s_ * (1 - V_LO_PK / V_PK) / (f_sw * L_PH)
+                e = switch(net, lmm, v, v * 0 + RG_INT + rd_off, cg, ia + rip / 2, vb, False, t_end=200e-9, rsh=rs_off)[2].sum()
+                if ia - rip / 2 > 0:
+                    e += switch(net, lmm, v, v * 0 + RG_INT + rd_on, cg, ia - rip / 2, vb, True, t_end=200e-9, rsh=rs_on)[2].sum()
+                tot += e / len(th)
+            sw.append(2 * f_sw * tot)
+        vc, rgc, cgc = population(6, "corner", rng); d_int = rgc - (RG_INT + R_G + R_K)
+        on = switch(net, lmm, vc, RG_INT + rd_on + d_int, cgc, I_PEAK[0], V_PK, True, rsh=rs_on)
+        off = switch(net, lmm, vc, RG_INT + rd_off + d_int, cgc, I_PEAK[1], V_PK, False, rsh=rs_off)
+        vn, _, cn = population(6, "nominal", rng)
+        lay = switch(net, lmm, vn, vn * 0 + RG_INT + rd_on, cn, I_PEAK[0], V_PK, True, rsh=rs_on)[0]
+        ig_pk = (VON - VOFF) / (rs_on + (RG_INT + rd_on) / 6)
+        row = dict(name=name, sw100_w=sw[0], sw35_w=sw[1], ipk_corner=float(max(on[1].max(), off[1].max())),
+                   on_spread_corner_ns=float((np.nanmax(on[0], 1) - np.nanmin(on[0], 1)).max() * 1e9),
+                   on_spread_layout_ns=float((np.nanmax(lay) - np.nanmin(lay)) * 1e9), on_delay_ns=float(np.nanmean(lay) * 1e9), gate_peak_a=ig_pk)
+        out.append(row)
+        print(f"  {name:76s} sw {sw[0]:5.1f} W / {sw[1]:4.1f} W | corner peak {row['ipk_corner']:5.1f} A | spread layout {row['on_spread_layout_ns']:4.1f} ns,"
+              f" corner {row['on_spread_corner_ns']:4.1f} ns | delay {row['on_delay_ns']:4.0f} ns | peak gate current {ig_pk:4.1f} A")
+    del GL["ROW"]
     return out
 
 
@@ -175,6 +220,7 @@ def main():
             chk[f"{label}, {lname}"] = dict(sim_w=2 * f_sw * tot, model_w=model_w)
             print(f"switching loss, {label:10s}, gate bus {lname:38s}: simulated {2*f_sw*tot:5.1f} W   loss model {model_w} W")
     res["switching_speed_check"] = chk
+    arch = architectures(rng)
 
     # ---- 2. between groups
     print("\n2. Offsets between two groups that commutate with each other")
@@ -216,6 +262,7 @@ def main():
     print(f"   nominal delays, driver output to channel: on {min(nom[k][lname][0] for k in chop):.0f}-{max(nom[k][lname][0] for k in chop):.0f} ns, "
           f"off {min(nom[k][lname][1] for k in chop):.0f}-{max(nom[k][lname][1] for k in chop):.0f} ns; across all chopper groups the layout alone spreads {lay_on:.1f} / {lay_off:.1f} ns")
     worst = max(tot_on, tot_off)
+    res["architectures"] = arch
     res["between_groups"] = dict(budget=[dict(item=b[0], on_ns=b[1], off_ns=b[2]) for b in budget], worst_on_ns=tot_on, worst_off_ns=tot_off, rss_on_ns=rss[0], rss_off_ns=rss[1],
                                  nominal_delay_ns=nom)
 
@@ -276,7 +323,7 @@ def main():
     ax[1].bar(np.arange(4) - 0.2, pk2, 0.4, color="#72b7b2", label=f"10 kVA continuous (turn-off at {I_FULL[1]:.0f} A per phase)")
     ax[1].bar(np.arange(4) + 0.2, pk, 0.4, color="#f58518", label=f"20 kW peak (turn-off at {I_PEAK[1]:.0f} A per phase)")
     ax[1].axhline(I_PEAK[1] / 6, color="#f58518", ls=":", lw=1); ax[1].axhline(I_FULL[1] / 6, color="#72b7b2", ls=":", lw=1)
-    ax[1].axhline(I_PULSE_LIMIT, color="k", ls="--", lw=1); ax[1].text(3.4, I_PULSE_LIMIT - 8, "pulsed rating (recalled)", ha="right", fontsize=7)
+    ax[1].axhline(I_PULSE_LIMIT, color="k", ls="--", lw=1); ax[1].text(3.4, I_PULSE_LIMIT - 8, "pulsed rating", ha="right", fontsize=7)
     ax[1].set_xticks(range(4)); ax[1].set_xticklabels(lab, fontsize=8); ax[1].set_ylabel("A in the most loaded device during a switching edge"); ax[1].legend(fontsize=7)
     ax[1].set_title("Peak current in one device (dotted: equal share)", fontsize=10)
     names = [b[0].split(",")[0].split("(")[0].strip() for b in budget]

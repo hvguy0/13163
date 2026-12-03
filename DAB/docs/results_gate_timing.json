@@ -537,6 +537,58 @@
    "model_w": 1.7
   }
  },
+ "architectures": [
+  {
+   "name": "As drawn: driver on card, shared 2.2 / 1.0 ohm, 3.3 + 1 ohm per device",
+   "sw100_w": 46.16145845434388,
+   "sw35_w": 8.53784449717332,
+   "ipk_corner": 75.63227031636593,
+   "on_spread_corner_ns": 24.368,
+   "on_spread_layout_ns": 8.556000000000001,
+   "on_delay_ns": 58.974000000000004,
+   "gate_peak_a": 4.444444444444445
+  },
+  {
+   "name": "Driver on card, lower values, bus over return plane",
+   "sw100_w": 27.144860425219314,
+   "sw35_w": 0.8715625341847666,
+   "ipk_corner": 79.0813230159661,
+   "on_spread_corner_ns": 16.711999999999996,
+   "on_spread_layout_ns": 5.816000000000004,
+   "on_delay_ns": 39.89533333333333,
+   "gate_peak_a": 6.857142857142858
+  },
+  {
+   "name": "Booster at the row, bus over return plane, 10 ohm on / 4.7 ohm off per device",
+   "sw100_w": 25.78505305476306,
+   "sw35_w": 1.022619883882894,
+   "ipk_corner": 82.32658023623071,
+   "on_spread_corner_ns": 13.591999999999997,
+   "on_spread_layout_ns": 5.5480000000000045,
+   "on_delay_ns": 28.354666666666667,
+   "gate_peak_a": 8.21917808219178
+  },
+  {
+   "name": "Booster at the row, bus over return plane, 4.7 ohm on / 2.2 ohm off per device",
+   "sw100_w": 20.11258293507971,
+   "sw35_w": 0.12426414169139842,
+   "ipk_corner": 105.737128352783,
+   "on_spread_corner_ns": 17.204000000000004,
+   "on_spread_layout_ns": 8.536000000000001,
+   "on_delay_ns": 24.048000000000002,
+   "gate_peak_a": 12.903225806451612
+  },
+  {
+   "name": "Booster at the row, bus over return plane, 2.2 ohm on / 1.0 ohm off per device",
+   "sw100_w": 18.285010497687082,
+   "sw35_w": 0.09602129103360114,
+   "ipk_corner": 117.44057671011848,
+   "on_spread_corner_ns": 24.364,
+   "on_spread_layout_ns": 11.547999999999998,
+   "on_delay_ns": 22.343333333333337,
+   "gate_peak_a": 17.64705882352941
+  }
+ ],
  "between_groups": {
   "budget": [
    {

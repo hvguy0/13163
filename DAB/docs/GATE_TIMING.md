@@ -2,12 +2,13 @@
 
 Produced by `tools/gate_timing.py`, using gate-path lengths read from the
 boards by `kicad/pcb_gatelen.py`. It is a simulation of a simplified circuit,
-not a measurement. Device values marked "estimate" in the script (internal
-gate resistance, charge-equivalent capacitances, pulsed-current rating) are
-recalled or estimated; I could not open the Wolfspeed datasheet from here.
-The threshold range (1.8 / 2.7 / 3.6 V) is from a distributor's copy of the
-datasheet table, and the driver figures (30 ns part-to-part skew, 30 ns
-pulse-width distortion, both maximum) are from TI's UCC21750 datasheet.
+not a measurement. Threshold range, internal gate resistance, input
+capacitance and the 223 A pulsed-current rating are from the Wolfspeed
+C3M0040120K datasheet (2023 issue); the charge-equivalent capacitances are my
+reduction of its charge figures. Driver figures (30 ns part-to-part skew,
+30 ns pulse-width distortion, both maximum) are from TI's UCC21750 datasheet.
+Section 5 reviews the gate drive of Tesla's paralleled-discrete inverters and
+what it offers this design.
 
 ![Summary](img/gate_timing.png)
 
@@ -17,7 +18,7 @@ pulse-width distortion, both maximum) are from TI's UCC21750 datasheet.
 |---|---|
 | Worst offset between paralleled devices in one group | **About 25 ns at turn-on** (one device at 1.8 V threshold next to five at 3.6 V, longest bus). 17 ns for parts from one lot. Layout alone: 3 to 9 ns |
 | Worst offset between two groups that commutate | **About 90 ns** with everything at its limit in the bad direction; about 45 ns as a root-sum-square |
-| Does anything break? | No device limit is exceeded in the model. The most loaded device sees about 76 A during an edge at 20 kW peak (fair share 25 A), against a pulsed rating I recall as about 160 A |
+| Does anything break? | No device limit is exceeded in the model. The most loaded device sees about 76 A during an edge at 20 kW peak (fair share 25 A), against a pulsed rating of 223 A |
 | Efficiency cost of the offsets themselves | 0.15 W at 35 % load if dead time is calibrated per unit, 0.7 W with a statistical margin, 1.4 W with a full worst-case margin (99.16 % becomes 99.12 %) |
 | Most serious system effect | **DC on the output.** Up to 70 ns difference in on-time between the positive and negative half cycles gives up to 0.44 V DC on the 120 V port at 50 kHz (0.83 V at 95 kHz) unless the controller nulls it |
 | Found on the way | **The gate network as drawn is too slow**, independent of any offset. It roughly doubles switching loss at full load and would cost about 7 W at 35 % load, which is more than the whole margin to 99.06 % |
@@ -152,51 +153,97 @@ network as drawn, one 2.2 ohm (on) or 1 ohm (off) resistor on the card feeds
 all six gates, each through 3.3 + 1 ohm and its internal resistance, over up
 to 209 mm of bus. The simulation gives:
 
-| Gate network | Switching loss, 100 % load | Switching loss, 35 % load | Peak in one device, worst corner, 20 kW |
+| Gate network | Switching loss, 100 % / 35 % load | Peak in one device, worst corner, 20 kW | Peak gate current the driver must supply |
 |---|---|---|---|
-| Loss model assumption | 20.8 W | 1.7 W | not modelled |
-| As drawn | 46 W | 8.5 W | 76 A |
-| Lower resistors (shared 1.0 / 0 ohm, per device 1.5 + 0.5 ohm) | 34 W | 2.6 W | 92 A |
-| Lower resistors, bus routed over its return plane | 27 W | 0.9 W | 85 A |
-| The same, with the driver IC back on the power board at the row end | 25 W | 0.2 W | 103 A |
+| Loss model assumption | 20.8 W / 1.7 W | not modelled | not modelled |
+| As drawn: driver on card, shared 2.2 / 1.0 ohm, 3.3 + 1 ohm per device | 46 W / 8.5 W | 76 A | 4.4 A |
+| Driver on card, lower values (shared 1.0 / 0 ohm, 1.5 + 0.5 ohm per device), bus over its return plane | 27 W / 0.9 W | 79 A | 6.9 A |
+| Booster at the row, no shared resistor, 10 ohm on / 4.7 ohm off per device | 26 W / 1.0 W | 82 A | 8.2 A |
+| Booster at the row, 4.7 ohm on / 2.2 ohm off per device | 20 W / 0.1 W | 106 A | 12.9 A |
+| Booster at the row, 2.2 ohm on / 1.0 ohm off per device | 18 W / 0.1 W | 117 A | 17.6 A |
 
 As drawn, the 35 % point would be about 98.97 %, below the 99.06 % target.
 With lower resistor values and the gate bus routed as a wide track directly
 over its return, the model's 35 % assumption is met with the drivers still on
-the card. Full-load switching loss stays above the model's figure in every
-case, by 4 to 13 W (98.58 % becomes roughly 98.5 %). The simulation is crude
+the card, but full-load switching loss stays about 6 W above the model
+(98.58 % becomes roughly 98.5 %). Matching the model at full load as well
+needs about 13 A of peak gate current, more than the UCC21750's 10 A rating
+and more than a 200 mm bus will deliver cleanly. That is the case for a
+booster at the row (section 5). The simulation is crude
 (constant capacitances, a square-law device, no diode recovery, no
 power-loop inductance), so treat the ratios as indicative; a SPICE run with
 the manufacturer's model is the next step.
 
 Faster edges make the sharing during the edge slightly worse (last column),
-still well inside the rating as I recall it.
+still well inside the 223 A pulsed rating.
 
-## 5. Recommendations
+## 5. Review: the gate drive of Tesla's paralleled-discrete inverters
 
-1. **Change the gate resistors** to about 1.0 ohm (on) and 0 ohm (off) on the
-   card and 1.5 ohm + 0.5 ohm per device, and re-check the driver's peak
-   current (10 A rated). Not changed in the schematic yet.
-2. **Route each gate bus as a wide track directly over its own return** on
-   the adjacent layer, and make it a rule for the router. This matters more
-   than the length.
+Source: the Ohm Ninja teardown of the Model S/X small-drive-unit inverter
+(six TO-247 IGBTs in parallel per switch), which also reports that the
+Model 3/Y inverter (four SiC devices per switch) keeps the same gate-drive
+concept. It is a reverse-engineered description by a third party, and the
+part values are for IGBTs; the ideas transfer, the values do not.
+
+| What the article describes | Applies here? | What it would change |
+|---|---|---|
+| **A discrete booster stage beside the devices.** A 2 A isolated driver IC feeds a pair of small power MOSFETs (one P, one N) with large ceramic capacitors next to them; the author estimates 12 A of gate current is needed for six devices | **Yes, and it resolves the main conflict in this design.** The isolated driver ICs and supplies can stay on the plug-in card; only a low-current drive signal crosses the connector | A booster cell (two small MOSFETs or a complementary transistor pair, about 20 uF of ceramic, a few resistors) on the power board at the end of each of the 12 rows. Each gate-domain connector gains two pins for the +15 V and -5 V rails |
+| **Separate turn-on and turn-off buses, each with its own resistor per device** (10 ohm on, 30 ohm off there), no shared resistor | **Yes.** In the simulation the shared resistor is what makes the present network slow, and per-device resistors damp the bus | Two resistors per device instead of one shared pair plus one per device: 4.7 ohm on and 2.2 ohm off is the candidate (table in section 4). 60 more 0805 resistors |
+| **Each bus runs directly over an emitter plane** on an inner layer, tied to the supply's 0 V point and to the ceramic capacitors at the booster, so the gate loop area is only the board thickness | **Yes.** Same conclusion as section 1, and it shows how to do it | A source-return plane on layer 2 under each row, connected to that domain's return at the booster. Turn-on bus on layer 1, turn-off bus on layer 3 or the bottom. A placement and plane rule in `pcb_main.py`, not left to the autorouter |
+| **Devices likely binned** for sharing (by saturation voltage there) | **Yes**, by threshold here | As recommendation 3 below |
+| **Regulated isolated supplies** (flyback with optocoupler feedback), one per high-side switch and one shared by all low-side switches | **Partly.** The domain sharing is already done here (7 supplies for 12 drivers). Regulation would remove the supply-tolerance term, which is only about 5 ns | Nothing now. Worth revisiting if the unregulated modules are replaced for isolation-spacing reasons (the card barrier is limited by their pin spacing) |
+| **Active Miller clamp left unused** because the negative rail makes it unnecessary | **Yes.** With a booster the driver's clamp pin would sit on the wrong side of the booster anyway | Leave the clamp pin unused; rely on -5 V and the 2.2 ohm turn-off path |
+| **Desaturation sensing with a series zener** to lower the trip level | **Yes.** The UCC21750 trips at 9 V; a SiC device at 9 V drain voltage is already far beyond its rated current | A zener of about 4 to 5 V in series with the sense diodes, value to be set from the short-circuit characteristic |
+| **A small transistor holds the desaturation pin low while the switch is off**, to stop false trips from current through the sense diode's capacitance during voltage edges | **Probably.** Here the sense node crosses a connector and up to 200 mm of track, so it is more exposed than in the article. The UCC21750 may already discharge the pin internally when off; check the datasheet before adding parts | Put the sense resistor, blanking capacitor and clamp at the card end of the trace, and add the hold-off transistor only if the driver does not do it |
+| **Conformal coating and silicone potting** on the gate-drive board | **Possibly**, as a way to meet creepage on the card's 5.4 mm barrier | A decision for the safety review, not a layout change |
+
+What the article does not address, and this design still needs: timing
+between groups (section 2), the DC-offset effect of an AC chopper (section 3),
+and Kelvin-source returns (IGBT packages there have three leads).
+
+Effect on the numbers in this report if the booster and split resistors are
+adopted with 4.7 / 2.2 ohm:
+
+* switching loss matches the loss model (20 W at full load, 0.1 W at 35 %);
+* offset inside a group from layout stays under 9 ns, and 17 ns at the
+  worst threshold corner;
+* the most loaded device at the worst corner sees about 106 A at 20 kW peak,
+  against 223 A rated; threshold sorting brings that down;
+* the booster adds its own delay, perhaps 10 to 20 ns with a few nanoseconds
+  of spread (my estimate, not simulated), which per-channel calibration
+  absorbs;
+* cost: about 12 booster cells and 60 resistors, roughly $15 to $25 at
+  volume (estimate), and about 12 x 15 x 10 mm of power-board area at the row
+  ends, where there is free space beside the card sockets.
+
+## 6. Recommendations
+
+1. **Adopt the booster-at-the-row arrangement** with separate turn-on and
+   turn-off buses and per-device resistors (about 4.7 and 2.2 ohm), and
+   carry the gate rails across each domain connector. This supersedes the
+   "lower the shared resistors" fix; that remains the minimum change if the
+   booster is not wanted. Not changed in the schematic yet.
+2. **Give each row a source-return plane under its gate buses** and place the
+   buses by rule.
 3. **Buy the switches threshold-sorted, or sort them**, so each group of six
-   is within about 0.3 V. This cuts the in-group offset from 25 ns to 17 ns
-   and the worst device's peak from 76 A to 60 A.
+   is within about 0.3 V.
 4. **Calibrate each driver channel's delay at production test** and store it.
    It removes the 30 ns driver term, the layout term and the group-threshold
    term, which is most of the 91 ns.
 5. **Add an output DC-nulling loop** to the control description, with a
    specification for voltage-sense offset.
-6. If hardware shows ringing or poor sharing on the long buses, move the
-   driver ICs back to the row ends on the power board and keep the isolated
-   supplies and logic on the card. That costs board area (about 12 driver
-   cells) and is the fallback, not the first step.
+6. **Add a zener to the desaturation sense path** and keep its filter parts
+   at the driver end.
+7. **Negative gate rail:** the datasheet's recommended operating gate voltage
+   is -4 / +15 V (transient limit -8 V). The design uses -5 V. Either trim
+   the rail to -4 V or confirm with Wolfspeed that -5 V is acceptable for
+   threshold stability.
 
-## 6. What this analysis does not cover
+## 7. What this analysis does not cover
 
-* Device data are partly estimated; the ranking of effects is robust, the
-  absolute nanoseconds are not better than about plus or minus 30 %.
+* The device model is simple (square-law channel, constant capacitances); the
+  ranking of effects is robust, the absolute nanoseconds are not better than
+  about plus or minus 30 %.
 * Power-loop and common-source inductance, oscillation between paralleled
   devices, and Miller-induced turn-on of the opposite switch.
 * Temperature gradients along a row (10 K moves the threshold by 33 mV, small
