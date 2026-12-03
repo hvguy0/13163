@@ -64,25 +64,29 @@ for row, y in ROW_Y.items():
     for x in xs:
         holes.append((f"clamp_{row}", x, y - 2.0, "M4 x 8 deep"))
 for x in (8.0, HS_W - 8.0):
-    for y in (8.0, 91.0, 182.0, HS_L - 8.0):
+    for y in (8.0, 91.0, 182.0):
         holes.append(("pcb_standoff", x, y, "M3 x 6 deep"))
         box("standoff", "#d9d9d9", x - 3, y - 3, 0, 6, 6, PCB_Z)
-for x, y in ((150.0, 49.0), (150.0, 133.0), (150.0, 182.0)):
+for x, y in ((150.0, 49.0), (150.0, 133.0), (150.0, 182.0), (8.0, 242.0), (292.0, 242.0)):
     holes.append(("pcb_standoff", x, y, "M3 x 6 deep"))
     box("standoff", "#d9d9d9", x - 3, y - 3, 0, 6, 6, PCB_Z)
 
+# board outline and tall parts come from the PCB generator when its output is present (kicad/pcb_build.py)
+ENV = os.path.join(HERE, "..", "kicad", "sst10kva", "pcb_envelopes.csv")
 PX0, PY0 = -(PCB_W - HS_W) / 2, -(PCB_L - HS_L) / 2
-box("pcb", "#1f7a3a", PX0, PY0, PCB_Z, PCB_W, PCB_L, PCB_T)
-# tall parts on top of the board (envelopes only)
 ZT = PCB_Z + PCB_T
-for k in range(4):
-    box(f"dc_link_C{k+1}", "#3d6fb5", 232 + (k % 2) * 36, 196 + (k // 2) * 30 - 20, ZT, 32, 26, 45)
-for k in range(6):
-    box(f"port_film_C{k+1}", "#3d6fb5", 60 + k * 30, 232, ZT, 26, 18, 30)
-for k, y in enumerate((28, 70, 112, 154)):
-    for x in (136.0, 150.0):
-        box(f"gate_driver_{k}_{int(x)}", "#444444", x, y - 5, ZT, 10.3, 7.5, 2.6)
-box("controller_area", "#555555", 125, 180, ZT, 50, 14, 3)
+top_parts = []
+if os.path.exists(ENV):
+    for row in csv.DictReader(open(ENV)):
+        v = [float(row[k]) for k in ("x0_mm", "y0_mm", "dx_mm", "dy_mm", "height_mm")]
+        if row["ref"] == "BOARD":
+            PX0, PY0, PCB_W, PCB_L = v[0], v[1], v[2], v[3]
+        else:
+            top_parts.append((row["ref"], v))
+box("pcb", "#1f7a3a", PX0, PY0, PCB_Z, PCB_W, PCB_L, PCB_T)
+for ref, v in top_parts:
+    colour = "#3d6fb5" if ref.startswith("C") else "#444444"
+    box(f"top_{ref}", colour, v[0], v[1], ZT, v[2], v[3], v[4])
 for k in range(2):
     box(f"fan_{k+1}", "#30343a", 35 + k * 150, -FAN_T - 4, -BASE_T - FIN_H - 10, FAN, FAN_T, FAN)
 
@@ -130,15 +134,15 @@ def draw(ax, show_pcb, elev, azim, title):
     from matplotlib.colors import to_rgb
     polys, cols = [], []
     for name, colour, *b in boxes:
-        top = name == "pcb" or name.startswith(("dc_link", "port_film", "gate_driver", "controller"))
+        top = name == "pcb" or name.startswith("top_")
         if (top and not show_pcb) or name.startswith("fan"):
             continue
         for poly, shade in tiles(*b):
             polys.append(poly)
             cols.append(tuple(c * shade for c in to_rgb(colour)))
     ax.add_collection3d(Poly3DCollection(polys, facecolors=cols, edgecolors=cols, linewidth=0.3))
-    ax.set_xlim(10, 290); ax.set_ylim(-15, 265); ax.set_zlim(-130, 150)
-    ax.set_box_aspect((280, 280, 280))
+    ax.set_xlim(-20, 400); ax.set_ylim(-65, 355); ax.set_zlim(-210, 210)
+    ax.set_box_aspect((420, 420, 420))
     ax.view_init(elev=elev, azim=azim)
     ax.set_axis_off()
     ax.set_title(title, fontsize=10)
@@ -166,11 +170,11 @@ labels = {"Q1": "Q1: series switch, input side", "Q2": "Q2: series switch, switc
 for row, y in ROW_Y.items():
     ax.text(HS_W + 14, y, labels[row], va="center", fontsize=8)
 ax.text(81, 8, "phase A", ha="center", fontsize=9); ax.text(230, 8, "phase B", ha="center", fontsize=9)
-ax.text(150, 91, "gate drivers\nbetween phases\n(board top)", ha="center", va="center", fontsize=7, color="#555")
+ax.text(150, 91, "isolated\ngate supplies\n(board top)", ha="center", va="center", fontsize=7, color="#555")
 ax.annotate("", (0, -16), (HS_W, -16), arrowprops=dict(arrowstyle="<->")); ax.text(HS_W / 2, -19, f"heatsink {HS_W:.0f}", ha="center", va="top", fontsize=8)
 ax.annotate("", (-16, 0), (-16, HS_L), arrowprops=dict(arrowstyle="<->")); ax.text(-19, HS_L / 2, f"heatsink {HS_L:.0f} (fin and airflow direction)", ha="right", va="center", rotation=90, fontsize=8)
 ax.text(PX0 + 3, PY0 + PCB_L - 3, f"PCB {PCB_W:.0f} x {PCB_L:.0f} x {PCB_T:.1f}", va="top", fontsize=8, color="#1f7a3a")
 ax.text(0, HS_L + 14, "x = M4 clamp-bar screw    + = M3 board standoff    dots = device leads (rise into the board)    dimensions in mm", fontsize=8)
-ax.set_xlim(-45, 440); ax.set_ylim(-35, 290); ax.set_aspect("equal"); ax.axis("off")
+ax.set_xlim(-60, 540); ax.set_ylim(-75, 360); ax.set_aspect("equal"); ax.axis("off")
 fig.savefig(os.path.join(DOCS, "img", "mech_layout.png"), dpi=160, facecolor="white", bbox_inches="tight")
 print(f"{len(devices)} devices, {len(holes)} tapped holes, {len(boxes)} solids")

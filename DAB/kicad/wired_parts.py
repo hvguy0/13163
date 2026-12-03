@@ -154,7 +154,7 @@ MCU_R = ["MCAN_TX", "MCAN_RX", "SPIA_SIMO", "SPIA_SOMI", "SPIA_CLK", "SPIA_STE",
          "ECAP2_FAN_TACH", "GPIO_CB_A_OK", "GPIO_CB_B_OK", "GPIO_RATIO_SEL", "GPIO_LED_RUN", "GPIO_LED_FAULT", "GPIO_LED_COMM",
          "SCIA_TX", "SCIA_RX", "TMS", "TCK", "TDI", "TDO"]
 custom_symbol("TMS320F280039C_functional", "U", [(f"L{i+1}", n) for i, n in enumerate(MCU_L)],
-              [(f"R{i+1}", n) for i, n in enumerate(MCU_R)], PLACE, width=50.8, fp="Package_QFP:LQFP-100_14x14mm_P0.5mm", pitch=5.08)
+              [(f"R{i+1}", n) for i, n in enumerate(MCU_R)], PLACE, width=50.8, fp="SST:MCU_LQFP100_PROVISIONAL", pitch=5.08)
 
 
 def shunt(sh, lib, prefix, value, x, yt, yb, top, bot, **kw):

@@ -31,8 +31,9 @@ board. Five straight rows, one clamp bar per row:
 Device pitch is 22 mm along a row and 42 mm between rows. Electrically
 adjacent groups sit in adjacent rows, so each commutation loop (input
 capacitor, Q1, Q2, Q3, Q4, neutral) is a short strip running across the rows,
-repeated five times per phase. The 30 mm gap between the two phases carries
-the gate drivers on the top of the board, 15 mm to 60 mm from every gate.
+repeated five times per phase. Each gate driver sits on the top of the board just beyond its own row of
+leads, and the 50 mm gap between the two phases carries the isolated gate
+supplies.
 
 Why this arrangement, given 52 devices:
 
@@ -89,7 +90,7 @@ heatsink as a part you supply, with JLCPCB building the board.
 
 | Item | Recommendation |
 |---|---|
-| Size | about 320 x 270 mm, one board |
+| Size | 410 x 400 mm in the first-pass layout (`../kicad/PCB.md`); the heatsink sits under the 300 x 250 mm power section |
 | Thickness | **2.0 mm** |
 | Layers | **6 layers, 2 oz (70 um) copper on all layers** |
 | Power connections | Bolted or press-fit terminals at the board edge for both ports, both inductors and neutral |
@@ -105,8 +106,8 @@ Reasoning:
   adjacent layers, which is what keeps the loop inductance low with five
   paralleled devices. Four layers would work electrically but leaves no room
   for the gate-drive and sensing routing under the rows.
-* 2.0 mm rather than 1.6 mm for stiffness: the board is 320 mm long, is
-  supported on 11 standoffs and carries film capacitors. Thicker than 2.0 mm
+* 2.0 mm rather than 1.6 mm for stiffness: the board is 410 mm long, is
+  supported on 18 standoffs and carries film capacitors. Thicker than 2.0 mm
   is not needed.
 * Ask JLCPCB to confirm 2 oz inner copper at this size and layer count before
   committing; it is a standard option but the limits change.
@@ -129,8 +130,8 @@ Layout rules that follow from the mounting:
 
 ## 4. Not done
 
-* No PCB layout, no creepage and clearance check, no loop-inductance
-  extraction.
+* The PCB is placed with power planes but not routed (`../kicad/PCB.md`); no
+  creepage and clearance check, no loop-inductance extraction.
 * No thermal simulation; the sink figure is a catalogue-style estimate.
 * Clamp force, pad material and the isolation rating of the pad are not
   selected.

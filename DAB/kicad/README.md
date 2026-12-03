@@ -9,7 +9,7 @@
 
 * KiCad's own command-line tool reads the project and exports a netlist.
 * That netlist was compared with the intended connections, pin by pin:
-  **706 components, 464 nets, 1990 pin connections, all 464 nets realised
+  **722 components, 464 nets, 2006 pin connections, all 464 nets realised
   exactly and all 464 carrying their intended name**, with 31 pins
   deliberately marked unconnected (`python3 check_netlist.py`).
 * `sst10kva/sst10kva.pdf` is KiCad's plot of all five pages and
@@ -36,14 +36,16 @@
   ACS770 for ACS772, a DIAC for the SIDACs, and so on. Several first-choice
   parts were swapped for ones that are in the library (MGJ2D121505SC gate
   supply, IRM-20-12, OPA2376, PCF8563, TPS3839, LMV7219).
-* **Footprints** are assigned where the library symbol has a default or the
-  part is a small passive. Power parts, magnetics, fuses and connectors are
-  left blank.
+* **Footprints** are assigned to every on-board part; several are
+  placeholders (see `PCB.md`). Chassis-mounted parts (inductors, chokes, class
+  J fuses, port terminals, pre-charge resistor) have none and connect through
+  16 board terminals drawn on the pages where their nets live.
 * **The two crowbar trip circuits on page 04 are an unvalidated first pass.**
 * **Not captured by hand.** The drawing is produced by a script. It has been
   looked over page by page, but expect cosmetic issues (a few crowded labels)
   that a draughtsman would tidy.
-* Nothing has been simulated and no layout exists.
+* Nothing has been simulated. A first-pass board exists (placed, power planes,
+  not routed): see `PCB.md`.
 
 ## How the sheets are drawn
 

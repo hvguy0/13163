@@ -112,6 +112,7 @@ class WSheet(kigen.Sheet):
         pins = [p for p in allpins if p["unit"] in (0, unit)] if len(units) > 1 else allpins
         ref = ref or kigen.next_ref(prefix)
         fp = kilib.prop(sym, "Footprint") if fp is None else fp
+        fp = kigen.default_fp(lib_id, value, fp)
         nets = {str(k): v for k, v in (nets or {}).items()}
         part = Part(ref, x, y, rot, pins)
         pts = [xform(p["x"], p["y"], x, y, rot) for p in pins]

@@ -42,6 +42,34 @@ def next_ref(prefix):
     return f"{prefix}{REFS[prefix]}"
 
 
+FP_DEFAULT = {
+    "Device:Thermistor_NTC": "Resistor_SMD:R_0603_1608Metric",
+    "100k 2W": "Resistor_SMD:R_2512_6332Metric", "150k 2W": "Resistor_SMD:R_2512_6332Metric", "220k 1W": "Resistor_SMD:R_2512_6332Metric",
+    "2.2u X2 305Vac": "Capacitor_THT:C_Rect_L31.5mm_W17.0mm_P27.50mm_MKS4", "1u X2 305Vac": "Capacitor_THT:C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4",
+    "4.7u X2 305Vac": "Capacitor_THT:C_Rect_L41.5mm_W20.0mm_P37.50mm_MKS4", "2.2u 400Vac film": "Capacitor_THT:C_Rect_L41.5mm_W19.0mm_P37.50mm_MKS4",
+    "4.7u 300Vac film": "Capacitor_THT:C_Rect_L41.5mm_W24.0mm_P37.50mm_MKS4", "0.47u 1kV": "Capacitor_THT:C_Rect_L41.5mm_W20.0mm_P37.50mm_MKS4",
+    "100u 800V film": "SST:C_Film_57x45_P52.5", "4.7n Y2": "Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P10.00mm",
+    "Connector_Generic:Conn_01x04": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+    "Connector_Generic:Conn_02x07_Odd_Even": "Connector_PinHeader_2.54mm:PinHeader_2x07_P2.54mm_Vertical",
+    "Jumper:Jumper_2_Open": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "Device:DIAC": "Diode_THT:D_DO-15_P12.70mm_Horizontal",
+    "1 A 600 V": "Fuse:Fuseholder_Clip-6.3x32mm_Littelfuse_122_Inline_P34.21x7.62mm_D2.54mm_Horizontal",
+    "10 uH 3 A": "Inductor_SMD:L_12x12mm_H8mm",
+    "Device:Transformer_1P_2S": "SST:PulseXfmr_6", "SST:Relay_SPST_power": "SST:Relay_4T",
+        "10R 5W": "Resistor_THT:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm", "2R2 5W": "Resistor_THT:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm",
+    "47R 5W": "Resistor_THT:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm",
+    "Device:Varistor": "Varistor:RV_Disc_D21.5mm_W4.5mm_P10mm",
+    "20 MHz": "Crystal:Crystal_SMD_HC49-SD", "25 MHz": "Crystal:Crystal_SMD_HC49-SD", "32.768 kHz": "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
+    "470u 25V": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+    "SST:TMS320F280039C_functional": "SST:MCU_LQFP100_PROVISIONAL",
+}
+
+
+def default_fp(lib_id, value, fp):
+    """Footprint for parts whose symbol has none: by value first, then by symbol."""
+    return fp or FP_DEFAULT.get(value) or FP_DEFAULT.get(lib_id) or ""
+
+
 def custom_symbol(name, ref, left, right, verify, width=30.48, fp="", pitch=2.54):
     """Rectangular symbol.  left/right: lists of (number, pin_name).  Pins are passive."""
     S = Symbol
@@ -137,6 +165,7 @@ class Sheet:
         else:
             rpos, vpos, just = f"{cx} {cy - ymax - 8:.2f}", f"{cx} {cy - ymax - 5.5:.2f}", ""
         fp = kilib.prop(sym, "Footprint") if fp is None else fp
+        fp = default_fp(lib_id, value, fp)
         nets = {str(k): v for k, v in nets.items()}
         used, netmap = set(), {}
         out = [f'(symbol (lib_id {q(lib_id)}) (at {cx} {cy} 0) (unit {unit}) (in_bom yes) (on_board yes) (dnp no) (uuid {uid()})',
