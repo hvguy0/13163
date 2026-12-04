@@ -1,0 +1,306 @@
+{
+ "GOFF_Q1A": {
+  "card_mm": 22.8,
+  "card_routed": true,
+  "main": [
+   [
+    53.3,
+    false
+   ],
+   [
+    73.3,
+    false
+   ]
+  ]
+ },
+ "GOFF_Q1B": {
+  "card_mm": 21.0,
+  "card_routed": true,
+  "main": [
+   [
+    19.8,
+    true
+   ],
+   [
+    40.5,
+    true
+   ]
+  ]
+ },
+ "GOFF_Q2A": {
+  "card_mm": 22.6,
+  "card_routed": true,
+  "main": [
+   [
+    88.0,
+    true
+   ],
+   [
+    97.2,
+    true
+   ]
+  ]
+ },
+ "GOFF_Q2B": {
+  "card_mm": 22.9,
+  "card_routed": true,
+  "main": [
+   [
+    40.0,
+    true
+   ],
+   [
+    58.9,
+    true
+   ]
+  ]
+ },
+ "GOFF_Q3A": {
+  "card_mm": 20.9,
+  "card_routed": true,
+  "main": [
+   [
+    60.2,
+    true
+   ],
+   [
+    72.6,
+    true
+   ]
+  ]
+ },
+ "GOFF_Q3B": {
+  "card_mm": 20.9,
+  "card_routed": true,
+  "main": [
+   [
+    19.3,
+    true
+   ],
+   [
+    41.9,
+    true
+   ]
+  ]
+ },
+ "GOFF_Q4A": {
+  "card_mm": 22.7,
+  "card_routed": true,
+  "main": [
+   [
+    86.7,
+    true
+   ],
+   [
+    104.7,
+    true
+   ]
+  ]
+ },
+ "GOFF_Q4B": {
+  "card_mm": 22.5,
+  "card_routed": true,
+  "main": [
+   [
+    30.4,
+    true
+   ],
+   [
+    63.7,
+    true
+   ]
+  ]
+ },
+ "GOFF_QA": {
+  "card_mm": 23.8,
+  "card_routed": false,
+  "main": [
+   [
+    66.9,
+    false
+   ]
+  ]
+ },
+ "GOFF_QB": {
+  "card_mm": 22.3,
+  "card_routed": true,
+  "main": [
+   [
+    87.0,
+    true
+   ]
+  ]
+ },
+ "GOFF_QC": {
+  "card_mm": 24.2,
+  "card_routed": true,
+  "main": [
+   [
+    17.4,
+    true
+   ]
+  ]
+ },
+ "GOFF_QD": {
+  "card_mm": 22.7,
+  "card_routed": true,
+  "main": [
+   [
+    53.6,
+    true
+   ]
+  ]
+ },
+ "GON_Q1A": {
+  "card_mm": 26.3,
+  "card_routed": false,
+  "main": [
+   [
+    49.9,
+    true
+   ],
+   [
+    71.6,
+    true
+   ]
+  ]
+ },
+ "GON_Q1B": {
+  "card_mm": 25.4,
+  "card_routed": true,
+  "main": [
+   [
+    24.6,
+    true
+   ],
+   [
+    40.6,
+    true
+   ]
+  ]
+ },
+ "GON_Q2A": {
+  "card_mm": 21.2,
+  "card_routed": true,
+  "main": [
+   [
+    84.6,
+    true
+   ],
+   [
+    102.2,
+    true
+   ]
+  ]
+ },
+ "GON_Q2B": {
+  "card_mm": 21.6,
+  "card_routed": true,
+  "main": [
+   [
+    31.9,
+    true
+   ],
+   [
+    53.5,
+    true
+   ]
+  ]
+ },
+ "GON_Q3A": {
+  "card_mm": 26.3,
+  "card_routed": false,
+  "main": [
+   [
+    54.2,
+    true
+   ],
+   [
+    73.3,
+    true
+   ]
+  ]
+ },
+ "GON_Q3B": {
+  "card_mm": 23.2,
+  "card_routed": true,
+  "main": [
+   [
+    23.5,
+    true
+   ],
+   [
+    41.2,
+    true
+   ]
+  ]
+ },
+ "GON_Q4A": {
+  "card_mm": 21.4,
+  "card_routed": true,
+  "main": [
+   [
+    85.0,
+    true
+   ],
+   [
+    102.4,
+    true
+   ]
+  ]
+ },
+ "GON_Q4B": {
+  "card_mm": 22.6,
+  "card_routed": false,
+  "main": [
+   [
+    31.6,
+    true
+   ],
+   [
+    49.7,
+    true
+   ]
+  ]
+ },
+ "GON_QA": {
+  "card_mm": 22.7,
+  "card_routed": false,
+  "main": [
+   [
+    58.1,
+    true
+   ]
+  ]
+ },
+ "GON_QB": {
+  "card_mm": 23.0,
+  "card_routed": true,
+  "main": [
+   [
+    90.4,
+    true
+   ]
+  ]
+ },
+ "GON_QC": {
+  "card_mm": 20.9,
+  "card_routed": true,
+  "main": [
+   [
+    12.5,
+    true
+   ]
+  ]
+ },
+ "GON_QD": {
+  "card_mm": 21.2,
+  "card_routed": true,
+  "main": [
+   [
+    48.7,
+    true
+   ]
+  ]
+ }
+}

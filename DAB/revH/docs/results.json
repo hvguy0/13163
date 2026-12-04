@@ -1,0 +1,237 @@
+{
+ "part": "IMZA120R012M2H",
+ "per_group": 2,
+ "per_statcom_switch": 1,
+ "devices": 20,
+ "inductor": {
+  "l": 3.2e-05,
+  "stacks": 3.0,
+  "core": "E65/32/27",
+  "n": 10.0,
+  "ae": 0.001605,
+  "ve": 0.0002361,
+  "rdc": 0.0031875795903165737,
+  "i_pk": 147.90955022834132,
+  "gap_mm": 6.302820261264523,
+  "mass": 1.5174966479999998,
+  "a_cu_mm2": 16.11
+ },
+ "eta35": 0.992084974670089,
+ "points": {
+  "277": {
+   "f35": 60000.0,
+   "eta35": 0.992084974670089,
+   "f100": 50000.0,
+   "eta100": 0.9860022562326959,
+   "tj_peak": 102.94463989886096,
+   "loss35": {
+    "switch conduction": 9.284307731247164,
+    "switching": 2.3191731794902917,
+    "body diode (dead time)": 0.6140469043414296,
+    "gate drive": 1.4354823529411764,
+    "inductor copper": 3.365179748658296,
+    "inductor core": 1.1884942773139227,
+    "capacitor ESR": 0.36209396589860604,
+    "fuses, EMI chokes, bus": 3.004826533246158,
+    "harmonic damping networks": 2.4,
+    "standby": 3.95,
+    "total": 27.92360469313704,
+    "zvs_fraction": 0.8885793871866295,
+    "cap_rms_in": 10.718707519225578,
+    "cap_rms_out": 2.4098335523777847
+   },
+   "loss100": {
+    "switch conduction": 66.98415740439594,
+    "switching": 19.228914977618086,
+    "body diode (dead time)": 1.2037579087231138,
+    "gate drive": 1.196235294117647,
+    "inductor copper": 13.986842649296122,
+    "inductor core": 1.4637785662704175,
+    "capacitor ESR": 1.0217390867087355,
+    "fuses, EMI chokes, bus": 24.529196189764555,
+    "harmonic damping networks": 2.4,
+    "standby": 3.95,
+    "fans": 6.0,
+    "total": 141.9646220768946,
+    "zvs_fraction": 0.0,
+    "cap_rms_in": 18.226826021261623,
+    "cap_rms_out": 2.8918002628533417
+   },
+   "loss_peak": {
+    "switch conduction": 285.7485700765976,
+    "switching": 37.37445889834385,
+    "body diode (dead time)": 2.4075158174462277,
+    "gate drive": 1.196235294117647,
+    "inductor copper": 47.28328683783973,
+    "inductor core": 1.4637785662704175,
+    "capacitor ESR": 2.8453272238893264,
+    "fuses, EMI chokes, bus": 98.11678475905822,
+    "harmonic damping networks": 2.4,
+    "standby": 3.95,
+    "fans": 6.0,
+    "total": 488.7859574735631,
+    "zvs_fraction": 0.0,
+    "cap_rms_in": 30.660722418150392,
+    "cap_rms_out": 2.8918002628533417
+   }
+  },
+  "230": {
+   "f35": 50000.0,
+   "eta35": 0.9922645680941176,
+   "f100": 50000.0,
+   "eta100": 0.9863537453686374,
+   "tj_peak": 100.239502804399,
+   "loss35": {
+    "switch conduction": 9.361745238559116,
+    "switching": 1.798125492490335,
+    "body diode (dead time)": 0.5181392737547316,
+    "gate drive": 1.196235294117647,
+    "inductor copper": 3.4159277375219,
+    "inductor core": 0.9573875996881864,
+    "capacitor ESR": 0.2871472618384262,
+    "fuses, EMI chokes, bus": 3.4003656007141356,
+    "harmonic damping networks": 2.4,
+    "standby": 3.95,
+    "total": 27.28507349868448,
+    "zvs_fraction": 0.9610027855153204,
+    "cap_rms_in": 9.745326425450608,
+    "cap_rms_out": 0.8627669485765849
+   },
+   "loss100": {
+    "switch conduction": 65.44451748450592,
+    "switching": 15.801651058733643,
+    "body diode (dead time)": 1.2037579087231138,
+    "gate drive": 1.196235294117647,
+    "inductor copper": 13.155137662670906,
+    "inductor core": 0.9573875996881864,
+    "capacitor ESR": 0.4837390925746697,
+    "fuses, EMI chokes, bus": 27.758086536441922,
+    "harmonic damping networks": 2.4,
+    "standby": 3.95,
+    "fans": 6.0,
+    "total": 138.350512637456,
+    "zvs_fraction": 0.0,
+    "cap_rms_in": 12.6689382895332,
+    "cap_rms_out": 0.862766948576585
+   },
+   "loss_peak": {
+    "switch conduction": 280.0354701875872,
+    "switching": 31.063451799791203,
+    "body diode (dead time)": 2.4075158174462277,
+    "gate drive": 1.196235294117647,
+    "inductor copper": 46.45158185121452,
+    "inductor core": 0.9573875996881864,
+    "capacitor ESR": 1.1555044691881209,
+    "fuses, EMI chokes, bus": 111.03234614576769,
+    "harmonic damping networks": 2.4,
+    "standby": 3.95,
+    "fans": 6.0,
+    "total": 486.64949316480073,
+    "zvs_fraction": 0.0,
+    "cap_rms_in": 19.606728171433502,
+    "cap_rms_out": 0.8627669485765852
+   }
+  }
+ },
+ "thermal": {
+  "air_c": 50.0,
+  "sink_continuous_c": 65.0,
+  "sink_peak_c": 80.0,
+  "p_group_w": 60.380631312792,
+  "p_device_w": 30.190315656396,
+  "rth_jc": 0.31,
+  "rth_pad": 0.45,
+  "rise_k": 22.94463989886096,
+  "tj_c": 102.94463989886096,
+  "sweep": [
+   {
+    "air_c": 40.0,
+    "tj_2": 92.08170530934123,
+    "tj_2_ceramic": 84.40897325289733,
+    "tj_3": 81.12187266314498
+   },
+   {
+    "air_c": 50.0,
+    "tj_2": 102.94463989886096,
+    "tj_2_ceramic": 94.97206388592444,
+    "tj_3": 91.4878537189677
+   },
+   {
+    "air_c": 60.0,
+    "tj_2": 113.8075744883807,
+    "tj_2_ceramic": 105.53515451895154,
+    "tj_3": 101.85383477479041
+   },
+   {
+    "air_c": 70.0,
+    "tj_2": 124.67050907790043,
+    "tj_2_ceramic": 116.09824515197866,
+    "tj_3": 112.21981583061311
+   }
+  ]
+ },
+ "heatsink": {
+  "p_continuous_w": 176.41073397031585,
+  "rth_required": 0.08502883958594044,
+  "p_peak_w": 414.52444847196637,
+  "heat_capacity_j_per_k": 158.7424763344337,
+  "aluminium_kg": 0.17638052926048187
+ },
+ "switching_check": {
+  "model_w": 19.228914977618086,
+  "datasheet_scaled_w": 17.454271747076028,
+  "i_on_per_device": 14.433572534147789,
+  "i_off_per_device": 44.49199256473118,
+  "f": 50000.0
+ },
+ "gate": {
+  "v_on": 18.0,
+  "v_off": -2.5,
+  "r_on": 1.8,
+  "r_off": 1.8,
+  "r_kelvin": 0.47,
+  "r_pull_down": 10000.0,
+  "r_ext_total": 2.27,
+  "datasheet_test_r": 2.3,
+  "i_peak_per_device": [
+   2.478839177750907,
+   2.8995756718529
+  ],
+  "i_peak_driver": [
+   4.957678355501814,
+   5.7991513437058
+  ],
+  "driver_limit": 10.0,
+  "f_max": 60000.0,
+  "p_gate_per_driver_w": 0.34740666666666664,
+  "p_per_supply_w": {
+   "SA, SB, PA, PB": 0.9348133333333333,
+   "C, D": 0.2647527777777777,
+   "E": 0.5295055555555555
+  }
+ },
+ "desat": {
+  "v_trip": 4.699999999999999,
+  "t_blank_s": 5.96e-07,
+  "i_trip_group_cold": 783.3333333333331,
+  "i_trip_group_hot": 375.99999999999994,
+  "t_sc_rating_s": 2e-06
+ },
+ "statcom": {
+  "loss_w": 88.99390367957868,
+  "tj_c": 96.90884169911995,
+  "i_rms": 34.78260869565217,
+  "v_dc": 520.0
+ },
+ "current": {
+  "per_device_peak_a": 74.0,
+  "idm": 455.0,
+  "id_100c": 91.0,
+  "rms_per_device_peak_a": 41.666666666666664
+ },
+ "cost": {
+  "block_1k": 1338.559892736,
+  "switches_1k": 314.0,
+  "price_each": 15.7
+ }
+}

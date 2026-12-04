@@ -5,6 +5,11 @@ below), SiC, 70 kHz. One block of a three-phase, parallelable system.
 
 ## Current status
 
+**Revision H of the non-isolated block is in `revH/`** (start at
+`revH/README.md`): 20 Infineon IMZA120R012M2H instead of 60 devices, new gate
+network, new schematics and boards. Revision G, described below and in
+`docs/`, `kicad/` and `tools/`, is kept unchanged as the reference.
+
 | | Non-isolated block (current: revision G, two interleaved phases, two boards) | Isolated block |
 |---|---|---|
 | Function | 120 V to 277 V or 230 V, selectable, bidirectional, common neutral | 1:1, bidirectional, galvanically isolated |

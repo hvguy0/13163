@@ -1,0 +1,178 @@
+board,qty,references,value,"mpn (candidate, unverified)",manufacturer,footprint,note
+MAIN,2,C1 C73,2.2u X2 305Vac,B32924 series,TDK,Capacitor_THT:C_Rect_L31.5mm_W17.0mm_P27.50mm_MKS4,candidate part - verify ratings
+MAIN,9,C2 C37 C67 C76 C147 C152 C158 C163 C201,1n,,,Capacitor_SMD:C_0603_1608Metric,
+MAIN,18,C3 C38 C68 C77 C143 C144 C145 C148 C149 C150 C153 C154 C155 C156 C159 C160 C161 C164,100n,,,Capacitor_SMD:C_0603_1608Metric,
+MAIN,2,C4 C74,4.7u X2 305Vac,B32926 series,TDK,Capacitor_THT:C_Rect_L41.5mm_W20.0mm_P37.50mm_MKS4,candidate part - verify ratings
+MAIN,2,C5 C6,2.2u 400Vac film,C4AF series,KEMET,Capacitor_THT:C_Rect_L41.5mm_W19.0mm_P37.50mm_MKS4,candidate part - verify ratings
+MAIN,2,C7 C8,0.47u 1kV,FKP1 series,WIMA,Capacitor_THT:C_Rect_L41.5mm_W20.0mm_P37.50mm_MKS4,candidate part - verify ratings
+CARD,61,C9 C13 C15 C16 C20 C22 C23 C27 C29 C30 C34 C36 C39 C43 C45 C46 C50 C52 C53 C57 C59 C60 C64 C66 C78 C82 C84 C85 C89 C91 C92 C96 C98 C99 C103 C105 C114 C115 C116 C117 C118 C119 C123 C124 C125 C126 C128 C132 C133 C134 C135 C137 C138 C139 C140 C142 C165 C166 C167 C191 C195,100n,,,Capacitor_SMD:C_0603_1608Metric,
+CARD,12,C10 C17 C24 C31 C40 C47 C54 C61 C79 C86 C93 C100,10n,,,Capacitor_SMD:C_0603_1608Metric,
+CARD,12,C11 C18 C25 C32 C41 C48 C55 C62 C80 C87 C94 C101,22p,,,Capacitor_SMD:C_0603_1608Metric,
+CARD,12,C12 C19 C26 C33 C42 C49 C56 C63 C81 C88 C95 C102,10u 35V,,,Capacitor_SMD:C_1206_3216Metric,
+CARD,14,C14 C21 C28 C35 C44 C51 C58 C65 C83 C90 C97 C104 C190 C194,10u 25V,,,Capacitor_SMD:C_1206_3216Metric,
+MAIN,2,C69 C70,4.7u 300Vac film,C4AF series,KEMET,Capacitor_THT:C_Rect_L41.5mm_W24.0mm_P37.50mm_MKS4,candidate part - verify ratings
+MAIN,2,C71 C72,4.7n Y2,,,Capacitor_THT:C_Disc_D10.5mm_W5.0mm_P10.00mm,
+MAIN,1,C75,1u X2 305Vac,,,Capacitor_THT:C_Rect_L31.5mm_W13.0mm_P27.50mm_MKS4,
+MAIN,4,C106 C107 C108 C109,100u 800V film,B32778 series,TDK,SST:C_Film_57x45_P52.5,candidate part - verify ratings
+CARD,2,C110 C111,18p,,,Capacitor_SMD:C_0603_1608Metric,
+CARD,4,C112 C113 C198 C199,1u,,,Capacitor_SMD:C_0603_1608Metric,
+CARD,7,C120 C122 C127 C129 C131 C136 C141,10u,,,Capacitor_SMD:C_1206_3216Metric,
+CARD,1,C121,2.2u,,,Capacitor_SMD:C_0603_1608Metric,
+CARD,1,C130,4.7n,,,Capacitor_SMD:C_0603_1608Metric,
+MAIN,4,C146 C151 C157 C162,1u,,,Capacitor_SMD:C_0603_1608Metric,
+MAIN,1,C168,470u 25V,,,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,
+CARD,14,C169 C171 C172 C174 C175 C177 C178 C180 C181 C183 C184 C186 C187 C189,4.7u 25V,,,Capacitor_SMD:C_1206_3216Metric,
+CARD,7,C170 C173 C176 C179 C182 C185 C188,4.7u 35V,,,Capacitor_SMD:C_1206_3216Metric,
+CARD,4,C192 C193 C196 C197,22u,,,Capacitor_SMD:C_1206_3216Metric,
+MAIN,1,C200,10u 25V,,,Capacitor_SMD:C_1206_3216Metric,
+MAIN,12,D1 D6 D11 D16 D21 D26 D31 D36 D41 D46 D51 D56,2V7,BZT52C2V7,Diodes Inc.,Diode_SMD:D_SOD-123,sets the trip level to about 5 V drain-source; knee is soft at 0.5 mA - check on the bench
+MAIN,24,D2 D3 D7 D8 D12 D13 D17 D18 D22 D23 D27 D28 D32 D33 D37 D38 D42 D43 D47 D48 D52 D53 D57 D58,STTH112,STTH112A,STMicroelectronics,Diode_SMD:D_SMA,candidate part - verify ratings
+MAIN,12,D4 D9 D14 D19 D24 D29 D34 D39 D44 D49 D54 D59,20V,,,Diode_SMD:D_SOD-123,
+MAIN,12,D5 D10 D15 D20 D25 D30 D35 D40 D45 D50 D55 D60,5V1,,,Diode_SMD:D_SOD-123,
+MAIN,2,D61 D89,1N4148W,,,Diode_SMD:D_SOD-123,
+CARD,2,D62 D63,TVS 24 V,,,Diode_SMD:D_SOD-323,
+CARD,1,D64,ECRUN,,,LED_SMD:LED_0603_1608Metric,
+CARD,1,D65,ECERR,,,LED_SMD:LED_0603_1608Metric,
+CARD,1,D66,ECL0,,,LED_SMD:LED_0603_1608Metric,
+CARD,1,D67,ECL1,,,LED_SMD:LED_0603_1608Metric,
+CARD,1,D68,RUN,,,LED_SMD:LED_0603_1608Metric,
+CARD,1,D69,FAULT,,,LED_SMD:LED_0603_1608Metric,
+CARD,1,D70,COMM,,,LED_SMD:LED_0603_1608Metric,
+MAIN,6,D71 D72 D73 D74 D75 D76,1N5408,,,Diode_THT:D_DO-201AD_P15.24mm_Horizontal,
+MAIN,1,D77,SMBJ15A,,,Diode_SMD:D_SMB,
+MAIN,2,D78 D79,SIDAC 110 V,K1100G,Littelfuse,Diode_THT:D_DO-15_P12.70mm_Horizontal,candidate part - verify ratings; symbol is a DIAC
+MAIN,8,D80 D81 D82 D83 D84 D85 D87 D88,1N4007,,,Diode_SMD:D_SMA,
+MAIN,1,D86,10 V,,,Diode_SMD:D_SOD-123,
+CHASSIS,1,F1,80 A class J,LPJ-80SP,Eaton Bussmann,,candidate part - verify ratings
+CHASSIS,1,F2,150 A class J,LPJ-150SP,Eaton Bussmann,,candidate part - verify ratings
+CHASSIS,1,F3,50 A class J,LPJ-50SP,Eaton Bussmann,,candidate part - verify ratings
+MAIN,2,F4 F5,1 A 600 V,KLKD001,Littelfuse,Fuse:Fuseholder_Clip-6.3x32mm_Littelfuse_122_Inline_P34.21x7.62mm_D2.54mm_Horizontal,candidate part - verify ratings
+CARD,1,FB1,600R@100MHz,,,Inductor_SMD:L_0805_2012Metric,
+CHASSIS,1,J1,HV PORT 100 A,,,,terminal block rating TBD
+CHASSIS,1,J2,LV PORT 200 A,,,,terminal block rating TBD
+CHASSIS,1,J3,PE stud,,,,
+CARD,1,J4,CAN,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,
+CARD,1,J5,EtherCAT IN (RJ45 with magnetics),HR911105A,HanRun,Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal,library symbol; LED pins unconnected
+CARD,1,J6,EtherCAT OUT (RJ45 with magnetics),HR911105A,HanRun,Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal,library symbol; LED pins unconnected
+CARD,2,J7 J8,FAN 12 V,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,
+CARD,1,J9,JTAG (XDS 14-pin),,,Connector_PinHeader_2.54mm:PinHeader_2x07_P2.54mm_Vertical,header pin order from memory of the TI 14-pin JTAG header - VERIFY
+CARD,1,J10,Service UART (isolated adapter only),,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,
+MAIN,1,J11,TB HV_CM,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J12,TB HV_F,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J13,TB IL_SA,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J14,TB IL_SB,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J15,TB LV_CM,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J16,TB N,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J17,TB N_HV,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J18,TB N_LV,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J19,TB PE,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J20,TB ST_A,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J21,TB ST_F,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J22,TB ST_H,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J23,TB ST_K,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J24,TB SWN_A,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J25,TB SWN_B,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J26,TB VHV,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J27,TB VLV,,,SST:Term_M6,bolted M6 terminal; a press-fit power element is the alternative
+MAIN,1,J28,"socket, power board C",,,Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,J29,"header, card C",,,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Horizontal,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+MAIN,1,J30,"socket, power board D",,,Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,J31,"header, card D",,,Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Horizontal,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+MAIN,1,J32,"socket, power board E",,,Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,J33,"header, card E",,,Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+MAIN,1,J34,"socket, power board PA",,,Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,J35,"header, card PA",,,Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+MAIN,1,J36,"socket, power board PB",,,Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,J37,"header, card PB",,,Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+MAIN,1,J38,"socket, power board SA",,,Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,J39,"header, card SA",,,Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+MAIN,1,J40,"socket, power board SB",,,Connector_PinSocket_2.54mm:PinSocket_2x06_P2.54mm_Vertical,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,J41,"header, card SB",,,Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+MAIN,1,J42,"socket, power board SELV",,,Connector_PinSocket_2.54mm:PinSocket_2x13_P2.54mm_Vertical,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,J43,"header, card SELV",,,Connector_PinHeader_2.54mm:PinHeader_2x13_P2.54mm_Horizontal,"2.54 mm two-row candidate; pin order generated - check the mating row order, creepage and current"
+CARD,1,JP1,CAN termination,,,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,
+CARD,1,JP2,RATIO 277/230,,,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,
+MAIN,1,K1,"50 A 277 Vac, 12 V coil",G9KA family,Omron,SST:Relay_4T,candidate part - verify ratings; PLACEHOLDER pin numbers - map from datasheet / pin-mux tool
+CHASSIS,1,L1,CM choke 1 mH 90 A,,,,custom nanocrystalline choke; winding pin order to be defined
+CHASSIS,1,L2,32 uH 150 A pk (L1A),,,,"custom: 3x E65/32/27 N97 stacked, 10 t litz 16 mm2, gap about 6.3 mm in total, set for 32 uH (see docs/DESIGN.md of this revision)"
+CHASSIS,1,L3,32 uH 150 A pk (L1B),,,,"custom: 3x E65/32/27 N97 stacked, 10 t litz 16 mm2, gap about 6.3 mm in total, set for 32 uH (see docs/DESIGN.md of this revision)"
+CHASSIS,1,L4,CM choke 1 mH 170 A,,,,custom nanocrystalline choke; winding pin order to be defined
+CHASSIS,1,L5,130 uH 54 A pk (L4),,,,"custom: 2x E65/32/27 N87, 22 t litz"
+CARD,2,L6 L7,10 uH 3 A,,,Inductor_SMD:L_12x12mm_H8mm,
+MAIN,1,PS1,IRM-20-12,IRM-20-12,Mean Well,Converter_ACDC:Converter_ACDC_MeanWell_IRM-20-xx_THT,library symbol; fed with rectified DC - confirm DC input range and no-load loss
+CARD,1,PS2,MGJ2D121802SC,MGJ2D121802SC,Murata,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,"symbol of MGJ2D121505SC (same case assumed); +18 V / -2.5 V version, part number and regulation to be checked; supplies drivers of Q1A, Q2A"
+CARD,1,PS3,MGJ2D121802SC,MGJ2D121802SC,Murata,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,"symbol of MGJ2D121505SC (same case assumed); +18 V / -2.5 V version, part number and regulation to be checked; supplies drivers of Q3A, Q4A"
+CARD,1,PS4,MGJ2D121802SC,MGJ2D121802SC,Murata,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,"symbol of MGJ2D121505SC (same case assumed); +18 V / -2.5 V version, part number and regulation to be checked; supplies drivers of Q1B, Q2B"
+CARD,1,PS5,MGJ2D121802SC,MGJ2D121802SC,Murata,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,"symbol of MGJ2D121505SC (same case assumed); +18 V / -2.5 V version, part number and regulation to be checked; supplies drivers of Q3B, Q4B"
+CARD,1,PS6,MGJ2D121802SC,MGJ2D121802SC,Murata,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,"symbol of MGJ2D121505SC (same case assumed); +18 V / -2.5 V version, part number and regulation to be checked; supplies drivers of QA"
+CARD,1,PS7,MGJ2D121802SC,MGJ2D121802SC,Murata,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,"symbol of MGJ2D121505SC (same case assumed); +18 V / -2.5 V version, part number and regulation to be checked; supplies drivers of QC"
+CARD,1,PS8,MGJ2D121802SC,MGJ2D121802SC,Murata,Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,"symbol of MGJ2D121505SC (same case assumed); +18 V / -2.5 V version, part number and regulation to be checked; supplies drivers of QB, QD"
+MAIN,20,Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q11 Q12 Q13 Q14 Q15 Q16 Q17 Q18 Q19 Q20,IMZA120R012M2H,IMZA120R012M2H,Infineon,Package_TO_SOT_THT:TO-247-4_Vertical,"symbol is C3M0075120K; datasheet pin order 1 drain, 2 source, 3 Kelvin source, 4 gate matches it - check the lead forming"
+MAIN,1,Q21,BSS138,,,Package_TO_SOT_SMD:SOT-23,
+CARD,1,Q22,BSS138,,,Package_TO_SOT_SMD:SOT-23,
+MAIN,1,Q23,IRLML2060,,,Package_TO_SOT_SMD:SOT-23,candidate part - verify ratings
+MAIN,4,R1 R41 R78 R83,1k,,,Resistor_SMD:R_0603_1608Metric,
+MAIN,1,R2,10R 5W,,,Resistor_THT:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm,
+MAIN,4,R3 R4 R79 R80,150k 2W,,,Resistor_SMD:R_2512_6332Metric,
+CARD,12,R5 R14 R23 R32 R42 R51 R60 R69 R84 R89 R94 R99,1k,,,Resistor_SMD:R_0805_2012Metric,
+MAIN,40,R6 R7 R10 R11 R15 R16 R19 R20 R24 R25 R28 R29 R33 R34 R37 R38 R43 R44 R47 R48 R52 R53 R56 R57 R61 R62 R65 R66 R70 R71 R74 R75 R85 R86 R90 R91 R95 R96 R100 R101,1R8,,,Resistor_SMD:R_0805_2012Metric,
+MAIN,23,R8 R12 R17 R21 R26 R30 R35 R39 R45 R49 R54 R58 R63 R67 R72 R76 R87 R92 R97 R102 R109 R233 R239,10k,,,Resistor_SMD:R_0603_1608Metric,
+MAIN,20,R9 R13 R18 R22 R27 R31 R36 R40 R46 R50 R55 R59 R64 R68 R73 R77 R88 R93 R98 R103,0R47,,,Resistor_SMD:R_0805_2012Metric,
+CHASSIS,1,R81,47R 50W pulse,,,,
+MAIN,1,R82,2R2 5W,,,Resistor_THT:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm,
+MAIN,6,R104 R105 R106 R107 R228 R229,100k 2W,,,Resistor_SMD:R_2512_6332Metric,
+MAIN,1,R108,100R,,,Resistor_SMD:R_0603_1608Metric,
+CARD,12,R110 R112 R114 R116 R118 R120 R122 R124 R126 R128 R130 R132,33R,,,Resistor_SMD:R_0603_1608Metric,
+CARD,29,R111 R113 R115 R117 R119 R121 R123 R125 R127 R129 R131 R133 R134 R135 R136 R137 R138 R139 R140 R141 R144 R145 R146 R147 R162 R163 R164 R165 R171,10k,,,Resistor_SMD:R_0603_1608Metric,
+CARD,4,R142 R143 R160 R161,2k2,,,Resistor_SMD:R_0603_1608Metric,
+CARD,2,R148 R149,60R4,,,Resistor_SMD:R_0805_2012Metric,
+CARD,8,R150 R151 R152 R153 R155 R156 R157 R158,49R9 1%,,,Resistor_SMD:R_0603_1608Metric,
+CARD,2,R154 R159,4k87 1%,,,Resistor_SMD:R_0603_1608Metric,
+CARD,7,R166 R167 R168 R169 R172 R173 R174,1k,,,Resistor_SMD:R_0603_1608Metric,
+CARD,1,R170,100R,,,Resistor_SMD:R_0603_1608Metric,
+MAIN,10,R175 R176 R177 R178 R195 R196 R197 R198 R199 R200,499k,,,Resistor_SMD:R_1206_3216Metric,
+MAIN,4,R179 R189 R201 R209,2k0 0.1%,,,Resistor_SMD:R_0805_2012Metric,
+MAIN,4,R180 R190 R202 R210,1k,,,Resistor_SMD:R_1206_3216Metric,
+MAIN,16,R181 R182 R183 R184 R191 R192 R193 R194 R203 R204 R205 R206 R211 R212 R213 R214,10k 0.1%,,,Resistor_SMD:R_0603_1608Metric,
+MAIN,4,R185 R186 R187 R188,220k,,,Resistor_SMD:R_1206_3216Metric,
+MAIN,4,R207 R208 R230 R231,1M,,,Resistor_SMD:R_1206_3216Metric,
+CARD,3,R215 R216 R217,10k 1%,,,Resistor_SMD:R_0603_1608Metric,
+MAIN,1,R218,0R bond,,,Resistor_SMD:R_0805_2012Metric,
+CARD,2,R219 R222,100k,,,Resistor_SMD:R_0603_1608Metric,
+CARD,2,R220 R223,100k 1%,,,Resistor_SMD:R_0603_1608Metric,
+CARD,1,R221,13k3 1%,,,Resistor_SMD:R_0603_1608Metric,
+CARD,1,R224,22k1 1%,,,Resistor_SMD:R_0603_1608Metric,
+MAIN,1,R225,47R 5W,,,Resistor_THT:R_Axial_Power_L25.0mm_W6.4mm_P30.48mm,
+MAIN,4,R226 R227 R234 R235,100R,,,Resistor_SMD:R_0805_2012Metric,
+MAIN,1,R232,23k2 1%,,,Resistor_SMD:R_0603_1608Metric,
+MAIN,2,R236 R237,220k 1W,,,Resistor_SMD:R_2512_6332Metric,
+MAIN,2,R238 R240,0R,,,Resistor_SMD:R_0805_2012Metric,
+MAIN,12,RT1 RT2 RT3 RT4 RT5 RT6 RT7 RT8 RT9 RT10 RT11 RT12,10k NTC,NXFT15XH103FA2B,Murata,Resistor_SMD:R_0603_1608Metric,candidate part - verify ratings
+CARD,3,RT13 RT14 RT15,10k NTC,NXFT15XH103FA2B,Murata,Resistor_SMD:R_0603_1608Metric,candidate part - verify ratings
+MAIN,1,RV1,320 Vac TMOV,TMOV20RP320E,Littelfuse,Varistor:RV_Disc_D21.5mm_W4.5mm_P10mm,candidate part - verify ratings
+MAIN,1,RV2,150 Vac,V150LA20AP,Littelfuse,Varistor:RV_Disc_D21.5mm_W4.5mm_P10mm,candidate part - verify ratings
+MAIN,1,RV3,320 Vac,V320LA20AP,Littelfuse,Varistor:RV_Disc_D21.5mm_W4.5mm_P10mm,candidate part - verify ratings
+MAIN,2,T1 T2,pulse 1:1:1 reinforced,,,SST:PulseXfmr_6,custom part
+MAIN,4,TH1 TH2 TH3 TH4,70 A 1200 V,VS-70TPS12PBF,Vishay,Package_TO_SOT_THT:TO-247-3_Vertical,candidate part - verify ratings; pin order K-A-G assumed - VERIFY
+MAIN,1,U1,ACS772LCB-100B-PFF-T,ACS772LCB-100B-PFF-T,Allegro,Sensor_Current:Allegro_CB_PFF,"ACS772 100 A, 3.3 V version; symbol is ACS770 (same CB package assumed) - candidate part - verify ratings"
+CARD,12,U2 U3 U4 U5 U7 U8 U9 U10 U13 U14 U15 U16,UCC21750DWR,UCC21750DWR,Texas Instruments,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,pin numbers from memory - VERIFY against datasheet
+MAIN,2,U6 U11,ACS772ECB-200B-PFF-T,ACS772ECB-200B-PFF-T,Allegro,Sensor_Current:Allegro_CB_PFF,"ACS772 200 A, 3.3 V version; symbol is ACS770 (same CB package assumed) - candidate part - verify ratings"
+MAIN,1,U12,ACS772LCB-050B-PFF-T,ACS772LCB-050B-PFF-T,Allegro,Sensor_Current:Allegro_CB_PFF,"ACS772 50 A, 3.3 V version; symbol is ACS770 (same CB package assumed) - candidate part - verify ratings"
+CARD,1,U17,TMS320F28P650DK9PTP,TMS320F28P650DK9PTP,Texas Instruments,SST:MCU_HLQFP176_PROVISIONAL,PLACEHOLDER pin numbers - map from datasheet / pin-mux tool; orderable code and 176-pin package to be confirmed; EtherCAT pins are fixed-function choices in the pin-mux
+CARD,1,U18,TPS3839 3.08V,,,Package_TO_SOT_SMD:SOT-23,candidate supervisor (TPS3840 was the first choice; not in the KiCad library)
+CARD,1,U19,REF3030,REF3030AIDBZR,Texas Instruments,Package_TO_SOT_SMD:SOT-23,candidate part - verify ratings
+CARD,1,U20,CD74HC4067M,CD74HC4067M96,Texas Instruments,Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm,candidate part - verify ratings
+CARD,1,U21,ISOW1044DFMR,ISOW1044DFMR,Texas Instruments,Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm,library symbol; pin functions as wired here from memory - VERIFY
+CARD,2,U22 U23,DP83848C (candidate PHY),DP83848CVV,Texas Instruments,Package_QFP:LQFP-48_7x7mm_P0.5mm,candidate MII PHY; confirm against the EtherCAT PHY selection guide (DP83822 is the usual choice); address and mode strap resistors not drawn
+CARD,1,U24,24LC256 (EtherCAT configuration),24LC256-I/SN,Microchip,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,candidate part - verify ratings; size per the EtherCAT slave information file
+CARD,1,U25,24LC256,24LC256-I/SN,Microchip,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,candidate part - verify ratings
+CARD,1,U26,PCF8563T,,,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,candidate RTC (RV-3028 was the first choice; not in the KiCad library)
+MAIN,2,U27 U28,TLP291,TLP291,Toshiba,Package_SO:SOIC-4_4.55x2.6mm_P1.27mm,pin roles assumed 1=anode 2=cathode 3=emitter 4=collector - VERIFY
+MAIN,4,U29 U31 U32 U34,AMC3330DWER,AMC3330DWER,Texas Instruments,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,library symbol; supply-pin wiring from memory - VERIFY against datasheet
+MAIN,2,U30 U33,OPA2376,OPA2376AIDR,Texas Instruments,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,candidate op amp (OPA2365 was the first choice; not in the KiCad library)
+CARD,2,U35 U36,TPS54202,TPS54202DDCR,Texas Instruments,Package_TO_SOT_SMD:SOT-23-6,library symbol; feedback divider assumes 0.596 V reference - VERIFY
+CARD,1,U37,LP5907-3.3,,,Package_TO_SOT_SMD:SOT-23-5,candidate LDO for the analog rail
+MAIN,1,U38,TL431,,,Package_TO_SOT_SMD:SOT-23,2.495 V reference; threshold about 215 V peak with the divider shown
+MAIN,1,U39,LMV7219,,,Package_TO_SOT_SMD:SOT-23-5,candidate comparator (TLV3011 was the first choice; not in the KiCad library); supply range to be checked against the 10 V rail
+CARD,1,Y1,20 MHz,,,Crystal:Crystal_SMD_HC49-SD,
+CARD,1,Y2,32.768 kHz,,,Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm,
