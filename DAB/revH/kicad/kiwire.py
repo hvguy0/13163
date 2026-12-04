@@ -113,6 +113,7 @@ class WSheet(kigen.Sheet):
         ref = ref or kigen.next_ref(prefix)
         fp = kilib.prop(sym, "Footprint") if fp is None else fp
         fp = kigen.default_fp(lib_id, value, fp)
+        mpn, mfr = kigen.mpn_table.resolve(value, fp, mpn, mfr)
         nets = {str(k): v for k, v in (nets or {}).items()}
         part = Part(ref, x, y, rot, pins)
         pts = [xform(p["x"], p["y"], x, y, rot) for p in pins]

@@ -166,7 +166,7 @@ rows = sorted(((sorted(refs, key=nat), k) for k, refs in groups.items()), key=la
 for path in (os.path.join(OUT, "bom_grouped.csv"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "bom_full.csv")):
     with open(path, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["board", "qty", "references", "value", "mpn (candidate, unverified)", "manufacturer", "footprint", "note"])
+        w.writerow(["board", "qty", "references", "value", "mpn", "manufacturer", "footprint", "note"])
         for refs, (brd, value, mpn, mfr, fp, verify) in rows:
             w.writerow([brd, len(refs), " ".join(refs), value, mpn, mfr, fp, verify])
 print(f"{len(rows)} BOM lines")

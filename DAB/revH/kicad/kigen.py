@@ -20,6 +20,8 @@ PAPER = {"A0": (1189, 841), "A1": (841, 594), "A2": (594, 420), "A3": (420, 297)
 PROJECT = "sst10kva"
 ROOT_UUID = str(uuid.uuid5(NS, "root"))
 REFS = {}
+import mpn_table
+
 ALL_PARTS = []          # (sheet, ref, value, lib_id, footprint, mpn, mfr, verify, {pin: net})
 CUR_BOARD = "MAIN"     # board the parts being placed belong to: MAIN (power board) or CARD (plug-in control and gate-drive card)
 BOARD_OF = {}           # ref -> board
