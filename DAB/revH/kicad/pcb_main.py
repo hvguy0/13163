@@ -8,6 +8,7 @@ around the card's SELV socket; every part that bridges SELV and the power circui
 import os
 
 from pcb_geom import *
+from pcb_rules import HV_GAP, MID_GAP, POWER
 
 WHICH, N_CU, THICK, FX0, FY1 = "MAIN", 6, 2.0, -100.0, 400.0
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pcb_lib.py")).read())
@@ -53,6 +54,44 @@ for (tag, i), ref in sorted(fet_of.items()):
             placed[r_].SetOrientationDegrees(270.0)
     put_at(rgs, x - 9.6, yl - 3.4, rot=90.0, centre=True)         # pull-down on the body side of the leads, clear of the bus pads
 
+# ---------------------------------------------------------------- spacing around drain potential (HV_GAP on the outer layers, see pcb_rules.py)
+STITCH = []                                 # fixed tracks inside the keep-outs: (net, x0, y0, x1, y1, width)
+
+
+def keep(x0, y0, x1, y1, kind="fence"):
+    """Fence (no tracks or vias of any net; planes and pads allowed) that the placer also keeps clear on the top side."""
+    rule_area(x0, y0, x1, y1, kind)
+    a, b = K(x0, y1), K(x1, y0)
+    obstacles.append((pcbnew.ToMM(a.x), pcbnew.ToMM(a.y), pcbnew.ToMM(b.x), pcbnew.ToMM(b.y)))
+
+
+desat = {}
+for tag, (x0, n, y) in groups.items():
+    yl, xd = y + LEAD, x0 + (n - 1) * PITCH + 5.08               # drain lead of the last device of the group
+    dn = netof[fet_of[(tag, n)]]["1"]
+    ds_ = [r for r in members[f"DESB_{tag}"] if by_ref[r]["footprint"].endswith("D_SMA")]
+    d2 = next(r for r in ds_ if dn in netof[r].values())
+    d1 = next(r for r in ds_ if r != d2)
+    for r_, yc, up in ((d2, yl - 6.1, dn), (d1, yl - 13.1, f"DESB_{tag}")):     # in line below the drain lead, cathodes toward it
+        put_at(r_, xd, yc, rot=90.0, centre=True)
+        top_pad = max(placed[r_].Pads(), key=lambda p_: FRAME_K(0, pcbnew.ToMM(p_.GetPosition().y))[1])
+        if top_pad.GetNetname() != up:
+            placed[r_].SetOrientationDegrees(270.0)
+    STITCH.append((dn, xd, yl - 4.1, xd, yl, 0.8))
+    STITCH.append((f"DESB_{tag}", xd, yl - 8.1, xd, yl - 11.1, 0.8))
+    desat[tag] = (d1, d2)
+    for i in range(n):
+        x = x0 + i * PITCH + 5.08
+        keep(x - 0.95 - HV_GAP, yl - (7.85 if i == n - 1 else 2.25 + HV_GAP), x + 0.95 + HV_GAP, yl + 2.25 + HV_GAP, "stitch" if i == n - 1 else "fence")
+    keep(xd - 0.9 - MID_GAP, yl - 13.6, xd + 0.9 + MID_GAP, yl - 7.85, "stitch")
+for net, (x, y) in SWN_TERM.items():
+    keep(x - 7.0 - HV_GAP, y - 7.0 - HV_GAP, x + 7.0 + HV_GAP, y + 7.0 + HV_GAP)
+for row, y in ROW_Y.items():                                    # screws are at heatsink (earth) potential
+    for x in CLAMP_X:
+        keep(x - 3.25 - 1.5, y - 2.0 - 3.25 - 1.5, x + 3.25 + 1.5, y - 2.0 + 3.25 + 1.5)
+for x, y in STANDOFF:
+    keep(x - 3.0 - HV_GAP, y - 3.0 - HV_GAP, x + 3.0 + HV_GAP, y + 3.0 + HV_GAP)
+
 # ---------------------------------------------------------------- sockets for the card, down the gap between the phases
 for name, (y0, rows) in SOCK.items():
     put_at(CONNECTORS[name][0], X_CARD, y0 + (rows - 1) * 2.54)       # pin 1 at the highest y, even row at X_CARD - 2.54
@@ -66,13 +105,19 @@ todo = [r for r in by_ref if r not in placed]
 bridging = [r for r in todo if "SELV" in groups_of(r) and len(groups_of(r)) > 1]
 net_has = lambda r, *ns: bool(set(netof[r].values()) & set(ns))
 sensor = lambda r: by_ref[r]["footprint"].startswith("Sensor")
-left = [r for r in bridging if sensor(r) and net_has(r, "HV_CM", "ST_K")]
-right = [r for r in bridging if (sensor(r) and net_has(r, "IL_SA")) or by_ref[r]["footprint"].startswith("Converter_ACDC")]
-last = [r for r in bridging if sensor(r) and net_has(r, "IL_SB")]
-top = sorted((r for r in bridging if r not in left + right + last), key=lambda r: (not by_ref[r]["footprint"].startswith("SST:Relay"), by_ref[r]["footprint"], refnum(r))) + last
-barrier("v", +1, IX0 - RING / 2, IY0, IY1, [(r, None) for r in left], width=RING)
-barrier("v", -1, IX1 + RING / 2, IY0, IY1, [(r, None) for r in right], width=RING)
-barrier("h", -1, IY1 + RING / 2, IX0 - RING, IX1 + RING, [(r, None) for r in top], width=RING)
+sens = sorted((r for r in bridging if sensor(r)), key=refnum)
+psu = [r for r in bridging if by_ref[r]["footprint"].startswith("Converter_ACDC")]
+left, right = sens[:N_SIDE], psu                                # the island is only as tall as the card socket, so the other sensors go on its top edge
+rest = sorted((r for r in bridging if r not in sens + psu), key=lambda r: (not by_ref[r]["footprint"].startswith("SST:Relay"), by_ref[r]["footprint"], refnum(r)))
+small = [r for r in rest if area(r) < 40.0][-2:] if N_SIDE == 1 else []
+left, right, rest = left + small[:1], right + small[1:], [r for r in rest if r not in small]   # apart, so their pads keep the SELV gap
+il = [r for r in sens[N_SIDE:] if net_has(r, "IL_SA", "IL_SB")]     # phase-current sensors: right end of the top edge, beside their terminals in the right wing
+top = [r for r in sens[N_SIDE:] if r not in il] + rest + il
+ends = [barrier("v", +1, IX0 - RING / 2, IY0, IY1, [(r, None) for r in left], width=RING) - IY1,
+        barrier("v", -1, IX1 + RING / 2, IY0, IY1, [(r, None) for r in right], width=RING) - IY1,
+        barrier("h", -1, IY1 + RING / 2, IX0 - RING, IX1 + RING, [(r, None) for r in top], width=RING, spacing={il[-1]: 2.0}) - (IX1 + RING)]
+print("barrier slack mm (left, right, top):", [round(-e, 1) for e in ends])
+assert max(ends) <= 0, "isolating parts do not fit along the island barrier"
 rule_area(IX0 - RING, IY0 - RING, IX1 + RING, IY0)
 for o in ((IX0 - RING, IY0 - RING, IX0, IY1 + RING), (IX1, IY0 - RING, IX1 + RING, IY1 + RING), (IX0 - RING, IY1, IX1 + RING, IY1 + RING), (IX0 - RING, IY0 - RING, IX1 + RING, IY0)):
     a, b = K(o[0], o[3]), K(o[2], o[1])
@@ -83,6 +128,10 @@ a, b = K(IX0, IY1), K(IX1, IY0)
 RESERVED = (pcbnew.ToMM(a.x), pcbnew.ToMM(a.y), pcbnew.ToMM(b.x), pcbnew.ToMM(b.y))
 print("across the barrier:", " ".join(left + right + top))
 
+# SMD parts with a pad on a power node get room for a via into the plane and HV_GAP to their neighbours
+smd_power = {r for r in by_ref if r not in placed and any(POWER.match(n) for n in netof[r].values())
+             and not any(p_.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p_ in load(by_ref[r]["footprint"]).Pads())}
+GAP_OF = lambda ref, gap: 2 * HV_GAP + 0.2 if ref in smd_power else gap
 # ---------------------------------------------------------------- clusters
 TAG = re.compile(r"_(Q[1-4][AB]|Q[A-D])(?:_|$)")
 cluster = collections.defaultdict(list)
@@ -109,7 +158,7 @@ XM = X_CARD - 4.0
 WL, WR = -2.0, HS_W + 2.0                                      # inner edges of the two wings
 # DESAT zener and diodes, gate clamp and NTC of each switch position: on the top side over its own row of bodies
 for tag, (x0, n, y) in groups.items():
-    refs = cluster.pop("cell_" + tag)
+    refs = [r for r in cluster.pop("cell_" + tag) if r not in placed]
     pack(refs, x0 - 9.5, y - 8.5, x0 + (n - 1) * PITCH + 9.5, y + 10.0, first="bottom", groups=[refs], wy=3.0)
 # high-voltage side of the isolation amplifiers: beside the barrier, just outside the island
 left_over = pack(cluster.pop("sense"), IX0 - RING, IY1 + RING + 0.5, IX1 + RING, 12.5, first="top", wy=4.0)
@@ -118,17 +167,21 @@ gs = sorted(subclusters(sorted(selv, key=lambda r: -area(r))), key=lambda g: -ma
 assert not pack(selv, IX0 + 0.5, IY0 + 0.5, IX1 - 0.5, IY1 - 0.5, first="top", groups=gs)
 obstacles.append(RESERVED)
 assert not cluster, list(cluster)
-print("cluster areas cm2:", {k: round(sum(area(r) for r in v) / 100) for k, v in (("hv", hv), ("lv", lv), ("st", st), ("prot", prot), ("sense left over", left_over))})
-YW0, YW1 = IY0 - RING, YL["ST"] - 6.0                          # the wings are filled between these; STATCOM parts go above
-over = pack(left_over + hv, BX0 + 1.5, YW0, WL, YW1, first="top", side="right", wy=6.0, quiet=True)
+print("selv cm2", round(sum(area(r) for r in selv)/100), "cluster areas cm2:", {k: round(sum(area(r) for r in v) / 100) for k, v in (("hv", hv), ("lv", lv), ("st", st), ("prot", prot), ("sense left over", left_over))})
+YW0, YW1 = IY0 - RING, HS_L                                    # the wings are filled between these
+big_st = [r for r in st if area(r) > 1500.0]                   # DC-link capacitors: one row above the heatsink, two each side of the card
+assert not pack(big_st, BX0 + 1.5, HS_L + 1.0, BX1 - 1.5, HS_L + 60, first="bottom", side="left", groups=[[r] for r in big_st])
+small_st = [r for r in st if r not in big_st]
+pth = lambda r: any(p_.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p_ in load(by_ref[r]["footprint"]).Pads())
+st_pth = [r for r in small_st if pth(r)]                       # leaded STATCOM parts stay off the heatsink: top of the left wing
+over = pack(st_pth, BX0 + 1.5, YW0, WL, YW1, first="top", side="right", wy=3.0, quiet=True)
+over += pack([r for r in small_st if r not in st_pth], BX0 + 1.5, YL["ST"] - 6.0, BX1 - 1.5, HS_L + 47.0, first="top", side="left", wy=3.0, quiet=True)
+over = pack(over + left_over + hv, BX0 + 1.5, YW0, WL, YW1, first="top", side="right", wy=6.0, quiet=True)
 over += pack(lv, WR, YW0, BX1 - 1.5, YW1, first="top", side="left", wy=6.0, quiet=True)
 over = pack(over + prot, WR, YW0, BX1 - 1.5, YW1, first="bottom", side="left", wy=6.0, quiet=True)
 over = pack(over, BX0 + 1.5, YW0, WL, YW1, first="bottom", side="right", wy=6.0, quiet=True)
 over = pack(over, BX0 + 1.5, YW0 - 200, BX1 - 1.5, YW0 - 1.0, first="top", side="left", wy=6.0)
 assert not over, over
-pack(st, BX0 + 1.5, HS_L + 1.0, BX1 - 1.5, HS_L + 200, first="bottom", side="left", wy=8.0, quiet=True)
-left_st = [r for r in st if r not in placed]
-assert not left_st, left_st
 BY0 = min(FRAME_K(0, extent(hv + lv + prot)[3])[1], IY0 - RING) - 1.5
 BY1 = max(FRAME_K(0, extent(st)[1])[1], CARD_U0 + CARD_L) + 1.5
 
@@ -205,23 +258,66 @@ def around_island(net, layer, x0, y0, x1, y1):
 for layer in ("In3", "In4"):
     around_island("VHV", layer, BX0 + 1, BY0 + 1, XM - 1.0, YL["Q1"] + 4)
     zone("VHV", layer, XM - 1.0, ISL[3], HS_W - 1.0, YL["Q1"] + 4)
-    zone("VHV", layer, BX0 + 1, YL["Q1"] + 4, WL - 1.0, YW1)
+    zone("VHV", layer, BX0 + 1, YL["Q1"] + 4, WL - 1.0, YL["ST"] - 6.0)
 around_island("VLV", "In2", XM + 1.0, BY0 + 1, BX1 - 1, 12.0)
-zone("VLV", "In2", WR + 1.0, 12.0, BX1 - 1, YW1)
+zone("VLV", "In2", WR + 1.0, 12.0, BX1 - 1, HS_L)
 around_island("N", "B", BX0 + 1, BY0 + 1, BX1 - 1, YL["Q4"] + 4)
 zone("N", "In4", XA0, YL["Q1"] + 8, XB1, YL["Q4"] + 4)
+zone("N", "B", BX0 + 1, YL["Q4"] + 4, WL - 1.0, HS_L)          # neutral continues up both wings on the bottom layer
+zone("N", "B", WR + 1.0, YL["Q4"] + 4, BX1 - 1, HS_L)
 zone("N", "B", ST_X["QC"] - 10, YL["Q4"] + 4, ST_X["QD"] + 10, YL["ST"] + 4)
 zone("ST_A", "In2", ST_X["QB"] - 10, YL["ST"] - 4, ST_X["QA"] + 10, YL["ST"] + 4)
 zone("DCP", "In3", BX0 + 1, YL["ST"] - 4, BX1 - 1, BY1 - 1)
 zone("DCN", "In4", BX0 + 1, YL["ST"] - 4, BX1 - 1, BY1 - 1)
-zone("DGND", "In1", IX0 + 0.5, IY0 + 0.5, IX1 - 0.5, IY1 - 0.5, clearance=0.3)
-for k, net in enumerate(("HV_CM", "IL_SA", "IL_SB", "ST_F", "ST_K", "ST_H", "ST_A", "LV_CM")):
+zone("DGND", "In1", IX0 + 0.5, IY0 + 0.5, IX1 - 0.5, IY1 - 0.5, clearance=0.3, prio=30)
+# short high-current links (terminal to sensor, fuse, relay): a plane over the extent of each net's pads, never over the island.
+# Three nets leave the phase-current sensors side by side (IL_SA, IL_SB, VLV), so they are on three layers.
+LINK_LAYER = {"IL_SB": "In4"}
+links = []
+for net in ("HV_CM", "IL_SA", "IL_SB", "ST_F", "ST_K", "ST_H", "ST_A", "LV_CM", "HV_F", "N_HV", "N_LV", "LV_L"):
     pts = [FRAME_K(pcbnew.ToMM(pad.GetPosition().x), pcbnew.ToMM(pad.GetPosition().y)) for fp in placed.values() for pad in fp.Pads() if pad.GetNetname() == net]
     if len(pts) > 1:
         xs_, ys_ = [p_[0] for p_ in pts], [p_[1] for p_ in pts]
-        zone(net, "In1", max(BX0 + 1, min(xs_) - 6), max(BY0 + 1, min(ys_) - 6), min(BX1 - 1, max(xs_) + 6), min(BY1 - 1, max(ys_) + 6), prio=k + 1)
+        links.append((net, (max(BX0 + 1, min(xs_) - 8), max(BY0 + 1, min(ys_) - 8), min(BX1 - 1, max(xs_) + 8), min(BY1 - 1, max(ys_) + 8))))
+links.sort(key=lambda l_: -(l_[1][2] - l_[1][0]) * (l_[1][3] - l_[1][1]))      # where two overlap, the smaller one wins
+for k, (net, box) in enumerate(links):
+    for x0_, y0_, x1_, y1_ in ((box[0], box[1], min(box[2], ISL[0]), box[3]), (max(box[0], ISL[2]), box[1], box[2], box[3]),
+                               (box[0], box[1], box[2], min(box[3], ISL[1])), (box[0], max(box[1], ISL[3]), box[2], box[3])):
+        if x1_ - x0_ > 1.0 and y1_ - y0_ > 1.0:
+            zone(net, LINK_LAYER.get(net, "In1"), x0_, y0_, x1_, y1_, prio=k + 1)
 
+# ---------------------------------------------------------------- power nodes are not routed: SMD pads get a fixed via into the plane, leaded pads a keep-out
+VIAS = []
+d2s = {d[1] for d in desat.values()}
+for ref, fp in placed.items():
+    if ref in fet_of.values():
+        continue
+    b = bbox(fp)
+    cx, cy = FRAME_K((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+    for pad in fp.Pads():
+        net = pad.GetNetname()
+        if not POWER.match(net):
+            continue
+        x0, y0, x1, y1 = pad_box(pad)
+        px, py = (x0 + x1) / 2, (y0 + y1) / 2
+        if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+            if by_ref[ref]["footprint"] != "SST:Term_M6" or ref not in [r for n_ in SWN_TERM for r in members[n_]]:
+                rule_area(x0 - HV_GAP, y0 - HV_GAP, x1 + HV_GAP, y1 + HV_GAP, "fence")
+            continue
+        if ref in d2s:
+            continue
+        ux, uy = (float(np.sign(px - cx)), 0.0) if abs(px - cx) >= abs(py - cy) else (0.0, float(np.sign(py - cy)))
+        vx, vy = px + ux * ((x1 - x0) / 2 + 0.7), py + uy * ((y1 - y0) / 2 + 0.7)
+        STITCH.append((net, px, py, vx, vy, 0.8))
+        VIAS.append((net, vx, vy))
+        rule_area(min(px, vx) - 0.5 - HV_GAP, min(py, vy) - 0.5 - HV_GAP, max(px, vx) + 0.5 + HV_GAP, max(py, vy) + 0.5 + HV_GAP, "stitch")   # router tracks of other nets stay HV_GAP from the stub and via
+json.dump([(n_, pcbnew.ToMM(K(a_, b_).x), pcbnew.ToMM(K(a_, b_).y)) for n_, a_, b_ in VIAS], open(os.path.join(PRJ, "main_vias.json"), "w"))
 json.dump(RULE_AREAS, open(os.path.join(PRJ, "main_rule_areas.json"), "w"))
+json.dump([(n_, pcbnew.ToMM(K(a_, b_).x), pcbnew.ToMM(K(a_, b_).y), pcbnew.ToMM(K(c_, d_).x), pcbnew.ToMM(K(c_, d_).y), w_) for n_, a_, b_, c_, d_, w_ in STITCH], open(os.path.join(PRJ, "main_stitch.json"), "w"))
+for fp_ in board.GetFootprints():                             # card sockets: 1.5 mm pads on a 1.0 mm hole, so a 0.6 mm gate bus passes between two pins
+    if "PinSocket" in str(fp_.GetFPID().GetLibItemName()):
+        for p_ in fp_.Pads():
+            p_.SetSize(pcbnew.VECTOR2I(pcbnew.FromMM(1.5), pcbnew.FromMM(1.5)))
 b2 = finish(os.path.join(PRJ, "sst10kva.kicad_pcb"), "SST10KVA rev H  POWER BOARD  FIRST-PASS LAYOUT - NOT FOR FABRICATION", BX0, BY0, BX1, BY1)
 # envelopes for the mechanical model
 TALL = (("C_Film", 56.0), ("C_Rect", 30.0), ("IRM-20", 24.0), ("Allegro_CB", 15.0), ("Relay_4T", 30.0), ("CP_Radial", 16.0), ("PinSocket", 8.5), ("TO-247-3", 22.0))

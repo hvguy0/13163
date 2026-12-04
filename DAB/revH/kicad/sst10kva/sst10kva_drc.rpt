@@ -1,0 +1,3246 @@
+** Drc report for /home/user/13163/DAB/revH/kicad/sst10kva/sst10kva.kicad_pcb **
+** Created on 2026-12-04 13:50:07 **
+
+** Found 794 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.8050 mm, 308.2950 mm): Line on F.Silkscreen
+    @(106.6750 mm, 307.9250 mm): Reference 'C6'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(82.8050 mm, 417.5550 mm): Line on F.Silkscreen
+    @(79.6750 mm, 429.8250 mm): PCB Text 'ST_K' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(85.8050 mm, 349.2950 mm): Line on F.Silkscreen
+    @(106.6750 mm, 348.9250 mm): Reference 'C8'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(85.8050 mm, 328.2950 mm): Line on F.Silkscreen
+    @(106.6750 mm, 327.9250 mm): Reference 'C7'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(154.5700 mm, 354.0500 mm): Reference 'R16'
+    @(154.4500 mm, 354.0500 mm): Reference 'R18'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(154.4500 mm, 286.0500 mm): Reference 'R36'
+    @(154.5700 mm, 286.0500 mm): Reference 'R34'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(178.0700 mm, 257.5750 mm): Reference 'D45'
+    @(174.4600 mm, 257.8250 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(132.0000 mm, 442.0000 mm): PCB Text 'SELV ISLAND' on F.Silkscreen
+    @(140.4550 mm, 442.7950 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(309.6750 mm, 288.5750 mm): PCB Text 'LV_CM' on F.Silkscreen
+    @(304.1750 mm, 288.6800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(316.6750 mm, 288.9750 mm): Reference 'J15'
+    @(304.1750 mm, 288.6800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(252.7300 mm, 360.8175 mm): Line on F.Silkscreen
+    @(254.0700 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(249.4300 mm, 360.8175 mm): Line on F.Silkscreen
+    @(254.0700 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(252.7300 mm, 360.8175 mm): Line on F.Silkscreen
+    @(254.0700 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(242.4500 mm, 354.0500 mm): Reference 'R59'
+    @(242.5700 mm, 354.0500 mm): Reference 'R57'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(254.0700 mm, 326.7010 mm): Line on F.Silkscreen
+    @(252.7300 mm, 326.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(254.0700 mm, 326.7010 mm): Line on F.Silkscreen
+    @(252.7300 mm, 326.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(254.0700 mm, 326.7010 mm): Line on F.Silkscreen
+    @(249.4300 mm, 326.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(291.9750 mm, 354.4750 mm): Line on F.Silkscreen
+    @(287.4700 mm, 354.9250 mm): Reference 'D80'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(291.9750 mm, 354.4750 mm): Line on F.Silkscreen
+    @(279.9700 mm, 354.9250 mm): Reference 'D81'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(222.5700 mm, 320.0500 mm): Reference 'R62'
+    @(222.4500 mm, 320.0500 mm): Reference 'R64'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(242.5700 mm, 320.0500 mm): Reference 'R66'
+    @(242.4500 mm, 320.0500 mm): Reference 'R68'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.8200 mm, 294.8250 mm): Reference 'D40'
+    @(234.9700 mm, 293.6500 mm): Reference 'R76'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(252.7300 mm, 292.8175 mm): Line on F.Silkscreen
+    @(254.0700 mm, 292.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(254.0700 mm, 292.7010 mm): Line on F.Silkscreen
+    @(252.7300 mm, 292.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(254.0700 mm, 292.7010 mm): Line on F.Silkscreen
+    @(249.4300 mm, 292.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(283.9600 mm, 359.0750 mm): Line on F.Silkscreen
+    @(284.6250 mm, 358.8150 mm): Reference 'TH2'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(292.8650 mm, 364.8050 mm): Reference 'R225'
+    @(276.5550 mm, 365.0850 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(292.8650 mm, 364.8050 mm): Reference 'R225'
+    @(292.6950 mm, 359.8140 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(292.8650 mm, 364.8050 mm): Reference 'R225'
+    @(293.3050 mm, 359.8140 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(292.8650 mm, 364.8050 mm): Reference 'R225'
+    @(293.3050 mm, 365.0850 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(280.2450 mm, 372.4450 mm): Line on F.Silkscreen
+    @(295.3950 mm, 372.0550 mm): Reference 'D75'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(222.4500 mm, 286.0500 mm): Reference 'R73'
+    @(222.5700 mm, 286.0500 mm): Reference 'R71'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(242.4500 mm, 286.0500 mm): Reference 'R77'
+    @(242.5700 mm, 286.0500 mm): Reference 'R75'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(258.7300 mm, 252.8175 mm): Line on F.Silkscreen
+    @(260.0700 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(258.7300 mm, 252.8175 mm): Line on F.Silkscreen
+    @(260.0700 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(255.4300 mm, 252.8175 mm): Line on F.Silkscreen
+    @(260.0700 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(297.1750 mm, 254.1750 mm): Reference 'C70'
+    @(276.3050 mm, 254.5450 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(252.0000 mm, 253.7000 mm): Reference 'Q20'
+    @(250.4050 mm, 253.9750 mm): Reference 'RT12'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(268.4750 mm, 228.4750 mm): Line on F.Silkscreen
+    @(214.4950 mm, 228.4750 mm): Reference 'R106'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(243.7100 mm, 256.8250 mm): Line on F.Silkscreen
+    @(245.0700 mm, 256.5750 mm): Reference 'D59'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(248.4500 mm, 246.0500 mm): Reference 'R103'
+    @(248.5700 mm, 246.0500 mm): Reference 'R101'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(79.6750 mm, 228.5750 mm): PCB Text 'N_HV' on F.Silkscreen
+    @(82.3750 mm, 228.4750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(79.6750 mm, 228.5750 mm): PCB Text 'N_HV' on F.Silkscreen
+    @(140.4750 mm, 228.4750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(96.1750 mm, 228.5750 mm): PCB Text 'HV_F' on F.Silkscreen
+    @(140.4750 mm, 228.4750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.4500 mm, 246.0500 mm): Reference 'R88'
+    @(174.5700 mm, 246.0500 mm): Reference 'R86'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(106.6150 mm, 280.8050 mm): Reference 'R2'
+    @(85.8050 mm, 281.0450 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(148.4500 mm, 246.0500 mm): Reference 'R93'
+    @(148.5700 mm, 246.0500 mm): Reference 'R91'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(152.9050 mm, 259.4750 mm): Reference 'RT10'
+    @(148.4600 mm, 259.5750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(150.8200 mm, 256.5750 mm): Reference 'D50'
+    @(148.4600 mm, 256.8250 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.7300 mm, 252.8175 mm): Line on F.Silkscreen
+    @(160.0700 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.7300 mm, 252.8175 mm): Line on F.Silkscreen
+    @(160.0700 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(155.4300 mm, 252.8175 mm): Line on F.Silkscreen
+    @(160.0700 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(152.0000 mm, 253.7000 mm): Reference 'Q18'
+    @(150.8200 mm, 253.8250 mm): Reference 'D46'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(199.4750 mm, 228.4750 mm): Line on F.Silkscreen
+    @(193.4950 mm, 228.4750 mm): Reference 'R105'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(154.4500 mm, 320.0500 mm): Reference 'R27'
+    @(154.5700 mm, 320.0500 mm): Reference 'R25'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(229.6550 mm, 297.2250 mm): Reference 'RT8'
+    @(227.2100 mm, 297.3250 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(181.4300 mm, 292.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 292.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(175.2100 mm, 302.0750 mm): Line on F.Silkscreen
+    @(178.0700 mm, 301.8250 mm): Reference 'D16'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(175.7100 mm, 304.8250 mm): Line on F.Silkscreen
+    @(177.4050 mm, 304.7250 mm): Reference 'RT4'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.5700 mm, 320.0500 mm): Reference 'R29'
+    @(174.4500 mm, 320.0500 mm): Reference 'R31'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(184.7300 mm, 292.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 292.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(184.7300 mm, 292.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 292.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.5700 mm, 286.0500 mm): Reference 'R38'
+    @(174.4500 mm, 286.0500 mm): Reference 'R40'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.4600 mm, 257.8250 mm): Line on F.Silkscreen
+    @(173.6550 mm, 257.7250 mm): Reference 'RT9'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(173.6550 mm, 257.7250 mm): Reference 'RT9'
+    @(169.2100 mm, 257.8250 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.4600 mm, 255.8250 mm): Line on F.Silkscreen
+    @(173.6550 mm, 257.7250 mm): Reference 'RT9'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(184.7300 mm, 252.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(186.0700 mm, 252.7010 mm): Line on F.Silkscreen
+    @(184.7300 mm, 252.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(186.0700 mm, 252.7010 mm): Line on F.Silkscreen
+    @(181.4300 mm, 252.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(219.5700 mm, 256.5750 mm): Reference 'D54'
+    @(217.7100 mm, 256.8250 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(222.5700 mm, 246.0500 mm): Reference 'R96'
+    @(222.4500 mm, 246.0500 mm): Reference 'R98'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.0700 mm, 252.7010 mm): Line on F.Silkscreen
+    @(232.7300 mm, 252.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.0700 mm, 252.7010 mm): Line on F.Silkscreen
+    @(232.7300 mm, 252.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.0700 mm, 252.7010 mm): Line on F.Silkscreen
+    @(229.4300 mm, 252.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(226.0000 mm, 253.7000 mm): Reference 'Q19'
+    @(224.4050 mm, 253.9750 mm): Reference 'RT11'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(226.0000 mm, 293.7000 mm): Reference 'Q15'
+    @(224.3200 mm, 293.8250 mm): Reference 'D39'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(228.9550 mm, 425.2250 mm): Reference 'R188'
+    @(228.2279 mm, 425.2050 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(227.4050 mm, 445.2250 mm): Reference 'C37'
+    @(227.1677 mm, 445.1775 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(230.9050 mm, 442.2250 mm): Reference 'C151'
+    @(231.0144 mm, 442.1650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(227.2644 mm, 447.1650 mm): Line on F.Silkscreen
+    @(227.4050 mm, 447.2250 mm): Reference 'C156'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(230.7644 mm, 444.1650 mm): Line on F.Silkscreen
+    @(230.9050 mm, 444.2250 mm): Reference 'C161'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(236.0144 mm, 448.4150 mm): Line on F.Silkscreen
+    @(236.1550 mm, 448.4750 mm): Reference 'R78'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(206.6050 mm, 419.2250 mm): Reference 'R209'
+    @(206.5144 mm, 419.1650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(184.7300 mm, 394.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(181.4300 mm, 394.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(176.8200 mm, 398.5750 mm): Reference 'D5'
+    @(174.4600 mm, 398.8250 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(166.9700 mm, 395.6500 mm): Reference 'R12'
+    @(167.1550 mm, 396.9750 mm): Reference 'RT1'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(186.0700 mm, 394.7010 mm): Line on F.Silkscreen
+    @(184.7300 mm, 394.8175 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.5700 mm, 388.0500 mm): Reference 'R11'
+    @(174.4500 mm, 388.0500 mm): Reference 'R13'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(193.9550 mm, 423.4750 mm): Reference 'R177'
+    @(194.3779 mm, 423.6100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(193.2279 mm, 426.2050 mm): Line on F.Silkscreen
+    @(193.9550 mm, 426.2250 mm): Reference 'R186'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(202.8550 mm, 419.2250 mm): Reference 'R189'
+    @(202.7644 mm, 418.9150 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(175.7100 mm, 372.8250 mm): Line on F.Silkscreen
+    @(177.4050 mm, 372.7250 mm): Reference 'RT2'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(154.5700 mm, 388.0500 mm): Reference 'R7'
+    @(154.4500 mm, 388.0500 mm): Reference 'R9'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(178.0700 mm, 369.8250 mm): Reference 'D10'
+    @(175.2100 mm, 370.0750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(94.6150 mm, 477.0550 mm): Reference 'R82'
+    @(79.3050 mm, 477.2950 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(95.3750 mm, 459.2250 mm): Line on F.Silkscreen
+    @(95.1750 mm, 458.9250 mm): Reference 'C1'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(110.9750 mm, 459.2250 mm): Line on F.Silkscreen
+    @(95.1750 mm, 458.9250 mm): Reference 'C1'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(132.0000 mm, 442.0000 mm): PCB Text 'SELV ISLAND' on F.Silkscreen
+    @(140.4550 mm, 442.7950 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(132.0000 mm, 442.0000 mm): PCB Text 'SELV ISLAND' on F.Silkscreen
+    @(135.5900 mm, 442.7950 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(192.6550 mm, 455.4750 mm): Reference 'R203'
+    @(192.4177 mm, 455.4275 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(192.6550 mm, 457.4750 mm): Reference 'R192'
+    @(192.4177 mm, 457.4275 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(192.4177 mm, 459.4275 mm): Line on F.Silkscreen
+    @(192.4050 mm, 459.4750 mm): Reference 'C147'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(196.1550 mm, 457.7250 mm): Reference 'R214'
+    @(194.7100 mm, 457.8250 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(195.9177 mm, 459.6775 mm): Line on F.Silkscreen
+    @(195.9050 mm, 459.7250 mm): Reference 'R206'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(194.7100 mm, 457.8250 mm): Line on F.Silkscreen
+    @(200.0950 mm, 457.9000 mm): Reference 'Q21'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(214.9396 mm, 458.1750 mm): Reference 'C168'
+    @(225.2250 mm, 458.4750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(189.1550 mm, 455.9750 mm): Reference 'R184'
+    @(188.9177 mm, 455.9275 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(189.1550 mm, 453.9750 mm): Reference 'R205'
+    @(188.9177 mm, 453.9275 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(278.1750 mm, 407.5750 mm): PCB Text 'ST_F' on F.Silkscreen
+    @(278.4750 mm, 408.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(285.5400 mm, 408.5500 mm): Line on F.Silkscreen
+    @(285.1750 mm, 407.9750 mm): Reference 'J21'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(285.1750 mm, 407.9750 mm): Reference 'J21'
+    @(305.0200 mm, 407.7900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(305.0200 mm, 407.7900 mm): Line on F.Silkscreen
+    @(294.6750 mm, 407.5750 mm): PCB Text 'ST_H' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(305.0200 mm, 407.7900 mm): Line on F.Silkscreen
+    @(301.6750 mm, 407.9750 mm): Reference 'J22'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(280.4250 mm, 446.9300 mm): Line on F.Silkscreen
+    @(285.3550 mm, 447.2250 mm): Reference 'R240'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(305.0700 mm, 441.3250 mm): Reference 'D89'
+    @(312.4750 mm, 441.4750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(314.8950 mm, 372.0550 mm): Reference 'D73'
+    @(326.4250 mm, 372.3450 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(301.3750 mm, 358.8150 mm): Reference 'TH1'
+    @(295.3050 mm, 359.1450 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(310.0250 mm, 378.4950 mm): Line on F.Silkscreen
+    @(312.3950 mm, 378.3050 mm): Reference 'D74'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(309.1450 mm, 384.5550 mm): Reference 'D72'
+    @(307.5250 mm, 384.7450 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(309.1450 mm, 384.5550 mm): Reference 'D72'
+    @(309.0700 mm, 379.3050 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(309.1450 mm, 384.5550 mm): Reference 'D72'
+    @(309.1900 mm, 379.3050 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(309.1450 mm, 384.5550 mm): Reference 'D72'
+    @(308.9500 mm, 379.3050 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(311.4500 mm, 373.0550 mm): Line on F.Silkscreen
+    @(312.3950 mm, 378.3050 mm): Reference 'D74'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(311.5700 mm, 373.0550 mm): Line on F.Silkscreen
+    @(312.3950 mm, 378.3050 mm): Reference 'D74'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(311.6900 mm, 373.0550 mm): Line on F.Silkscreen
+    @(312.3950 mm, 378.3050 mm): Reference 'D74'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(284.6250 mm, 358.8150 mm): Reference 'TH2'
+    @(283.9600 mm, 355.7750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(292.0700 mm, 373.0550 mm): Line on F.Silkscreen
+    @(292.8950 mm, 378.3050 mm): Reference 'D76'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(292.8950 mm, 378.3050 mm): Reference 'D76'
+    @(290.5250 mm, 378.4950 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(292.8950 mm, 378.3050 mm): Reference 'D76'
+    @(291.9500 mm, 373.0550 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(292.8950 mm, 378.3050 mm): Reference 'D76'
+    @(292.1900 mm, 373.0550 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(288.0250 mm, 384.7450 mm): Line on F.Silkscreen
+    @(289.6450 mm, 384.5550 mm): Reference 'D71'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(289.5700 mm, 379.3050 mm): Line on F.Silkscreen
+    @(289.6450 mm, 384.5550 mm): Reference 'D71'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(289.6900 mm, 379.3050 mm): Line on F.Silkscreen
+    @(289.6450 mm, 384.5550 mm): Reference 'D71'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(289.4500 mm, 379.3050 mm): Line on F.Silkscreen
+    @(289.6450 mm, 384.5550 mm): Reference 'D71'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.8200 mm, 396.8250 mm): Reference 'D25'
+    @(234.9700 mm, 395.6500 mm): Reference 'R49'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(228.0144 mm, 422.4150 mm): Line on F.Silkscreen
+    @(228.9550 mm, 422.4750 mm): Reference 'R187'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(252.7300 mm, 394.8175 mm): Line on F.Silkscreen
+    @(254.0700 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(252.7300 mm, 394.8175 mm): Line on F.Silkscreen
+    @(254.0700 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(249.4300 mm, 394.8175 mm): Line on F.Silkscreen
+    @(254.0700 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(242.5700 mm, 388.0500 mm): Reference 'R48'
+    @(242.4500 mm, 388.0500 mm): Reference 'R50'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.9700 mm, 361.6500 mm): Reference 'R58'
+    @(234.8200 mm, 362.8250 mm): Reference 'D30'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(226.0000 mm, 361.7000 mm): Reference 'Q11'
+    @(224.3200 mm, 361.8250 mm): Reference 'D29'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(222.5700 mm, 388.0500 mm): Reference 'R44'
+    @(222.4500 mm, 388.0500 mm): Reference 'R46'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(284.2050 mm, 478.4750 mm): Reference 'R230'
+    @(303.0200 mm, 478.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(305.1677 mm, 461.1775 mm): Line on F.Silkscreen
+    @(305.4050 mm, 461.2250 mm): Reference 'C201'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(303.0200 mm, 478.1100 mm): Line on F.Silkscreen
+    @(295.1250 mm, 478.5650 mm): Reference 'TH4'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(325.4177 mm, 461.1775 mm): Line on F.Silkscreen
+    @(326.0950 mm, 461.4000 mm): Reference 'U38'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(326.2250 mm, 465.4000 mm): Reference 'U39'
+    @(326.0950 mm, 465.3600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(326.2250 mm, 465.4000 mm): Reference 'U39'
+    @(326.0950 mm, 465.3600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(326.2250 mm, 469.3600 mm): Line on F.Silkscreen
+    @(324.2450 mm, 469.2250 mm): Reference 'R228'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(309.3450 mm, 463.3600 mm): Line on F.Silkscreen
+    @(307.4950 mm, 463.2250 mm): Reference 'R229'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(323.2050 mm, 481.4750 mm): Reference 'R231'
+    @(320.9600 mm, 481.5750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(324.4700 mm, 473.4250 mm): Reference 'D88'
+    @(322.0679 mm, 473.5550 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(324.4700 mm, 477.4250 mm): Reference 'D87'
+    @(320.9600 mm, 477.5750 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(170.4050 mm, 447.2250 mm): Reference 'R83'
+    @(170.2644 mm, 447.1650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(189.1550 mm, 451.9750 mm): Reference 'R204'
+    @(188.0144 mm, 451.9150 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(186.8750 mm, 448.0650 mm): Line on F.Silkscreen
+    @(189.9050 mm, 447.9750 mm): Reference 'R211'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(186.8750 mm, 448.0650 mm): Line on F.Silkscreen
+    @(186.4050 mm, 447.9750 mm): Reference 'R212'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(181.0144 mm, 444.1650 mm): Line on F.Silkscreen
+    @(181.1550 mm, 444.2250 mm): Reference 'C150'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(173.9050 mm, 446.2250 mm): Reference 'C162'
+    @(173.7644 mm, 446.1650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(177.4050 mm, 444.2250 mm): Reference 'C157'
+    @(177.5144 mm, 444.1650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(177.4050 mm, 446.2250 mm): Reference 'C164'
+    @(177.2644 mm, 446.1650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(173.9050 mm, 444.2250 mm): Reference 'C153'
+    @(174.0144 mm, 444.1650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(185.6550 mm, 451.9750 mm): Reference 'C152'
+    @(184.4177 mm, 451.9275 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(186.8750 mm, 448.0650 mm): Line on F.Silkscreen
+    @(186.4050 mm, 447.9750 mm): Reference 'R212'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.4500 mm, 354.0500 mm): Reference 'R22'
+    @(174.5700 mm, 354.0500 mm): Reference 'R20'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(184.7300 mm, 360.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(184.7300 mm, 360.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(181.4300 mm, 360.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(166.9700 mm, 327.6500 mm): Reference 'R30'
+    @(167.1550 mm, 328.9750 mm): Reference 'RT3'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(200.1677 mm, 449.9275 mm): Line on F.Silkscreen
+    @(199.5700 mm, 449.8250 mm): Reference 'D61'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(197.2100 mm, 452.8250 mm): Line on F.Silkscreen
+    @(198.3700 mm, 452.6750 mm): Reference 'D77'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(196.9050 mm, 447.9750 mm): Reference 'R181'
+    @(194.6250 mm, 448.0650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(194.6250 mm, 448.0650 mm): Line on F.Silkscreen
+    @(193.4050 mm, 447.9750 mm): Reference 'R193'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(193.4050 mm, 447.9750 mm): Reference 'R193'
+    @(194.6250 mm, 448.0650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(226.0000 mm, 327.7000 mm): Reference 'Q13'
+    @(224.3200 mm, 327.8250 mm): Reference 'D34'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(178.0000 mm, 327.7000 mm): Reference 'Q6'
+    @(176.8200 mm, 327.8250 mm): Reference 'D11'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(184.7300 mm, 326.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 326.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(184.7300 mm, 326.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 326.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(181.4300 mm, 326.8175 mm): Line on F.Silkscreen
+    @(186.0700 mm, 326.7010 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(176.8200 mm, 330.5750 mm): Reference 'D15'
+    @(174.4600 mm, 330.8250 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.8200 mm, 328.8250 mm): Reference 'D35'
+    @(234.9700 mm, 327.6500 mm): Reference 'R67'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(222.4500 mm, 354.0500 mm): Reference 'R55'
+    @(222.5700 mm, 354.0500 mm): Reference 'R53'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(227.2100 mm, 365.3250 mm): Line on F.Silkscreen
+    @(229.6550 mm, 365.2250 mm): Reference 'RT6'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(199.1279 mm, 419.3600 mm): Line on F.Silkscreen
+    @(199.1550 mm, 419.4750 mm): Reference 'C144'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(210.4250 mm, 441.0750 mm): PCB Text 'PE' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(281.1750 mm, 424.0750 mm): PCB Text 'IL_SA' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(297.6750 mm, 424.0750 mm): PCB Text 'IL_SB' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(234.0700 mm, 389.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(224.1950 mm, 389.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(217.9300 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(189.1550 mm, 451.9750 mm): Reference 'R204'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(231.9550 mm, 427.9750 mm): Reference 'R208'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(177.6550 mm, 442.2250 mm): Reference 'C146'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(167.1550 mm, 328.9750 mm): Reference 'RT3'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(199.5700 mm, 449.8250 mm): Reference 'D61'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(198.3700 mm, 452.6750 mm): Reference 'D77'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(227.4050 mm, 445.2250 mm): Reference 'C37'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(195.1550 mm, 449.9750 mm): Reference 'R213'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(200.4050 mm, 441.9750 mm): Reference 'R191'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(178.0700 mm, 257.5750 mm): Reference 'D45'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(181.1550 mm, 444.2250 mm): Reference 'C150'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(186.8750 mm, 442.1050 mm): Reference 'U33'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(188.1550 mm, 449.9750 mm): Reference 'C158'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(194.6250 mm, 442.1050 mm): Reference 'U30'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(193.9550 mm, 423.4750 mm): Reference 'R177'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(326.2250 mm, 465.4000 mm): Reference 'U39'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(152.9050 mm, 259.4750 mm): Reference 'RT10'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(185.6550 mm, 451.9750 mm): Reference 'C152'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(312.0250 mm, 472.9750 mm): Reference 'T2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(305.4050 mm, 461.2250 mm): Reference 'C201'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(170.4050 mm, 447.2250 mm): Reference 'R83'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(260.0700 mm, 247.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(250.1950 mm, 247.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(243.9300 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(254.0700 mm, 321.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(244.1950 mm, 321.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(237.9300 mm, 326.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(245.0700 mm, 256.5750 mm): Reference 'D59'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(160.0700 mm, 247.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(150.1950 mm, 247.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(143.9300 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(228.9550 mm, 425.2250 mm): Reference 'R188'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(189.9050 mm, 447.9750 mm): Reference 'R211'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(202.8550 mm, 419.2250 mm): Reference 'R189'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(192.6550 mm, 455.4750 mm): Reference 'R203'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(186.0700 mm, 321.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(176.1950 mm, 321.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(169.9300 mm, 326.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(173.9050 mm, 446.2250 mm): Reference 'C162'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(186.0700 mm, 287.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(176.1950 mm, 287.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(169.9300 mm, 292.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(230.9050 mm, 442.2250 mm): Reference 'C151'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(195.9050 mm, 459.7250 mm): Reference 'R206'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(166.0700 mm, 321.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(156.1950 mm, 321.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(149.9300 mm, 326.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(173.6550 mm, 257.7250 mm): Reference 'RT9'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(307.4950 mm, 463.2250 mm): Reference 'R229'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(186.0700 mm, 247.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(176.1950 mm, 247.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(169.9300 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(184.6550 mm, 449.9750 mm): Reference 'R183'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(227.4050 mm, 447.2250 mm): Reference 'C156'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(254.0700 mm, 287.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(244.1950 mm, 287.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(237.9300 mm, 292.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(177.4050 mm, 372.7250 mm): Reference 'RT2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(206.6050 mm, 419.2250 mm): Reference 'R209'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(199.1550 mm, 419.4750 mm): Reference 'C144'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(196.9050 mm, 447.9750 mm): Reference 'R181'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(170.6550 mm, 442.2250 mm): Reference 'C68'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(193.4050 mm, 447.9750 mm): Reference 'R193'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(186.0700 mm, 389.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(176.1950 mm, 389.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(169.9300 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(236.1550 mm, 448.4750 mm): Reference 'R78'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(166.0700 mm, 355.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(156.1950 mm, 355.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(149.9300 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(165.1550 mm, 462.7250 mm): Reference 'C2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(186.4050 mm, 447.9750 mm): Reference 'R212'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(231.1550 mm, 440.2250 mm): Reference 'C3'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(166.0700 mm, 389.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(156.1950 mm, 389.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(149.9300 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(177.4050 mm, 304.7250 mm): Reference 'RT4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(234.0700 mm, 287.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(224.1950 mm, 287.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(217.9300 mm, 292.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(326.0950 mm, 461.4000 mm): Reference 'U38'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(230.9050 mm, 444.2250 mm): Reference 'C161'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(177.4050 mm, 444.2250 mm): Reference 'C157'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(192.6550 mm, 457.4750 mm): Reference 'R192'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(205.7300 mm, 441.7500 mm): Reference 'J42'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(177.4050 mm, 446.2250 mm): Reference 'C164'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(178.0700 mm, 369.8250 mm): Reference 'D10'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(219.5700 mm, 256.5750 mm): Reference 'D54'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(166.0700 mm, 287.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(156.1950 mm, 287.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(149.9300 mm, 292.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(173.9050 mm, 444.2250 mm): Reference 'C153'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(182.9050 mm, 447.9750 mm): Reference 'R194'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(234.0700 mm, 321.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(224.1950 mm, 321.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(217.9300 mm, 326.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(324.2450 mm, 469.2250 mm): Reference 'R228'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(234.0700 mm, 247.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(224.1950 mm, 247.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(217.9300 mm, 252.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(234.0700 mm, 355.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(224.1950 mm, 355.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(217.9300 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(203.1300 mm, 299.9700 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(189.1550 mm, 453.9750 mm): Reference 'R205'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(254.0700 mm, 355.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(244.1950 mm, 355.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(237.9300 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(228.9550 mm, 422.4750 mm): Reference 'R187'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(186.0700 mm, 355.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(176.1950 mm, 355.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(169.9300 mm, 360.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(203.1300 mm, 399.9700 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(203.1300 mm, 367.9700 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(311.8750 mm, 467.3150 mm): Reference 'TH3'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(189.1550 mm, 455.9750 mm): Reference 'R184'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(203.1300 mm, 331.9700 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(192.4050 mm, 459.4750 mm): Reference 'C147'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(193.9050 mm, 461.7250 mm): Reference 'R182'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.6550 mm, 449.9750 mm): Reference 'C163'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(254.0700 mm, 389.4300 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(244.1950 mm, 389.8500 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(237.9300 mm, 394.7010 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(193.9550 mm, 426.2250 mm): Reference 'R186'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(178.0700 mm, 301.8250 mm): Reference 'D16'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(224.4050 mm, 253.9750 mm): Reference 'RT11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(214.9700 mm, 327.6500 mm): Reference 'R63'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(200.4050 mm, 447.9750 mm): Reference 'R109'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(154.5700 mm, 354.0500 mm): Reference 'R16'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(185.5800 mm, 371.3275 mm): Reference 'D7'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(185.5800 mm, 405.3275 mm): Reference 'D2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(172.8200 mm, 301.8250 mm): Reference 'D19'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(259.5800 mm, 256.3275 mm): Reference 'D58'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(154.4500 mm, 286.0500 mm): Reference 'R36'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(253.5800 mm, 337.3275 mm): Reference 'D32'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(321.5550 mm, 453.9250 mm): Reference 'R235'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(227.4050 mm, 443.2250 mm): Reference 'R41'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(221.4050 mm, 423.9250 mm): Reference 'R180'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(184.9550 mm, 416.9750 mm): Reference 'R198'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(250.3200 mm, 256.5750 mm): Reference 'D60'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(94.6150 mm, 477.0550 mm): Reference 'R82'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(214.9700 mm, 361.6500 mm): Reference 'R54'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(234.9700 mm, 293.6500 mm): Reference 'R76'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(211.4050 mm, 423.9250 mm): Reference 'R207'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(106.6750 mm, 393.1750 mm): Reference 'C74'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(171.3500 mm, 320.0500 mm): Reference 'R28'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(298.4250 mm, 181.4750 mm): Reference 'C109'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(226.0000 mm, 395.7000 mm): Reference 'Q9'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(189.1550 mm, 451.9750 mm): Reference 'R204'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(222.4500 mm, 286.0500 mm): Reference 'R73'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(231.9550 mm, 427.9750 mm): Reference 'R208'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(253.5800 mm, 364.3275 mm): Reference 'D28'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(304.4250 mm, 306.2250 mm): Reference 'J18'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(229.5700 mm, 328.3250 mm): Reference 'D31'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(96.6750 mm, 287.9250 mm): Reference 'C5'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(98.6750 mm, 416.4250 mm): Reference 'C75'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(94.9250 mm, 252.4300 mm): Reference 'RV1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(234.8200 mm, 396.8250 mm): Reference 'D25'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(177.6550 mm, 442.2250 mm): Reference 'C146'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(111.4250 mm, 181.4750 mm): Reference 'C108'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(167.1550 mm, 328.9750 mm): Reference 'RT3'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(199.5700 mm, 449.8250 mm): Reference 'D61'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(285.1750 mm, 407.9750 mm): Reference 'J21'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(314.9250 mm, 289.6800 mm): Reference 'RV2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(245.1250 mm, 428.8750 mm): Reference 'U6'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(219.3500 mm, 320.0500 mm): Reference 'R61'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(198.3700 mm, 452.6750 mm): Reference 'D77'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(227.4050 mm, 445.2250 mm): Reference 'C37'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(284.1750 mm, 337.4750 mm): Reference 'J27'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(103.1750 mm, 442.2250 mm): Reference 'J11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(325.6550 mm, 459.2250 mm): Reference 'R232'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(154.5700 mm, 388.0500 mm): Reference 'R7'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(291.1750 mm, 447.9300 mm): Reference 'RV3'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(242.4500 mm, 354.0500 mm): Reference 'R59'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(220.0700 mm, 253.8250 mm): Reference 'D51'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(195.1550 mm, 449.9750 mm): Reference 'R213'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(222.4500 mm, 354.0500 mm): Reference 'R55'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(174.4500 mm, 354.0500 mm): Reference 'R22'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(122.9050 mm, 293.4250 mm): Reference 'R202'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(200.4050 mm, 441.9750 mm): Reference 'R191'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(228.1550 mm, 420.4750 mm): Reference 'C149'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(178.0700 mm, 257.5750 mm): Reference 'D45'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(281.6550 mm, 447.4750 mm): Reference 'R239'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(279.9700 mm, 354.9250 mm): Reference 'D81'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(222.5700 mm, 320.0500 mm): Reference 'R62'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(222.4500 mm, 320.0500 mm): Reference 'R64'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(171.3500 mm, 388.0500 mm): Reference 'R10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(171.3500 mm, 246.0500 mm): Reference 'R85'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(174.4500 mm, 246.0500 mm): Reference 'R88'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(181.1550 mm, 444.2250 mm): Reference 'C150'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(266.7750 mm, 428.8750 mm): Reference 'U11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(222.5700 mm, 286.0500 mm): Reference 'R71'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(224.8200 mm, 256.5750 mm): Reference 'D55'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(282.4750 mm, 482.7250 mm): Reference 'C200'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(311.5550 mm, 350.9250 mm): Reference 'R227'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(317.6700 mm, 461.1250 mm): Reference 'D82'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(205.7300 mm, 244.1500 mm): Reference 'J30'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(305.4050 mm, 459.2250 mm): Reference 'R233'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(186.8750 mm, 442.1050 mm): Reference 'U33'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(188.1550 mm, 449.9750 mm): Reference 'C158'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(194.6250 mm, 442.1050 mm): Reference 'U30'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(217.4250 mm, 441.4750 mm): Reference 'J19'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(205.7300 mm, 206.5300 mm): Reference 'J32'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(171.5700 mm, 396.8250 mm): Reference 'D4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(234.8200 mm, 294.8250 mm): Reference 'D40'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(176.8200 mm, 254.8250 mm): Reference 'D41'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(135.3350 mm, 428.8750 mm): Reference 'U12'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(242.5700 mm, 320.0500 mm): Reference 'R66'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(314.8950 mm, 372.0550 mm): Reference 'D73'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(193.9550 mm, 423.4750 mm): Reference 'R177'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(326.2250 mm, 465.4000 mm): Reference 'U39'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(172.8200 mm, 369.8250 mm): Reference 'D6'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(239.3500 mm, 320.0500 mm): Reference 'R65'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(152.9050 mm, 259.4750 mm): Reference 'RT10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(185.6550 mm, 451.9750 mm): Reference 'C152'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(240.9700 mm, 253.6500 mm): Reference 'R102'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(239.3500 mm, 388.0500 mm): Reference 'R47'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(312.0250 mm, 472.9750 mm): Reference 'T2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(314.3050 mm, 410.9250 mm): Reference 'R238'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(86.6750 mm, 430.2250 mm): Reference 'J23'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(106.6150 mm, 280.8050 mm): Reference 'R2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(106.6750 mm, 327.9250 mm): Reference 'C7'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(305.4050 mm, 461.2250 mm): Reference 'C201'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(159.5800 mm, 263.3275 mm): Reference 'D47'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(297.1950 mm, 281.9250 mm): Reference 'R79'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(171.3500 mm, 354.0500 mm): Reference 'R19'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(138.0000 mm, 345.8000 mm): Reference 'J24'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(170.4050 mm, 447.2250 mm): Reference 'R83'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(185.5800 mm, 296.3275 mm): Reference 'D18'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(252.0000 mm, 253.7000 mm): Reference 'Q20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(88.4450 mm, 372.6750 mm): Reference 'R4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(305.5700 mm, 446.5750 mm): Reference 'D86'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(176.8200 mm, 327.8250 mm): Reference 'D11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(246.0000 mm, 327.7000 mm): Reference 'Q14'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(145.3500 mm, 246.0500 mm): Reference 'R90'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(159.5800 mm, 256.3275 mm): Reference 'D48'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(127.0000 mm, 453.5250 mm): Reference 'U28'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(119.9050 mm, 416.9250 mm): Reference 'R195'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(253.5800 mm, 398.3275 mm): Reference 'D23'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(284.2050 mm, 478.4750 mm): Reference 'R230'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(196.1550 mm, 457.7250 mm): Reference 'R214'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(222.5700 mm, 388.0500 mm): Reference 'R44'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(185.5800 mm, 256.3275 mm): Reference 'D43'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(297.1750 mm, 229.1750 mm): Reference 'C69'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(245.0700 mm, 256.5750 mm): Reference 'D59'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(177.5700 mm, 367.0750 mm): Reference 'D9'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(295.2750 mm, 399.6150 mm): Reference 'F5'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(236.1550 mm, 446.4750 mm): Reference 'C67'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(317.7250 mm, 355.5550 mm): Reference 'D79'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(242.4500 mm, 286.0500 mm): Reference 'R77'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(152.0000 mm, 253.7000 mm): Reference 'Q18'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(106.6750 mm, 259.6750 mm): Reference 'C4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(228.9550 mm, 425.2250 mm): Reference 'R188'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(189.9050 mm, 447.9750 mm): Reference 'R211'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(202.8550 mm, 419.2250 mm): Reference 'R189'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(192.6550 mm, 455.4750 mm): Reference 'R203'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(167.1550 mm, 442.2250 mm): Reference 'C38'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(214.9700 mm, 253.6500 mm): Reference 'R97'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(287.4700 mm, 354.9250 mm): Reference 'D80'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(242.5700 mm, 354.0500 mm): Reference 'R57'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(199.3550 mm, 416.9750 mm): Reference 'R201'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(194.9550 mm, 416.9750 mm): Reference 'R200'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(154.4500 mm, 388.0500 mm): Reference 'R9'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(146.9700 mm, 361.6500 mm): Reference 'R17'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(219.3500 mm, 286.0500 mm): Reference 'R70'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(277.0000 mm, 446.0500 mm): Reference 'R210'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(151.3500 mm, 320.0500 mm): Reference 'R24'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(178.0000 mm, 327.7000 mm): Reference 'Q6'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(173.9050 mm, 446.2250 mm): Reference 'C162'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(246.0700 mm, 253.8250 mm): Reference 'D56'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(178.0000 mm, 293.7000 mm): Reference 'Q8'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(230.9050 mm, 442.2250 mm): Reference 'C151'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(185.5800 mm, 330.3275 mm): Reference 'D13'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(177.5700 mm, 299.0750 mm): Reference 'D20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(233.5800 mm, 263.3275 mm): Reference 'D52'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(234.8200 mm, 328.8250 mm): Reference 'D35'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(95.1750 mm, 458.9250 mm): Reference 'C1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(195.9050 mm, 459.7250 mm): Reference 'R206'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(158.0000 mm, 327.7000 mm): Reference 'Q5'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(173.6550 mm, 257.7250 mm): Reference 'RT9'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(307.4950 mm, 463.2250 mm): Reference 'R229'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(171.3500 mm, 286.0500 mm): Reference 'R37'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(205.7300 mm, 270.1500 mm): Reference 'J28'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(178.0000 mm, 253.7000 mm): Reference 'Q17'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(259.5800 mm, 263.3275 mm): Reference 'D57'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(167.1550 mm, 396.9750 mm): Reference 'RT1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(174.5700 mm, 388.0500 mm): Reference 'R11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(184.6550 mm, 449.9750 mm): Reference 'R183'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(174.5700 mm, 320.0500 mm): Reference 'R29'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(227.4050 mm, 447.2250 mm): Reference 'C156'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(185.5800 mm, 263.3275 mm): Reference 'D42'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(229.7050 mm, 436.0000 mm): Reference 'U34'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(246.0000 mm, 293.7000 mm): Reference 'Q16'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(174.5700 mm, 354.0500 mm): Reference 'R20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(253.5800 mm, 303.3275 mm): Reference 'D37'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(148.4500 mm, 246.0500 mm): Reference 'R93'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(174.5700 mm, 286.0500 mm): Reference 'R38'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(189.9550 mm, 416.9750 mm): Reference 'R199'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(177.4050 mm, 372.7250 mm): Reference 'RT2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(316.6750 mm, 288.9750 mm): Reference 'J15'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(170.6550 mm, 416.9750 mm): Reference 'C155'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(206.6050 mm, 419.2250 mm): Reference 'R209'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(199.1550 mm, 419.4750 mm): Reference 'C144'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(174.4500 mm, 286.0500 mm): Reference 'R40'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(239.4250 mm, 181.4750 mm): Reference 'C107'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(196.9050 mm, 447.9750 mm): Reference 'R181'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(176.8200 mm, 398.5750 mm): Reference 'D5'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(146.9700 mm, 395.6500 mm): Reference 'R8'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(170.6550 mm, 442.2250 mm): Reference 'C68'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(292.8650 mm, 364.8050 mm): Reference 'R225'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(148.5700 mm, 246.0500 mm): Reference 'R91'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(319.1700 mm, 427.6250 mm): Reference 'D85'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(239.1550 mm, 327.9750 mm): Reference 'RT7'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(193.4050 mm, 447.9750 mm): Reference 'R193'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(320.9950 mm, 442.9750 mm): Reference 'R237'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(140.9700 mm, 253.6500 mm): Reference 'R92'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(253.5800 mm, 405.3275 mm): Reference 'D22'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(178.0000 mm, 395.7000 mm): Reference 'Q2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(223.6550 mm, 419.4750 mm): Reference 'C160'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(206.6550 mm, 417.2250 mm): Reference 'C159'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(166.9700 mm, 293.6500 mm): Reference 'R39'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(236.1550 mm, 448.4750 mm): Reference 'R78'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(166.9700 mm, 253.6500 mm): Reference 'R87'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(166.9700 mm, 395.6500 mm): Reference 'R12'
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(224.4050 mm, 255.4050 mm): Footprint RT11
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(216.4000 mm, 327.6500 mm): Footprint R63
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(265.0000 mm, 374.0000 mm): Footprint H_CLAMP6
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(200.4050 mm, 449.4050 mm): Footprint R109
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(200.0000 mm, 306.0000 mm): Footprint H_CLAMP11
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(152.9200 mm, 354.0500 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(183.0800 mm, 371.3275 mm): Footprint D7
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(183.0800 mm, 405.3275 mm): Footprint D2
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(172.8200 mm, 303.8250 mm): Footprint D19
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(257.0800 mm, 256.3275 mm): Footprint D58
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(200.0000 mm, 408.0000 mm): Footprint H_CLAMP2
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(156.1000 mm, 286.0500 mm): Footprint R36
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(251.0800 mm, 337.3275 mm): Footprint D32
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(321.5550 mm, 455.5750 mm): Footprint R235
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(227.4050 mm, 444.6550 mm): Footprint R41
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(221.4050 mm, 425.7450 mm): Footprint R180
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(184.9550 mm, 418.7950 mm): Footprint R198
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(250.3200 mm, 258.5750 mm): Footprint D60
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(79.3750 mm, 481.3750 mm): Footprint R82
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(216.4000 mm, 361.6500 mm): Footprint R54
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(236.4000 mm, 293.6500 mm): Footprint R76
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(211.4050 mm, 425.7450 mm): Footprint R207
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(87.9250 mm, 404.4250 mm): Footprint C74
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(139.0000 mm, 374.0000 mm): Footprint H_CLAMP4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(169.7000 mm, 320.0500 mm): Footprint R28
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(231.0800 mm, 392.2500 mm): Footprint Q9
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(189.1550 mm, 453.4050 mm): Footprint R204
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(224.1000 mm, 286.0500 mm): Footprint R73
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(231.9550 mm, 429.7950 mm): Footprint R208
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(251.0800 mm, 364.3275 mm): Footprint D28
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(229.5700 mm, 330.3250 mm): Footprint D31
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(77.9250 mm, 298.6750 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(84.9250 mm, 424.1750 mm): Footprint C75
+[lib_footprint_issues]: The current configuration does not include the library 'Varistor'.
+    Local override; Severity: warning
+    @(89.9250 mm, 248.4050 mm): Footprint RV1
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(234.8200 mm, 398.8250 mm): Footprint D25
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(177.6550 mm, 443.6550 mm): Footprint C146
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(167.1550 mm, 330.4050 mm): Footprint RT3
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(199.5700 mm, 451.8250 mm): Footprint D61
+[lib_footprint_issues]: The current configuration does not include the library 'Varistor'.
+    Local override; Severity: warning
+    @(309.9250 mm, 285.6550 mm): Footprint RV2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(200.0000 mm, 266.0000 mm): Footprint H_CLAMP14
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Current'.
+    Local override; Severity: warning
+    @(243.2150 mm, 445.5750 mm): Footprint U6
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(217.7000 mm, 320.0500 mm): Footprint R61
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(198.3700 mm, 455.6750 mm): Footprint D77
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(131.5000 mm, 330.0000 mm): Footprint H_M328
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(227.4050 mm, 446.6550 mm): Footprint C37
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(325.6550 mm, 460.6550 mm): Footprint R232
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(152.9200 mm, 388.0500 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the library 'Varistor'.
+    Local override; Severity: warning
+    @(286.1750 mm, 443.9050 mm): Footprint RV3
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(244.1000 mm, 354.0500 mm): Footprint R59
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(220.0700 mm, 255.8250 mm): Footprint D51
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(195.1550 mm, 451.4050 mm): Footprint R213
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(224.1000 mm, 354.0500 mm): Footprint R55
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(176.1000 mm, 354.0500 mm): Footprint R22
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(122.9050 mm, 295.2450 mm): Footprint R202
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(200.4050 mm, 443.4050 mm): Footprint R191
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(228.1550 mm, 421.9050 mm): Footprint C149
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(178.0700 mm, 259.5750 mm): Footprint D45
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(281.6550 mm, 448.9050 mm): Footprint R239
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(279.9700 mm, 357.4250 mm): Footprint D81
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(220.9200 mm, 320.0500 mm): Footprint R62
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(224.1000 mm, 320.0500 mm): Footprint R64
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(169.7000 mm, 388.0500 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(169.7000 mm, 246.0500 mm): Footprint R85
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(176.1000 mm, 246.0500 mm): Footprint R88
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(181.1550 mm, 445.6550 mm): Footprint C150
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(139.0000 mm, 266.0000 mm): Footprint H_CLAMP13
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Current'.
+    Local override; Severity: warning
+    @(264.8650 mm, 445.5750 mm): Footprint U11
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(220.9200 mm, 286.0500 mm): Footprint R71
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(224.8200 mm, 258.5750 mm): Footprint D55
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(282.4750 mm, 484.5750 mm): Footprint C200
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(311.5550 mm, 352.5750 mm): Footprint R227
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(317.6700 mm, 463.6250 mm): Footprint D82
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinSocket_2.54mm'.
+    Local override; Severity: warning
+    @(207.0000 mm, 246.9200 mm): Footprint J30
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(305.4050 mm, 460.6550 mm): Footprint R233
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(186.8750 mm, 445.5050 mm): Footprint U33
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(188.1550 mm, 451.4050 mm): Footprint C158
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(138.0000 mm, 238.0000 mm): Footprint H_M318
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(194.6250 mm, 445.5050 mm): Footprint U30
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinSocket_2.54mm'.
+    Local override; Severity: warning
+    @(207.0000 mm, 209.3000 mm): Footprint J32
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(171.5700 mm, 398.8250 mm): Footprint D4
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(234.8200 mm, 296.8250 mm): Footprint D40
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(176.8200 mm, 256.8250 mm): Footprint D41
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(266.0000 mm, 238.0000 mm): Footprint H_M319
+[lib_footprint_issues]: The current configuration does not include the library 'Sensor_Current'.
+    Local override; Severity: warning
+    @(133.4250 mm, 445.5750 mm): Footprint U12
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(240.9200 mm, 320.0500 mm): Footprint R66
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_THT'.
+    Local override; Severity: warning
+    @(307.2750 mm, 375.7750 mm): Footprint D73
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(193.9550 mm, 425.2950 mm): Footprint R177
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
+    Local override; Severity: warning
+    @(326.2250 mm, 467.8000 mm): Footprint U39
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(172.8200 mm, 371.8250 mm): Footprint D6
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(237.7000 mm, 320.0500 mm): Footprint R65
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(152.9050 mm, 260.9050 mm): Footprint RT10
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(185.6550 mm, 453.4050 mm): Footprint C152
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(242.4000 mm, 253.6500 mm): Footprint R102
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(200.0000 mm, 340.0000 mm): Footprint H_CLAMP8
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(237.7000 mm, 388.0500 mm): Footprint R47
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(314.3050 mm, 412.5750 mm): Footprint R238
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(91.3750 mm, 285.1250 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(87.9250 mm, 339.1750 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(305.4050 mm, 462.6550 mm): Footprint C201
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(157.0800 mm, 263.3275 mm): Footprint D47
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(297.1950 mm, 284.5450 mm): Footprint R79
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(169.7000 mm, 354.0500 mm): Footprint R19
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(139.0000 mm, 340.0000 mm): Footprint H_CLAMP7
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(170.4050 mm, 448.6550 mm): Footprint R83
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(183.0800 mm, 296.3275 mm): Footprint D18
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(257.0800 mm, 250.2500 mm): Footprint Q20
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(88.4450 mm, 375.2950 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(305.5700 mm, 448.5750 mm): Footprint D86
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(265.0000 mm, 408.0000 mm): Footprint H_CLAMP3
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(176.8200 mm, 329.8250 mm): Footprint D11
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(251.0800 mm, 324.2500 mm): Footprint Q14
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(143.7000 mm, 246.0500 mm): Footprint R90
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(157.0800 mm, 256.3275 mm): Footprint D48
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(127.0000 mm, 455.7750 mm): Footprint U28
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(119.9050 mm, 418.7450 mm): Footprint R195
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(251.0800 mm, 398.3275 mm): Footprint D23
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(284.2050 mm, 480.2950 mm): Footprint R230
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(196.1550 mm, 459.1550 mm): Footprint R214
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(220.9200 mm, 388.0500 mm): Footprint R44
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(183.0800 mm, 256.3275 mm): Footprint D43
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(139.0000 mm, 408.0000 mm): Footprint H_CLAMP1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(278.4250 mm, 242.4250 mm): Footprint C69
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(245.0700 mm, 258.5750 mm): Footprint D59
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(177.5700 mm, 369.0750 mm): Footprint D9
+[lib_footprint_issues]: The current configuration does not include the library 'Fuse'.
+    Local override; Severity: warning
+    @(278.1750 mm, 404.6150 mm): Footprint F5
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(236.1550 mm, 447.9050 mm): Footprint C67
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_THT'.
+    Local override; Severity: warning
+    @(311.3750 mm, 358.4750 mm): Footprint D79
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(138.0000 mm, 321.0000 mm): Footprint H_M316
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(244.1000 mm, 286.0500 mm): Footprint R77
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(157.0800 mm, 250.2500 mm): Footprint Q18
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(193.0000 mm, 389.0000 mm): Footprint H_M320
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(87.9250 mm, 270.9250 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(228.9550 mm, 427.0450 mm): Footprint R188
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(189.9050 mm, 449.4050 mm): Footprint R211
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(202.8550 mm, 420.8750 mm): Footprint R189
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(192.6550 mm, 456.9050 mm): Footprint R203
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(167.1550 mm, 443.6550 mm): Footprint C38
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(216.4000 mm, 253.6500 mm): Footprint R97
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(287.4700 mm, 357.4250 mm): Footprint D80
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(240.9200 mm, 354.0500 mm): Footprint R57
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(199.3550 mm, 418.6250 mm): Footprint R201
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(194.9550 mm, 418.7950 mm): Footprint R200
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(156.1000 mm, 388.0500 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(148.4000 mm, 361.6500 mm): Footprint R17
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(217.7000 mm, 286.0500 mm): Footprint R70
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(277.0000 mm, 447.8700 mm): Footprint R210
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(149.7000 mm, 320.0500 mm): Footprint R24
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(183.0800 mm, 324.2500 mm): Footprint Q6
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(173.9050 mm, 447.6550 mm): Footprint C162
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(246.0700 mm, 255.8250 mm): Footprint D56
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(183.0800 mm, 290.2500 mm): Footprint Q8
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(230.9050 mm, 443.6550 mm): Footprint C151
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(183.0800 mm, 330.3275 mm): Footprint D13
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(177.5700 mm, 301.0750 mm): Footprint D20
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(231.0800 mm, 263.3275 mm): Footprint D52
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(234.8200 mm, 330.8250 mm): Footprint D35
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(81.4250 mm, 468.6750 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(195.9050 mm, 461.1550 mm): Footprint R206
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(163.0800 mm, 324.2500 mm): Footprint Q5
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(173.6550 mm, 259.1550 mm): Footprint RT9
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(307.4950 mm, 465.8450 mm): Footprint R229
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(169.7000 mm, 286.0500 mm): Footprint R37
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinSocket_2.54mm'.
+    Local override; Severity: warning
+    @(207.0000 mm, 272.9200 mm): Footprint J28
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(183.0800 mm, 250.2500 mm): Footprint Q17
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.2500 mm, 414.0000 mm): Footprint H_M327
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(257.0800 mm, 263.3275 mm): Footprint D57
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(167.1550 mm, 398.4050 mm): Footprint RT1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(172.9200 mm, 388.0500 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(184.6550 mm, 451.4050 mm): Footprint R183
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(172.9200 mm, 320.0500 mm): Footprint R29
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(227.4050 mm, 448.6550 mm): Footprint C156
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(183.0800 mm, 263.3275 mm): Footprint D42
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(223.6050 mm, 436.0000 mm): Footprint U34
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(251.0800 mm, 290.2500 mm): Footprint Q16
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(172.9200 mm, 354.0500 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(251.0800 mm, 303.3275 mm): Footprint D37
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(150.1000 mm, 246.0500 mm): Footprint R93
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(172.9200 mm, 286.0500 mm): Footprint R38
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(325.0000 mm, 232.5000 mm): Footprint H_M325
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(189.9550 mm, 418.7950 mm): Footprint R199
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(177.4050 mm, 374.1550 mm): Footprint RT2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(170.6550 mm, 418.4050 mm): Footprint C155
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(206.6050 mm, 420.8750 mm): Footprint R209
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(199.1550 mm, 420.9050 mm): Footprint C144
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(176.1000 mm, 286.0500 mm): Footprint R40
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(196.9050 mm, 449.4050 mm): Footprint R181
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(176.8200 mm, 400.5750 mm): Footprint D5
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(148.4000 mm, 395.6500 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(193.0000 mm, 321.0000 mm): Footprint H_M321
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(170.6550 mm, 443.6550 mm): Footprint C68
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(277.6250 mm, 369.1250 mm): Footprint R225
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(146.9200 mm, 246.0500 mm): Footprint R91
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(319.1700 mm, 430.1250 mm): Footprint D85
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(79.0000 mm, 456.2500 mm): Footprint H_M323
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(239.1550 mm, 329.4050 mm): Footprint RT7
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(193.4050 mm, 449.4050 mm): Footprint R193
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(320.9950 mm, 445.5950 mm): Footprint R237
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(142.4000 mm, 253.6500 mm): Footprint R92
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(251.0800 mm, 405.3275 mm): Footprint D22
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(330.0000 mm, 181.1500 mm): Line on Edge.Cuts
+    @(298.4250 mm, 181.4750 mm): Reference 'C109'
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(330.0000 mm, 181.1500 mm): Line on Edge.Cuts
+    @(111.4250 mm, 181.4750 mm): Reference 'C108'
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(330.0000 mm, 181.1500 mm): Line on Edge.Cuts
+    @(239.4250 mm, 181.4750 mm): Reference 'C107'
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(330.0000 mm, 181.1500 mm): Line on Edge.Cuts
+    @(170.4250 mm, 181.4750 mm): Reference 'C106'
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(152.9200 mm, 354.0500 mm): Footprint R16
+    @(163.0800 mm, 358.2500 mm): Footprint Q3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(257.0800 mm, 256.3275 mm): Footprint D58
+    @(257.0800 mm, 250.2500 mm): Footprint Q20
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(156.1000 mm, 286.0500 mm): Footprint R36
+    @(163.0800 mm, 290.2500 mm): Footprint Q7
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(169.7000 mm, 320.0500 mm): Footprint R28
+    @(183.0800 mm, 324.2500 mm): Footprint Q6
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(231.0800 mm, 392.2500 mm): Footprint Q9
+    @(220.9200 mm, 388.0500 mm): Footprint R44
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(231.0800 mm, 392.2500 mm): Footprint Q9
+    @(217.7000 mm, 388.0500 mm): Footprint R43
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(231.0800 mm, 392.2500 mm): Footprint Q9
+    @(224.1000 mm, 388.0500 mm): Footprint R46
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(224.1000 mm, 286.0500 mm): Footprint R73
+    @(231.0800 mm, 290.2500 mm): Footprint Q15
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(251.0800 mm, 364.3275 mm): Footprint D28
+    @(251.0800 mm, 358.2500 mm): Footprint Q12
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(217.7000 mm, 320.0500 mm): Footprint R61
+    @(231.0800 mm, 324.2500 mm): Footprint Q13
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(152.9200 mm, 388.0500 mm): Footprint R7
+    @(163.0800 mm, 392.2500 mm): Footprint Q1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(244.1000 mm, 354.0500 mm): Footprint R59
+    @(251.0800 mm, 358.2500 mm): Footprint Q12
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(224.1000 mm, 354.0500 mm): Footprint R55
+    @(231.0800 mm, 358.2500 mm): Footprint Q11
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(176.1000 mm, 354.0500 mm): Footprint R22
+    @(183.0800 mm, 358.2500 mm): Footprint Q4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(220.9200 mm, 320.0500 mm): Footprint R62
+    @(231.0800 mm, 324.2500 mm): Footprint Q13
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(224.1000 mm, 320.0500 mm): Footprint R64
+    @(231.0800 mm, 324.2500 mm): Footprint Q13
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(169.7000 mm, 388.0500 mm): Footprint R10
+    @(183.0800 mm, 392.2500 mm): Footprint Q2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(169.7000 mm, 246.0500 mm): Footprint R85
+    @(183.0800 mm, 250.2500 mm): Footprint Q17
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(176.1000 mm, 246.0500 mm): Footprint R88
+    @(183.0800 mm, 250.2500 mm): Footprint Q17
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(220.9200 mm, 286.0500 mm): Footprint R71
+    @(231.0800 mm, 290.2500 mm): Footprint Q15
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(240.9200 mm, 320.0500 mm): Footprint R66
+    @(251.0800 mm, 324.2500 mm): Footprint Q14
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(237.7000 mm, 320.0500 mm): Footprint R65
+    @(251.0800 mm, 324.2500 mm): Footprint Q14
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(237.7000 mm, 388.0500 mm): Footprint R47
+    @(251.0800 mm, 392.2500 mm): Footprint Q10
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(169.7000 mm, 354.0500 mm): Footprint R19
+    @(183.0800 mm, 358.2500 mm): Footprint Q4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 296.3275 mm): Footprint D18
+    @(183.0800 mm, 290.2500 mm): Footprint Q8
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(257.0800 mm, 250.2500 mm): Footprint Q20
+    @(250.1000 mm, 246.0500 mm): Footprint R103
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(257.0800 mm, 250.2500 mm): Footprint Q20
+    @(243.7000 mm, 246.0500 mm): Footprint R100
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(257.0800 mm, 250.2500 mm): Footprint Q20
+    @(246.9200 mm, 246.0500 mm): Footprint R101
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(251.0800 mm, 324.2500 mm): Footprint Q14
+    @(251.0800 mm, 330.3275 mm): Footprint D33
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(251.0800 mm, 324.2500 mm): Footprint Q14
+    @(244.1000 mm, 320.0500 mm): Footprint R68
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(143.7000 mm, 246.0500 mm): Footprint R90
+    @(157.0800 mm, 250.2500 mm): Footprint Q18
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(157.0800 mm, 256.3275 mm): Footprint D48
+    @(157.0800 mm, 250.2500 mm): Footprint Q18
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(251.0800 mm, 398.3275 mm): Footprint D23
+    @(251.0800 mm, 392.2500 mm): Footprint Q10
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 256.3275 mm): Footprint D43
+    @(183.0800 mm, 250.2500 mm): Footprint Q17
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(244.1000 mm, 286.0500 mm): Footprint R77
+    @(251.0800 mm, 290.2500 mm): Footprint Q16
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(157.0800 mm, 250.2500 mm): Footprint Q18
+    @(150.1000 mm, 246.0500 mm): Footprint R93
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(157.0800 mm, 250.2500 mm): Footprint Q18
+    @(146.9200 mm, 246.0500 mm): Footprint R91
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(240.9200 mm, 354.0500 mm): Footprint R57
+    @(251.0800 mm, 358.2500 mm): Footprint Q12
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(156.1000 mm, 388.0500 mm): Footprint R9
+    @(163.0800 mm, 392.2500 mm): Footprint Q1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(217.7000 mm, 286.0500 mm): Footprint R70
+    @(231.0800 mm, 290.2500 mm): Footprint Q15
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(149.7000 mm, 320.0500 mm): Footprint R24
+    @(163.0800 mm, 324.2500 mm): Footprint Q5
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 324.2500 mm): Footprint Q6
+    @(183.0800 mm, 330.3275 mm): Footprint D13
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 324.2500 mm): Footprint Q6
+    @(172.9200 mm, 320.0500 mm): Footprint R29
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 324.2500 mm): Footprint Q6
+    @(176.1000 mm, 320.0500 mm): Footprint R31
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 290.2500 mm): Footprint Q8
+    @(169.7000 mm, 286.0500 mm): Footprint R37
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 290.2500 mm): Footprint Q8
+    @(172.9200 mm, 286.0500 mm): Footprint R38
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 290.2500 mm): Footprint Q8
+    @(176.1000 mm, 286.0500 mm): Footprint R40
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(163.0800 mm, 324.2500 mm): Footprint Q5
+    @(156.1000 mm, 320.0500 mm): Footprint R27
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(163.0800 mm, 324.2500 mm): Footprint Q5
+    @(152.9200 mm, 320.0500 mm): Footprint R25
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 250.2500 mm): Footprint Q17
+    @(172.9200 mm, 246.0500 mm): Footprint R86
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(172.9200 mm, 388.0500 mm): Footprint R11
+    @(183.0800 mm, 392.2500 mm): Footprint Q2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(251.0800 mm, 290.2500 mm): Footprint Q16
+    @(251.0800 mm, 296.3275 mm): Footprint D38
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(251.0800 mm, 290.2500 mm): Footprint Q16
+    @(240.9200 mm, 286.0500 mm): Footprint R75
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(251.0800 mm, 290.2500 mm): Footprint Q16
+    @(237.7000 mm, 286.0500 mm): Footprint R74
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(172.9200 mm, 354.0500 mm): Footprint R20
+    @(183.0800 mm, 358.2500 mm): Footprint Q4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 392.2500 mm): Footprint Q2
+    @(183.0800 mm, 398.3275 mm): Footprint D3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 392.2500 mm): Footprint Q2
+    @(176.1000 mm, 388.0500 mm): Footprint R13
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(163.0800 mm, 358.2500 mm): Footprint Q3
+    @(149.7000 mm, 354.0500 mm): Footprint R15
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(163.0800 mm, 358.2500 mm): Footprint Q3
+    @(156.1000 mm, 354.0500 mm): Footprint R18
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(240.9200 mm, 388.0500 mm): Footprint R48
+    @(251.0800 mm, 392.2500 mm): Footprint Q10
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(163.0800 mm, 392.2500 mm): Footprint Q1
+    @(149.7000 mm, 388.0500 mm): Footprint R6
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(217.7000 mm, 354.0500 mm): Footprint R52
+    @(231.0800 mm, 358.2500 mm): Footprint Q11
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(149.7000 mm, 286.0500 mm): Footprint R33
+    @(163.0800 mm, 290.2500 mm): Footprint Q7
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(220.9200 mm, 246.0500 mm): Footprint R96
+    @(231.0800 mm, 250.2500 mm): Footprint Q19
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(163.0800 mm, 290.2500 mm): Footprint Q7
+    @(152.9200 mm, 286.0500 mm): Footprint R34
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(244.1000 mm, 388.0500 mm): Footprint R50
+    @(251.0800 mm, 392.2500 mm): Footprint Q10
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(224.1000 mm, 246.0500 mm): Footprint R98
+    @(231.0800 mm, 250.2500 mm): Footprint Q19
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(183.0800 mm, 364.3275 mm): Footprint D8
+    @(183.0800 mm, 358.2500 mm): Footprint Q4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(237.7000 mm, 354.0500 mm): Footprint R56
+    @(251.0800 mm, 358.2500 mm): Footprint Q12
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(231.0800 mm, 250.2500 mm): Footprint Q19
+    @(217.7000 mm, 246.0500 mm): Footprint R95
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(231.0800 mm, 250.2500 mm): Footprint Q19
+    @(231.0800 mm, 256.3275 mm): Footprint D53
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(231.0800 mm, 358.2500 mm): Footprint Q11
+    @(220.9200 mm, 354.0500 mm): Footprint R53
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(120.1800 mm, 295.2450 mm): Via [DCN] on L1_top_signal - L6_bottom_power
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(117.1800 mm, 418.7450 mm): Via [DCP] on L1_top_signal - L6_bottom_power
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(117.1700 mm, 234.5450 mm): Via [VHV] on L1_top_signal - L6_bottom_power
+
+** Found 148 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(173.3800 mm, 445.4050 mm): Track [+3V3A] on L1_top_signal, length 0.3536 mm
+    @(176.6300 mm, 445.6550 mm): Track [+3V3A] on L1_top_signal, length 1.7500 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(230.1300 mm, 441.6550 mm): Track [+3V3A] on L1_top_signal, length 2.0000 mm
+    @(243.2150 mm, 445.5750 mm): PTH pad 1 [+3V3A] of U6
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(166.3300 mm, 398.4050 mm): Pad 1 [AIN_Q1A] of RT1 on L1_top_signal
+    @(207.0000 mm, 401.3000 mm): PTH pad 1 [AIN_Q1A] of J38
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(176.5800 mm, 306.1550 mm): Pad 1 [AIN_Q4A] of RT4 on L1_top_signal
+    @(207.0000 mm, 346.0000 mm): PTH pad 11 [AIN_Q4A] of J34
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(172.8300 mm, 259.1550 mm): Pad 1 [AIN_QA] of RT9 on L1_top_signal
+    @(207.0000 mm, 272.9200 mm): PTH pad 1 [AIN_QA] of J28
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(307.2421 mm, 388.2750 mm): Track [AUX_M] on L2_reference, length 9.5229 mm
+    @(296.1750 mm, 445.4550 mm): PTH pad 2 [AUX_M] of RV3
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(287.7750 mm, 375.7750 mm): PTH pad 1 [AUX_P] of D75
+    @(282.0250 mm, 388.2750 mm): PTH pad 1 [AUX_P] of D71
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(307.2750 mm, 375.7750 mm): PTH pad 1 [AUX_P] of D73
+    @(287.7750 mm, 375.7750 mm): PTH pad 1 [AUX_P] of D75
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(282.0250 mm, 388.2750 mm): PTH pad 1 [AUX_P] of D71
+    @(292.1876 mm, 443.9050 mm): Track [AUX_P] on L2_reference, length 6.0126 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(190.5325 mm, 231.0950 mm): Pad 1 [BLEED1] of R105 on L1_top_signal
+    @(206.9075 mm, 234.0450 mm): Pad 2 [BLEED1] of R104 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(196.4575 mm, 231.0950 mm): Pad 2 [BLEED2] of R105 on L1_top_signal
+    @(211.5325 mm, 231.0950 mm): Pad 1 [BLEED2] of R106 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(179.9825 mm, 233.5450 mm): Pad 1 [BLEED3] of R107 on L1_top_signal
+    @(217.4575 mm, 231.0950 mm): Pad 2 [BLEED3] of R106 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(303.4200 mm, 443.3250 mm): Pad 1 [CBA_MON_A] of D89 on L1_top_signal
+    @(323.9575 mm, 445.5950 mm): Pad 2 [CBA_MON_A] of R237 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(232.8500 mm, 432.7500 mm): Pad 1 [CBA_MON_A] of U27 on L1_top_signal
+    @(303.4200 mm, 443.3250 mm): Pad 1 [CBA_MON_A] of D89 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(306.7200 mm, 443.3250 mm): Pad 2 [CBA_MON_K] of D89 on L1_top_signal
+    @(315.2175 mm, 412.5750 mm): Pad 2 [CBA_MON_K] of R238 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(231.5800 mm, 432.7500 mm): Pad 2 [CBA_MON_K] of U27 on L1_top_signal
+    @(306.7200 mm, 443.3250 mm): Pad 2 [CBA_MON_K] of D89 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(318.0325 mm, 445.5950 mm): Pad 1 [CBA_R] of R237 on L1_top_signal
+    @(319.4075 mm, 420.7950 mm): Pad 2 [CBA_R] of R236 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(123.7500 mm, 455.1400 mm): Pad 1 [CBB_MON_A] of U28 on L1_top_signal
+    @(282.4800 mm, 448.9050 mm): Pad 2 [CBB_MON_A] of R239 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(123.7500 mm, 456.4100 mm): Pad 2 [CBB_MON_K] of U28 on L1_top_signal
+    @(286.2675 mm, 448.8750 mm): Pad 2 [CBB_MON_K] of R240 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 278.0000 mm): PTH pad 6 [COM_C] of J28
+    @(190.6086 mm, 275.4600 mm): Track [COM_C] on L4_power, length 13.8514 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 252.0000 mm): PTH pad 6 [COM_D] of J30
+    @(215.2144 mm, 252.2144 mm): Track [COM_D] on L4_power, length 1.3965 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 338.3800 mm): PTH pad 6 [COM_PA] of J34
+    @(204.4600 mm, 335.8400 mm): PTH pad 4 [COM_PA] of J34
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 340.9200 mm): PTH pad 8 [COM_PA] of J34
+    @(204.4600 mm, 338.3800 mm): PTH pad 6 [COM_PA] of J34
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 343.4600 mm): PTH pad 10 [COM_PA] of J34
+    @(204.4600 mm, 340.9200 mm): PTH pad 8 [COM_PA] of J34
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(167.9800 mm, 331.5493 mm): Track [COM_PA] on L1_top_signal, length 1.1443 mm
+    @(168.4000 mm, 326.8250 mm): Pad 2 [COM_PA] of R30 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(175.1700 mm, 332.5750 mm): Track [COM_PA] on L1_top_signal, length 0.6592 mm
+    @(204.4600 mm, 335.8400 mm): PTH pad 4 [COM_PA] of J34
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 308.9200 mm): PTH pad 8 [COM_PB] of J36
+    @(204.4600 mm, 311.4600 mm): PTH pad 10 [COM_PB] of J36
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 306.3800 mm): PTH pad 6 [COM_PB] of J36
+    @(204.4600 mm, 308.9200 mm): PTH pad 8 [COM_PB] of J36
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 303.8400 mm): PTH pad 4 [COM_PB] of J36
+    @(204.4600 mm, 306.3800 mm): PTH pad 6 [COM_PB] of J36
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(216.4000 mm, 291.3185 mm): Track [COM_PB] on L1_top_signal, length 1.5065 mm
+    @(204.4600 mm, 303.8400 mm): PTH pad 4 [COM_PB] of J36
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 411.4600 mm): PTH pad 10 [COM_SA] of J38
+    @(204.4600 mm, 408.9200 mm): PTH pad 8 [COM_SA] of J38
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 406.3800 mm): PTH pad 6 [COM_SA] of J38
+    @(204.4600 mm, 403.8400 mm): PTH pad 4 [COM_SA] of J38
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 408.9200 mm): PTH pad 8 [COM_SA] of J38
+    @(204.4600 mm, 406.3800 mm): PTH pad 6 [COM_SA] of J38
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 403.8400 mm): PTH pad 4 [COM_SA] of J38
+    @(175.1700 mm, 400.5750 mm): Track [COM_SA] on L1_top_signal, length 2.1271 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 374.3800 mm): PTH pad 6 [COM_SB] of J40
+    @(204.4600 mm, 376.9200 mm): PTH pad 8 [COM_SB] of J40
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 376.9200 mm): PTH pad 8 [COM_SB] of J40
+    @(204.4600 mm, 379.4600 mm): PTH pad 10 [COM_SB] of J40
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 371.8400 mm): PTH pad 4 [COM_SB] of J40
+    @(204.4600 mm, 374.3800 mm): PTH pad 6 [COM_SB] of J40
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(239.9800 mm, 397.4050 mm): Track [COM_SB] on L1_top_signal, length 0.1055 mm
+    @(236.4000 mm, 394.8250 mm): Pad 2 [COM_SB] of R49 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(219.1220 mm, 385.6613 mm): Track [COM_SB] on L5_power, length 3.2070 mm
+    @(204.4600 mm, 379.4600 mm): PTH pad 10 [COM_SB] of J40
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(152.0000 mm, 250.2500 mm): PTH pad 2 [DCN] of Q18
+    @(121.4425 mm, 295.2450 mm): Pad 1 [DCN] of R202 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(200.9825 mm, 234.0450 mm): Track [DCP] on L1_top_signal, length 1.3125 mm
+    @(213.1750 mm, 205.6750 mm): PTH pad 1 [DCP] of C107
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(118.4425 mm, 418.7450 mm): Pad 1 [DCP] of R195 on L1_top_signal
+    @(183.0800 mm, 254.3500 mm): Track [DCP] on L1_top_signal, length 4.1000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(175.1700 mm, 397.8250 mm): Pad 1 [DESA_Q1A] of D1 on L1_top_signal
+    @(204.4600 mm, 401.3000 mm): PTH pad 2 [DESA_Q1A] of J38
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 369.3000 mm): PTH pad 2 [DESA_Q1B] of J40
+    @(227.9200 mm, 398.3250 mm): Pad 1 [DESA_Q1B] of D21 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(171.1700 mm, 371.8250 mm): Pad 1 [DESA_Q2A] of D6 on L1_top_signal
+    @(204.4600 mm, 414.0000 mm): PTH pad 12 [DESA_Q2A] of J38
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.4600 mm, 301.3000 mm): PTH pad 2 [DESA_Q3B] of J36
+    @(227.9200 mm, 330.3250 mm): Pad 1 [DESA_Q3B] of D31 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(176.4200 mm, 303.8250 mm): Pad 1 [DESA_Q4A] of D16 on L1_top_signal
+    @(204.4600 mm, 346.0000 mm): PTH pad 12 [DESA_Q4A] of J34
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(175.1700 mm, 256.8250 mm): Pad 1 [DESA_QA] of D41 on L1_top_signal
+    @(204.4600 mm, 272.9200 mm): PTH pad 2 [DESA_QA] of J28
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(178.4700 mm, 397.8250 mm): Pad 2 [DESZ_Q1A] of D1 on L1_top_signal
+    @(183.0800 mm, 407.3275 mm): Pad 2 [DESZ_Q1A] of D2 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(231.2200 mm, 398.3250 mm): Pad 2 [DESZ_Q1B] of D21 on L1_top_signal
+    @(251.0800 mm, 407.3275 mm): Pad 2 [DESZ_Q1B] of D22 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(178.4700 mm, 329.8250 mm): Pad 2 [DESZ_Q3A] of D11 on L1_top_signal
+    @(183.0800 mm, 339.3275 mm): Pad 2 [DESZ_Q3A] of D12 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(152.4700 mm, 255.8250 mm): Pad 2 [DESZ_QB] of D46 on L1_top_signal
+    @(157.0800 mm, 265.3275 mm): Pad 2 [DESZ_QB] of D47 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(221.7200 mm, 255.8250 mm): Pad 2 [DESZ_QC] of D51 on L1_top_signal
+    @(231.0800 mm, 265.3275 mm): Pad 2 [DESZ_QC] of D52 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(247.7200 mm, 255.8250 mm): Pad 2 [DESZ_QD] of D56 on L1_top_signal
+    @(257.0800 mm, 265.3275 mm): Pad 2 [DESZ_QD] of D57 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(181.9300 mm, 443.6550 mm): Track [DGND] on L1_top_signal, length 1.2724 mm
+    @(181.9300 mm, 446.6921 mm): Track [DGND] on L1_top_signal, length 1.0371 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(130.5000 mm, 479.5000 mm): Zone [DGND] on L2_reference
+    @(130.5000 mm, 479.5000 mm): Zone [DGND] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(184.4000 mm, 447.4100 mm): Track [DGND] on L1_top_signal, length 0.8596 mm
+    @(181.9300 mm, 446.6921 mm): Via [DGND] on L1_top_signal - L6_bottom_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(214.3200 mm, 440.6500 mm): Track [DGND] on L1_top_signal, length 1.4193 mm
+    @(218.3157 mm, 440.6870 mm): Via [DGND] on L1_top_signal - L6_bottom_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(192.1500 mm, 447.4100 mm): Pad 4 [DGND] of U30 on L1_top_signal
+    @(194.2400 mm, 442.2469 mm): Via [DGND] on L1_top_signal - L6_bottom_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(130.5000 mm, 479.5000 mm): Zone [DGND] on L2_reference
+    @(130.5000 mm, 479.5000 mm): Zone [DGND] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(135.3350 mm, 445.5750 mm): PTH pad 2 [DGND] of U12
+    @(130.2500 mm, 456.4100 mm): Pad 3 [DGND] of U28 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(85.4825 mm, 375.2950 mm): Pad 1 [DIS_HV] of R4 on L1_top_signal
+    @(124.4075 mm, 234.5450 mm): Pad 2 [DIS_HV] of R3 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.2325 mm, 284.5450 mm): Pad 1 [DIS_LV] of R80 on L1_top_signal
+    @(300.1575 mm, 284.5450 mm): Pad 2 [DIS_LV] of R79 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(152.9200 mm, 353.1375 mm): Pad 1 [GOFF_Q2A] of R16 on L1_top_signal
+    @(171.4098 mm, 354.6477 mm): Track [GOFF_Q2A] on L1_top_signal, length 2.1357 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(175.9200 mm, 369.0750 mm): Track [GOFF_Q2A] on L1_top_signal, length 6.3784 mm
+    @(207.0000 mm, 408.9200 mm): PTH pad 7 [GOFF_Q2A] of J38
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(207.0000 mm, 278.0000 mm): PTH pad 5 [GOFF_QA] of J28
+    @(169.9200 mm, 256.8250 mm): Track [GOFF_QA] on L1_top_signal, length 1.9658 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(169.7000 mm, 353.1375 mm): Pad 1 [GON_Q2A] of R19 on L1_top_signal
+    @(149.7000 mm, 353.1375 mm): Pad 1 [GON_Q2A] of R15 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(207.0000 mm, 411.4600 mm): PTH pad 9 [GON_Q2A] of J38
+    @(169.7000 mm, 353.1375 mm): Pad 1 [GON_Q2A] of R19 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(207.0000 mm, 335.8400 mm): PTH pad 3 [GON_Q3A] of J34
+    @(169.7000 mm, 319.1375 mm): Track [GON_Q3A] on L1_top_signal, length 1.2255 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(237.7000 mm, 285.1375 mm): Pad 1 [GON_Q4B] of R74 on L1_top_signal
+    @(216.1984 mm, 286.6391 mm): Track [GON_Q4B] on L1_top_signal, length 2.1236 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(296.6425 mm, 351.3250 mm): Pad 1 [G_TH1] of R226 on L1_top_signal
+    @(285.4700 mm, 357.4250 mm): Pad 1 [G_TH1] of D80 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(306.8250 mm, 362.2650 mm): PTH pad 3 [G_TH1] of TH1
+    @(296.6425 mm, 351.3250 mm): Pad 1 [G_TH1] of R226 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(277.9700 mm, 357.4250 mm): Pad 1 [G_TH2] of D81 on L1_top_signal
+    @(290.0750 mm, 362.2650 mm): PTH pad 3 [G_TH2] of TH2
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(290.0750 mm, 362.2650 mm): PTH pad 3 [G_TH2] of TH2
+    @(312.4675 mm, 352.5750 mm): Pad 2 [G_TH2] of R227 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(311.6425 mm, 446.8250 mm): Pad 1 [G_TH3] of R234 on L1_top_signal
+    @(317.3250 mm, 470.7650 mm): Track [G_TH3] on L3_power, length 1.6519 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(314.1947 mm, 459.5839 mm): Track [G_TH4] on L5_power, length 10.8314 mm
+    @(322.4675 mm, 455.5750 mm): Pad 2 [G_TH4] of R235 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.0000 mm, 441.6750 mm): Zone [IL_SB] on L5_power
+    @(259.8250 mm, 432.0000 mm): Zone [IL_SB] on L5_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.0000 mm, 306.1750 mm): Zone [LV_CM] on L2_reference
+    @(281.0000 mm, 306.1750 mm): Zone [LV_CM] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.0000 mm, 306.1750 mm): Zone [LV_CM] on L2_reference
+    @(270.4250 mm, 306.1750 mm): Zone [LV_CM] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(324.6250 mm, 365.4650 mm): PTH pad 4 [N] of T1
+    @(75.0000 mm, 432.0000 mm): Zone [N] on L6_bottom_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(318.3750 mm, 478.7150 mm): PTH pad 4 [N] of T2
+    @(281.0000 mm, 486.5000 mm): Zone [N] on L6_bottom_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.0000 mm, 486.5000 mm): Zone [N] on L6_bottom_power
+    @(281.0000 mm, 486.5000 mm): Zone [N] on L6_bottom_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(78.6750 mm, 257.9550 mm): Zone [N_HV] on L2_reference
+    @(78.6750 mm, 257.9550 mm): Zone [N_HV] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(148.0000 mm, 328.2500 mm): Zone [SRC_PA] on L3_power
+    @(148.0000 mm, 328.2500 mm): Zone [SRC_PA] on L3_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(216.0000 mm, 328.2500 mm): Zone [SRC_PB] on L3_power
+    @(216.0000 mm, 328.2500 mm): Zone [SRC_PB] on L3_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(148.0000 mm, 396.2500 mm): Zone [SRC_SA] on L3_power
+    @(148.0000 mm, 396.2500 mm): Zone [SRC_SA] on L3_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(84.9250 mm, 424.1750 mm): PTH pad 1 [ST_DAMP] of C75
+    @(109.8550 mm, 481.3750 mm): PTH pad 2 [ST_DAMP] of R82
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.0000 mm, 434.2250 mm): Zone [ST_H] on L2_reference
+    @(118.3850 mm, 432.0000 mm): Zone [ST_H] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(75.0000 mm, 432.0000 mm): Zone [ST_K] on L2_reference
+    @(75.0000 mm, 432.0000 mm): Zone [ST_K] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(75.0000 mm, 486.5000 mm): Zone [ST_K] on L2_reference
+    @(75.0000 mm, 486.5000 mm): Zone [ST_K] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(75.0000 mm, 432.0000 mm): Zone [ST_K] on L2_reference
+    @(75.0000 mm, 486.5000 mm): Zone [ST_K] on L2_reference
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(183.0800 mm, 358.2500 mm): PTH pad 1 [SWN_A] of Q4
+    @(183.0800 mm, 328.3500 mm): Track [SWN_A] on L1_top_signal, length 4.1000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(292.8750 mm, 357.2250 mm): PTH pad 1 [TA_1] of D78
+    @(324.0750 mm, 358.4750 mm): PTH pad 2 [TA_1] of D79
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(289.4700 mm, 357.4250 mm): Pad 2 [TA_S1] of D80 on L1_top_signal
+    @(324.6250 mm, 362.9250 mm): PTH pad 3 [TA_S1] of T1
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.9700 mm, 357.4250 mm): Pad 2 [TA_S2] of D81 on L1_top_signal
+    @(324.6250 mm, 368.0050 mm): PTH pad 5 [TA_S2] of T1
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(285.6675 mm, 480.2950 mm): Pad 2 [TB_D1] of R230 on L1_top_signal
+    @(321.7425 mm, 483.2950 mm): Pad 1 [TB_D1] of R231 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(305.6750 mm, 483.7950 mm): PTH pad 2 [TB_DRV] of T2
+    @(310.2825 mm, 461.8000 mm): Pad 3 [TB_DRV] of Q23 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(324.1029 mm, 467.8000 mm): Track [TB_M] on L2_reference, length 0.1864 mm
+    @(308.4075 mm, 462.7500 mm): Pad 2 [TB_M] of Q23 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(303.1754 mm, 462.6263 mm): Track [TB_M] on L1_top_signal, length 1.2820 mm
+    @(283.9500 mm, 484.5750 mm): Pad 2 [TB_M] of C200 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(282.7425 mm, 480.2950 mm): Pad 1 [TB_P] of R230 on L1_top_signal
+    @(315.0965 mm, 463.6250 mm): Track [TB_P] on L1_top_signal, length 8.7349 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(304.5325 mm, 465.8450 mm): Pad 1 [TB_R1] of R229 on L1_top_signal
+    @(327.2075 mm, 471.8450 mm): Pad 2 [TB_R1] of R228 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(318.3750 mm, 476.1750 mm): PTH pad 3 [TB_S1] of T2
+    @(326.4700 mm, 479.9250 mm): Pad 2 [TB_S1] of D87 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(318.3750 mm, 481.2550 mm): PTH pad 5 [TB_S2] of T2
+    @(326.4700 mm, 475.9250 mm): Pad 2 [TB_S2] of D88 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(325.3692 mm, 460.8357 mm): Track [TB_SENSE] on L3_power, length 1.6353 mm
+    @(324.8300 mm, 460.6550 mm): Pad 1 [TB_SENSE] of R232 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(310.4575 mm, 465.8450 mm): Pad 2 [TB_VR] of R229 on L1_top_signal
+    @(304.5800 mm, 460.6550 mm): Pad 1 [TB_VR] of R233 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(305.6750 mm, 476.1750 mm): PTH pad 1 [TB_VR] of T2
+    @(310.4575 mm, 465.8450 mm): Pad 2 [TB_VR] of R229 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(310.4575 mm, 465.8450 mm): Pad 2 [TB_VR] of R229 on L1_top_signal
+    @(327.3625 mm, 466.8500 mm): Pad 5 [TB_VR] of U39 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.0000 mm, 484.5750 mm): Pad 1 [TB_VR] of C200 on L1_top_signal
+    @(305.6750 mm, 476.1750 mm): PTH pad 1 [TB_VR] of T2
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(285.7950 mm, 395.8650 mm): PTH pad 1 [VHV] of F4
+    @(281.0000 mm, 486.5000 mm): Zone [VHV] on L5_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(117.1700 mm, 234.5450 mm): Via [VHV] on L1_top_signal - L6_bottom_power
+    @(91.3750 mm, 285.1250 mm): PTH pad 1 [VHV] of R2
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(277.0000 mm, 418.0000 mm): Zone [VLV] on L3_power
+    @(204.0000 mm, 432.0000 mm): Zone [VLV] on L3_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(121.3675 mm, 418.7450 mm): Pad 2 [VSD_D1] of R195 on L1_top_signal
+    @(173.4925 mm, 418.7950 mm): Pad 1 [VSD_D1] of R196 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(176.4175 mm, 418.7950 mm): Pad 2 [VSD_D2] of R196 on L1_top_signal
+    @(178.4925 mm, 418.7950 mm): Pad 1 [VSD_D2] of R197 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(181.4175 mm, 418.7950 mm): Pad 2 [VSD_D3] of R197 on L1_top_signal
+    @(183.4925 mm, 418.7950 mm): Pad 1 [VSD_D3] of R198 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(186.4175 mm, 418.7950 mm): Pad 2 [VSD_D4] of R198 on L1_top_signal
+    @(188.4925 mm, 418.7950 mm): Pad 1 [VSD_D4] of R199 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(191.4175 mm, 418.7950 mm): Pad 2 [VSD_D5] of R199 on L1_top_signal
+    @(193.4925 mm, 418.7950 mm): Pad 1 [VSD_D5] of R200 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(200.2675 mm, 418.6250 mm): Pad 2 [VSD_HG] of R201 on L1_top_signal
+    @(203.6800 mm, 418.4050 mm): Pad 2 [VSD_HG] of C154 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(203.6800 mm, 418.4050 mm): Pad 2 [VSD_HG] of C154 on L1_top_signal
+    @(213.4094 mm, 429.8913 mm): Track [VSD_HG] on L1_top_signal, length 4.5278 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(171.4300 mm, 418.4050 mm): Pad 2 [VSD_HG] of C155 on L1_top_signal
+    @(200.2675 mm, 418.6250 mm): Pad 2 [VSD_HG] of R201 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(124.3675 mm, 295.2450 mm): Pad 2 [VSD_HG] of R202 on L1_top_signal
+    @(171.4300 mm, 418.4050 mm): Pad 2 [VSD_HG] of C155 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(213.0500 mm, 431.3500 mm): Pad 3 [VSD_HV1] of U32 on L1_top_signal
+    @(215.5900 mm, 431.3500 mm): Pad 1 [VSD_HV1] of U32 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(202.1300 mm, 418.4050 mm): Pad 1 [VSD_HV1] of C154 on L1_top_signal
+    @(213.0500 mm, 431.3500 mm): Pad 3 [VSD_HV1] of U32 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(169.8800 mm, 418.4050 mm): Pad 1 [VSD_HV2] of C155 on L1_top_signal
+    @(210.5100 mm, 431.3500 mm): Pad 5 [VSD_HV2] of U32 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(198.4425 mm, 418.6250 mm): Pad 1 [VSD_INP] of R201 on L1_top_signal
+    @(196.4175 mm, 418.7950 mm): Pad 2 [VSD_INP] of R200 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(209.2400 mm, 431.3500 mm): Pad 6 [VSD_INP] of U32 on L1_top_signal
+    @(198.4425 mm, 418.6250 mm): Pad 1 [VSD_INP] of R201 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(188.9800 mm, 454.4050 mm): Track [VSD_P] on L1_top_signal, length 1.4142 mm
+    @(193.4800 mm, 456.9050 mm): Pad 2 [VSD_P] of R203 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(187.3800 mm, 451.4050 mm): Pad 1 [VSD_P] of C158 on L1_top_signal
+    @(184.4000 mm, 446.1400 mm): Pad 3 [VSD_P] of U33 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(177.8675 mm, 425.4950 mm): Pad 2 [VSH_D1] of R175 on L1_top_signal
+    @(209.4925 mm, 420.5450 mm): Pad 1 [VSH_D1] of R176 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(195.4175 mm, 425.2950 mm): Pad 2 [VSH_D3] of R177 on L1_top_signal
+    @(214.4925 mm, 420.5450 mm): Pad 1 [VSH_D3] of R178 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(193.6243 mm, 426.0255 mm): Track [VSH_HG] on L1_top_signal, length 1.1240 mm
+    @(195.5175 mm, 422.8750 mm): Pad 2 [VSH_HG] of R179 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(200.1113 mm, 420.7237 mm): Track [VSH_HG] on L1_top_signal, length 0.2564 mm
+    @(195.5175 mm, 422.8750 mm): Pad 2 [VSH_HG] of R179 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(222.8675 mm, 425.7450 mm): Pad 2 [VSH_HG] of R180 on L1_top_signal
+    @(220.9300 mm, 420.9050 mm): Track [VSH_HG] on L1_top_signal, length 1.5809 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(188.1300 mm, 431.3500 mm): Pad 3 [VSH_HV1] of U29 on L1_top_signal
+    @(190.6700 mm, 431.3500 mm): Track [VSH_HV1] on L1_top_signal, length 0.8748 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(187.8675 mm, 425.7450 mm): Pad 2 [VSL_D1] of R185 on L1_top_signal
+    @(192.4925 mm, 428.0450 mm): Pad 1 [VSL_D1] of R186 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(195.4175 mm, 428.0450 mm): Pad 2 [VSL_D2] of R186 on L1_top_signal
+    @(227.4925 mm, 424.2950 mm): Pad 1 [VSL_D2] of R187 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(201.8600 mm, 431.3500 mm): Pad 2 [VSL_HG] of U31 on L1_top_signal
+    @(204.2662 mm, 429.1774 mm): Track [VSL_HG] on L2_reference, length 1.8465 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(203.7675 mm, 420.8750 mm): Track [VSL_HG] on L1_top_signal, length 7.8037 mm
+    @(202.8675 mm, 425.7450 mm): Pad 2 [VSL_HG] of R190 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(203.7675 mm, 420.8750 mm): Pad 2 [VSL_HG] of R189 on L1_top_signal
+    @(228.9300 mm, 421.9050 mm): Pad 2 [VSL_HG] of C149 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(200.5900 mm, 431.3500 mm): Pad 3 [VSL_HV1] of U31 on L1_top_signal
+    @(203.1300 mm, 431.3500 mm): Track [VSL_HV1] on L1_top_signal, length 2.5100 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(198.0500 mm, 431.3500 mm): Pad 5 [VSL_HV2] of U31 on L1_top_signal
+    @(227.3800 mm, 421.9050 mm): Pad 1 [VSL_HV2] of C149 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(212.8675 mm, 425.7450 mm): Pad 2 [VSN_D1] of R207 on L1_top_signal
+    @(230.4925 mm, 429.7950 mm): Pad 1 [VSN_D1] of R208 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(207.4300 mm, 418.6550 mm): Pad 2 [VSN_HG] of C159 on L1_top_signal
+    @(207.5175 mm, 420.8750 mm): Pad 2 [VSN_HG] of R209 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(220.4300 mm, 431.3500 mm): Pad 7 [VSN_HG] of U34 on L1_top_signal
+    @(225.3088 mm, 428.2247 mm): Track [VSN_HG] on L1_top_signal, length 2.0806 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(207.5175 mm, 420.8750 mm): Pad 2 [VSN_HG] of R209 on L1_top_signal
+    @(220.4300 mm, 431.3500 mm): Track [VSN_HG] on L1_top_signal, length 1.2700 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(226.7800 mm, 429.6959 mm): Track [VSN_HG] on L1_top_signal, length 1.6541 mm
+    @(278.4625 mm, 447.8700 mm): Pad 2 [VSN_HG] of R210 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(226.5981 mm, 429.4591 mm): Track [VSN_HV1] on L2_reference, length 1.0683 mm
+    @(205.8800 mm, 418.6550 mm): Pad 1 [VSN_HV1] of C159 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(221.7000 mm, 431.3500 mm): Pad 6 [VSN_INP] of U34 on L1_top_signal
+    @(233.4175 mm, 429.7950 mm): Pad 2 [VSN_INP] of R208 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(205.6925 mm, 420.8750 mm): Pad 1 [VSN_INP] of R209 on L1_top_signal
+    @(221.7000 mm, 431.3500 mm): Pad 6 [VSN_INP] of U34 on L1_top_signal
+
+** Found 0 Footprint errors **
+
+** End of Report **

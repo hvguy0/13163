@@ -105,7 +105,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.15,
+        "min_clearance": 0.2,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_hole_clearance": 0.25,
@@ -117,9 +117,9 @@
         "min_text_height": 0.7999999999999999,
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.15,
+        "min_track_width": 0.2,
         "min_via_annular_width": 0.09999999999999999,
-        "min_via_diameter": 0.5,
+        "min_via_diameter": 0.6,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
@@ -197,8 +197,127 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "gate_bus",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "gate_local",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.7,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "gate_supply",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "selv_12v",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "selv_rail",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "power_node",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "hv_small",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.4,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
         "wire_width": 6
       }
     ],
@@ -207,7 +326,236 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "selv_12v",
+        "pattern": "+12V"
+      },
+      {
+        "netclass": "selv_rail",
+        "pattern": "+1V2"
+      },
+      {
+        "netclass": "selv_rail",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "selv_rail",
+        "pattern": "+3V3A"
+      },
+      {
+        "netclass": "selv_rail",
+        "pattern": "+3V3_ETH"
+      },
+      {
+        "netclass": "selv_rail",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "COM_C"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "COM_D"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "COM_E"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "COM_PA"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "COM_PB"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "COM_SA"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "COM_SB"
+      },
+      {
+        "netclass": "selv_rail",
+        "pattern": "DGND"
+      },
+      {
+        "netclass": "selv_12v",
+        "pattern": "FAN_GATE"
+      },
+      {
+        "netclass": "selv_12v",
+        "pattern": "FAN_NEG"
+      },
+      {
+        "netclass": "selv_12v",
+        "pattern": "FAN_PWM"
+      },
+      {
+        "netclass": "selv_12v",
+        "pattern": "FAN_TACH"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_Q1A"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_Q1B"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_Q2A"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_Q2B"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_Q3A"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_Q3B"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_Q4A"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_Q4B"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_QA"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_QB"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_QC"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GOFF_QD"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_Q1A"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_Q1B"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_Q2A"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_Q2B"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_Q3A"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_Q3B"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_Q4A"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_Q4B"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_QA"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_QB"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_QC"
+      },
+      {
+        "netclass": "gate_bus",
+        "pattern": "GON_QD"
+      },
+      {
+        "netclass": "selv_12v",
+        "pattern": "PE"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VDD_C"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VDD_D"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VDD_E"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VDD_PA"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VDD_PB"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VDD_SA"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VDD_SB"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VEE_C"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VEE_D"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VEE_E"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VEE_PA"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VEE_PB"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VEE_SA"
+      },
+      {
+        "netclass": "gate_supply",
+        "pattern": "VEE_SB"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

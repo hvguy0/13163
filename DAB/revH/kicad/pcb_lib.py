@@ -12,6 +12,7 @@ import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.join(HERE, "sst10kva")
+from pcb_rules import HV_GAP_OUTER
 FPLIB = "/usr/share/kicad/footprints"
 MM = pcbnew.FromMM
 OFFX, OFFY = 30.0, 30.0
@@ -195,6 +196,7 @@ def subclusters(refs):
     return out
 
 
+GAP_OF = lambda ref, gap: gap     # the board script may widen the space around particular parts
 _area = {}
 
 
@@ -227,7 +229,8 @@ def pack(refs, x0, y0, x1, y1, gap=0.3, rots=None, first="top", side="left", gro
         for ref in comp:
             fp = add(ref, (rots or {}).get(ref, 0.0))
             bx0, by0, bx1, by1 = bbox(fp)
-            w, h = int(np.ceil((bx1 - bx0 + gap) / CELL)), int(np.ceil((by1 - by0 + gap) / CELL))
+            g = GAP_OF(ref, gap)
+            w, h = int(np.ceil((bx1 - bx0 + g) / CELL)), int(np.ceil((by1 - by0 + g) / CELL))
             sub = occ[gy0:gy1, gx0:gx1]
             if sub.shape[0] < h or sub.shape[1] < w:
                 overflow.append(ref)
@@ -251,9 +254,9 @@ def pack(refs, x0, y0, x1, y1, gap=0.3, rots=None, first="top", side="left", gro
                 px = xs if side == "left" else free.shape[1] - xs
                 key = (py * 100000.0 + px) if first in ("top", "bottom") else (px * 100000.0 + py)
             k = int(np.argmin(key))
-            px0, py0 = float((gx0 + xs[k]) * CELL + gap / 2), float((gy0 + ys[k]) * CELL + gap / 2)
+            px0, py0 = float((gx0 + xs[k]) * CELL + g / 2), float((gy0 + ys[k]) * CELL + g / 2)
             fp.SetPosition(pcbnew.VECTOR2I(MM(px0 - bx0), MM(py0 - by0)))
-            obstacles.append((px0 - gap / 2, py0 - gap / 2, px0 + (bx1 - bx0) + gap / 2, py0 + (by1 - by0) + gap / 2))
+            obstacles.append((px0 - g / 2, py0 - g / 2, px0 + (bx1 - bx0) + g / 2, py0 + (by1 - by0) + g / 2))
             if any(pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for pad in fp.Pads()):
                 block_both(obstacles[-1])
             cxs.append(xs[k] + w / 2)
@@ -351,7 +354,7 @@ def zone(net, layer, x0, y0, x1, y1, prio=0, clearance=1.5):
         k = K(x, y)
         o.Append(k.x, k.y)
     z.SetAssignedPriority(prio)
-    z.SetLocalClearance(MM(clearance))
+    z.SetLocalClearance(MM(max(clearance, HV_GAP_OUTER) if layer in ("F", "B") and WHICH == "MAIN" else clearance))
     z.SetMinThickness(MM(0.3))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
@@ -364,7 +367,8 @@ RULE_AREAS = []          # (kind, x0, y0, x1, y1) in mechanical mm, for the isol
 
 def rule_area(x0, y0, x1, y1, kind="moat"):
     """Keep-out on every copper layer.  kind "moat": no tracks, vias or copper at all (isolation barrier).
-    kind "fence": no tracks or vias, planes may cross (keeps the signal nets of one gate-drive domain inside its own area)."""
+    kind "fence": no tracks or vias, planes may cross (keeps the signal nets of one gate-drive domain inside its own area).
+    kind "stitch": a fence for the router only, around a fixed track or via that pcb_route.py adds afterwards; removed once routed."""
     x0, x1, y0, y1 = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)
     if x1 - x0 < 0.2 or y1 - y0 < 0.2:
         return
@@ -387,7 +391,7 @@ def rule_area(x0, y0, x1, y1, kind="moat"):
         o.Append(k.x, k.y)
     board.Add(z)
     RULE_AREAS.append((kind, x0, y0, x1, y1))
-    line(pcbnew.Margin, [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], 0.12 if kind == "moat" else 0.06)
+    line(pcbnew.Eco1_User, [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], 0.12 if kind == "moat" else 0.06)   # not the Margin layer: KiCad clears copper from shapes on it
 
 
 def pad_box(pad):
@@ -453,7 +457,7 @@ def barrier(axis, sign, centre, t0, t1, items, width=6.0, spacing=1.5):
     Draws the moat: full width between parts, and under each part the whole gap between its pad groups."""
     t = t0
     for ref, ts in items:
-        ts = t + spacing if ts is None else ts
+        ts = t + (spacing.get(ref, 1.5) if isinstance(spacing, dict) else spacing) if ts is None else ts
         te, lo, hi = straddle(ref, axis, sign, centre, ts)
         seg_moat(axis, centre - width / 2, centre + width / 2, t, ts)
         seg_moat(axis, min(lo + 0.25, centre - 0.5), max(hi - 0.25, centre + 0.5), ts, te)
@@ -472,6 +476,8 @@ def seg_moat(axis, n0, n1, t0, t1):
 def finish(out, title, bx0, by0, bx1, by1, tall=()):
     """Outline, title, save, pour the planes, report."""
     line(pcbnew.Edge_Cuts, [(bx0, by0), (bx1, by0), (bx1, by1), (bx0, by1), (bx0, by0)], 0.1)
+    for o in ((bx0, by0, bx1, by0 + 0.7), (bx0, by1 - 0.7, bx1, by1), (bx0, by0, bx0 + 0.7, by1), (bx1 - 0.7, by0, bx1, by1)):
+        rule_area(*o, "fence")          # no track or via within 0.7 mm of the board edge
     text(pcbnew.Dwgs_User, bx0 + 2, by0 - 4, title, 2.0)
     pcbnew.SaveBoard(out, board)
     b2 = pcbnew.LoadBoard(out)          # filling the in-memory board crashes pcbnew 7; a reloaded one is fine

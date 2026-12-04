@@ -14,8 +14,6 @@ clamp_Q4,135.0,124.0,M4 x 8 deep
 clamp_ST,9.0,164.0,M4 x 8 deep
 clamp_ST,70.0,164.0,M4 x 8 deep
 clamp_ST,135.0,164.0,M4 x 8 deep
-pcb_standoff,8.0,8.0,M3 x 6 deep
-pcb_standoff,136.0,8.0,M3 x 6 deep
 pcb_standoff,8.0,109.0,M3 x 6 deep
 pcb_standoff,136.0,109.0,M3 x 6 deep
 pcb_standoff,8.0,192.0,M3 x 6 deep

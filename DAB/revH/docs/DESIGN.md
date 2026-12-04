@@ -22,7 +22,7 @@ mine.
 | Phase inductor | 32 µH, 3 x E65/32/27 | unchanged |
 | Switching frequency | 50 kHz, rising to 60 kHz at light load | unchanged |
 | Heatsink mounting face | 300 x 200 mm | 144 x 200 mm |
-| Power board | 312 x 354 mm | 276 x 321 mm |
+| Power board | 312 x 354 mm | 256 x 306 mm |
 | Switch cost at 1000 units (survey prices) | $447 | $314 |
 
 The requirement is 99.06 % at 35 % load; revision H has 5.3 W of margin on a
@@ -116,7 +116,7 @@ Values:
 | | Value | Note |
 |---|---|---|
 | Gate rails | +18 V / -2.5 V | Infineon recommends 15 to 18 V on and -5 to 0 V off. Static limits are -7 and +23 V. |
-| Isolated supply | MGJ2D121802SC, 2 W | Part number is from memory and must be checked. Loads: 0.93 W (domains SA, SB, PA, PB), 0.26 W (C, D), 0.53 W (E). |
+| Isolated supply | MGJ2D121802SC, 2 W | Part number confirmed (12 V in, +18 V / -2.5 V, 80 mA each). Loads: 0.93 W (domains SA, SB, PA, PB), 0.26 W (C, D), 0.53 W (E). |
 | Gate clamp | 20 V + 5.1 V zeners per group | on the power board at the devices |
 | Peak gate current | 2.5 A on, 2.9 A off per device | |
 | Gate power | 0.35 W per driver at 60 kHz | about 25 mW in each 1.8 Ω resistor |
@@ -171,7 +171,7 @@ lets surges reach about 850 V.
 ## Open items specific to this revision
 
 1. Short-circuit withstand at +18 V (above).
-2. MGJ2D121802SC part number, regulation and its output at light load.
+2. MGJ2D121802SC regulation and its output at light load (the part number is confirmed, see `PARTS.md`).
 3. Heatsink thermal resistance against the 0.085 K/W requirement.
 4. Threshold matching of pairs: procedure and limits.
 5. Lead forming and pin order of the TO-247-4 against the Infineon drawing

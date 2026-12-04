@@ -1,98 +1,98 @@
 {
  "GOFF_Q1A": {
-  "card_mm": 22.8,
+  "card_mm": 20.4,
   "card_routed": true,
   "main": [
    [
-    53.3,
-    false
+    58.8,
+    true
    ],
    [
-    73.3,
-    false
+    77.1,
+    true
    ]
   ]
  },
  "GOFF_Q1B": {
-  "card_mm": 21.0,
+  "card_mm": 20.3,
   "card_routed": true,
   "main": [
    [
-    19.8,
+    19.9,
     true
    ],
    [
-    40.5,
+    39.2,
     true
    ]
   ]
  },
  "GOFF_Q2A": {
-  "card_mm": 22.6,
+  "card_mm": 22.4,
   "card_routed": true,
   "main": [
    [
-    88.0,
-    true
+    89.9,
+    false
    ],
    [
-    97.2,
-    true
+    109.9,
+    false
    ]
   ]
  },
  "GOFF_Q2B": {
-  "card_mm": 22.9,
+  "card_mm": 22.7,
   "card_routed": true,
   "main": [
    [
-    40.0,
+    31.9,
     true
    ],
    [
-    58.9,
+    53.4,
     true
    ]
   ]
  },
  "GOFF_Q3A": {
-  "card_mm": 20.9,
+  "card_mm": 20.3,
   "card_routed": true,
   "main": [
    [
-    60.2,
+    58.3,
     true
    ],
    [
-    72.6,
+    72.9,
     true
    ]
   ]
  },
  "GOFF_Q3B": {
-  "card_mm": 20.9,
+  "card_mm": 20.5,
   "card_routed": true,
   "main": [
    [
-    19.3,
+    19.9,
     true
    ],
    [
-    41.9,
+    39.2,
     true
    ]
   ]
  },
  "GOFF_Q4A": {
-  "card_mm": 22.7,
+  "card_mm": 22.9,
   "card_routed": true,
   "main": [
    [
-    86.7,
+    92.4,
     true
    ],
    [
-    104.7,
+    110.8,
     true
    ]
   ]
@@ -102,18 +102,18 @@
   "card_routed": true,
   "main": [
    [
-    30.4,
+    31.9,
     true
    ],
    [
-    63.7,
+    53.6,
     true
    ]
   ]
  },
  "GOFF_QA": {
-  "card_mm": 23.8,
-  "card_routed": false,
+  "card_mm": 22.3,
+  "card_routed": true,
   "main": [
    [
     66.9,
@@ -122,21 +122,21 @@
   ]
  },
  "GOFF_QB": {
-  "card_mm": 22.3,
+  "card_mm": 20.3,
   "card_routed": true,
   "main": [
    [
-    87.0,
+    73.8,
     true
    ]
   ]
  },
  "GOFF_QC": {
-  "card_mm": 24.2,
-  "card_routed": true,
+  "card_mm": 27.8,
+  "card_routed": false,
   "main": [
    [
-    17.4,
+    28.8,
     true
    ]
   ]
@@ -146,7 +146,7 @@
   "card_routed": true,
   "main": [
    [
-    53.6,
+    52.5,
     true
    ]
   ]
@@ -156,53 +156,53 @@
   "card_routed": false,
   "main": [
    [
-    49.9,
+    73.8,
     true
    ],
    [
-    71.6,
+    89.7,
     true
    ]
   ]
  },
  "GON_Q1B": {
-  "card_mm": 25.4,
-  "card_routed": true,
+  "card_mm": 26.3,
+  "card_routed": false,
   "main": [
    [
-    24.6,
+    20.1,
     true
    ],
    [
-    40.6,
+    41.0,
     true
    ]
   ]
  },
  "GON_Q2A": {
-  "card_mm": 21.2,
-  "card_routed": true,
+  "card_mm": 22.6,
+  "card_routed": false,
   "main": [
    [
-    84.6,
-    true
+    95.6,
+    false
    ],
    [
-    102.2,
-    true
+    115.6,
+    false
    ]
   ]
  },
  "GON_Q2B": {
-  "card_mm": 21.6,
+  "card_mm": 21.4,
   "card_routed": true,
   "main": [
    [
-    31.9,
+    31.1,
     true
    ],
    [
-    53.5,
+    52.2,
     true
    ]
   ]
@@ -212,39 +212,39 @@
   "card_routed": false,
   "main": [
    [
-    54.2,
-    true
+    54.0,
+    false
    ],
    [
-    73.3,
-    true
+    74.0,
+    false
    ]
   ]
  },
  "GON_Q3B": {
-  "card_mm": 23.2,
-  "card_routed": true,
+  "card_mm": 26.3,
+  "card_routed": false,
   "main": [
    [
-    23.5,
+    20.1,
     true
    ],
    [
-    41.2,
+    39.5,
     true
    ]
   ]
  },
  "GON_Q4A": {
-  "card_mm": 21.4,
+  "card_mm": 21.6,
   "card_routed": true,
   "main": [
    [
-    85.0,
+    96.5,
     true
    ],
    [
-    102.4,
+    114.6,
     true
    ]
   ]
@@ -254,12 +254,12 @@
   "card_routed": false,
   "main": [
    [
-    31.6,
+    31.1,
     true
    ],
    [
-    49.7,
-    true
+    57.0,
+    false
    ]
   ]
  },
@@ -268,23 +268,23 @@
   "card_routed": false,
   "main": [
    [
-    58.1,
+    56.9,
     true
    ]
   ]
  },
  "GON_QB": {
-  "card_mm": 23.0,
+  "card_mm": 26.5,
   "card_routed": true,
   "main": [
    [
-    90.4,
+    78.8,
     true
    ]
   ]
  },
  "GON_QC": {
-  "card_mm": 20.9,
+  "card_mm": 21.0,
   "card_routed": true,
   "main": [
    [
@@ -294,11 +294,11 @@
   ]
  },
  "GON_QD": {
-  "card_mm": 21.2,
+  "card_mm": 22.7,
   "card_routed": true,
   "main": [
    [
-    48.7,
+    49.2,
     true
    ]
   ]

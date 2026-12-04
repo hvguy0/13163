@@ -105,3 +105,65 @@ for key, lst in worst.items():
         shown += 1
         if shown == 6:
             break
+
+# ------------------------------------------------------------------ rules of pcb_rules.py: track widths, planes for power nodes, functional spacing
+from pcb_rules import HV_GAP, INNER_GAP, POWER, net_class
+
+narrow = collections.Counter()
+count = collections.Counter()
+for t in board.GetTracks():
+    if t.Type() == pcbnew.PCB_VIA_T or not t.GetNetname():
+        continue
+    cls, w = net_class(t.GetNetname(), iso_group(t.GetNetname()))
+    count[cls] += 1
+    if mm(t.GetWidth()) < min(w, 0.8 if t.IsLocked() else w) - 0.005:
+        narrow[(cls, t.GetNetname(), round(mm(t.GetWidth()), 2))] += 1
+print("\n=== track widths against pcb_rules.py ===")
+for name, _, w, amps in __import__("pcb_rules").CLASSES:
+    print(f"    {name:12s} rule {w:.1f} mm   {count[name]:5d} segments")
+print("segments narrower than their class:", sum(narrow.values()), dict(list(narrow.items())[:8]) if narrow else "")
+zoned = {z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
+power = sorted({p.GetNetname() for fp in board.GetFootprints() for p in fp.Pads() if POWER.match(p.GetNetname())})
+print("power nodes on this board:", len(power), "  without a plane:", [n for n in power if n not in zoned])
+
+if which == "main":
+    src = collections.defaultdict(set)      # gate-drive domain -> its own source node(s)
+    for fp in board.GetFootprints():
+        pads = {p.GetNumber(): p.GetNetname() for p in fp.Pads()}
+        if pads.get("4", "").startswith("G_Q"):
+            src[iso_group(pads["4"])].add(pads["2"])
+
+    def pot(net, g):
+        """Potential group for the functional-spacing check: a power node, a gate-drive domain, or None (not checked)."""
+        if POWER.match(net):
+            return net
+        return g if g not in ("SELV", "HV") else None
+
+    outer = {board.GetLayerName(pcbnew.F_Cu), board.GetLayerName(pcbnew.B_Cu)}
+    print(f"\n=== functional spacing between different power nodes, and between a gate-drive domain and a foreign power node ===")
+    print(f"    rule: {HV_GAP} mm on outer layers, {INNER_GAP} mm on inner layers; pads of one and the same part are listed separately")
+    for l, items in pts.items():
+        lname = board.GetLayerName(l)
+        lim = HV_GAP if lname in outer else INNER_GAP
+        P = [pot(p[4], p[3]) for p in items]
+        idx = [i for i, p_ in enumerate(P) if p_]
+        xy = np.array([(items[i][0], items[i][1]) for i in idx])
+        rad = np.array([items[i][2] for i in idx])
+        tree = cKDTree(xy)
+        bad, part = {}, {}
+        for a_, b_ in tree.query_pairs(lim + 2 * float(rad.max())):
+            i, j = idx[a_], idx[b_]
+            if P[i] == P[j] or P[j] in src.get(P[i], ()) or P[i] in src.get(P[j], ()):
+                continue
+            gap = float(np.hypot(*(xy[a_] - xy[b_])) - rad[a_] - rad[b_])
+            if gap >= lim - 0.05:
+                continue
+            A, B = items[i], items[j]
+            same = A[5] == B[5] and A[5] not in ("via", "track", "plane")
+            key = tuple(sorted(((A[4], A[5]), (B[4], B[5]))))
+            d = part if same else bad
+            if key not in d or gap < d[key][0]:
+                d[key] = (round(gap, 2), round(A[0], 1), round(A[1], 1))
+        print(f"  {lname}: {len(bad)} pairs under {lim} mm" + (f", smallest {min(v[0] for v in bad.values()):.2f} mm" if bad else "") + f";  across one part: {len(part)}" + (f", smallest {min(v[0] for v in part.values()):.2f} mm" if part else ""))
+        for key, v in sorted(bad.items(), key=lambda kv: kv[1])[:6]:
+            print(f"      {v[0]:5.2f} mm  {key[0][0]} ({key[0][1]})  to  {key[1][0]} ({key[1][1]})  at KiCad ({v[1]}, {v[2]})")

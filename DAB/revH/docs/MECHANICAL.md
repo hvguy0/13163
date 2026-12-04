@@ -21,7 +21,7 @@ and no stock profile has been chosen.
 | Fins (concept) | 30 fins, 30 mm tall | 22 fins, 50 mm tall |
 | Heatsink mass (concept) | about 2.6 kg | about 2.0 kg |
 | Clamp screws | 15 x M4 | 15 x M4 |
-| Power board | 312 x 354 mm, 1,105 cm² | 276 x 321 mm, 886 cm² |
+| Power board | 312 x 354 mm, 1,105 cm² | 256 x 306 mm, 783 cm² |
 | Plug-in card | 283 x 70 mm | unchanged |
 
 ## Arrangement
@@ -46,8 +46,8 @@ sockets sit in line with the rows they serve. The width went from 300 to
 144 mm.
 
 The board is wider than the heatsink. The filter capacitors, surge parts,
-terminals and protection circuits sit on two 66 mm wings beside it, the DC
-link capacitors above it and the SELV island below it. Parts with leads
+terminals and protection circuits sit on two 56 mm wings beside it, the DC
+link capacitors above it and the SELV island (144 x 41 mm) below it. Parts with leads
 through the board are kept off the heatsink area.
 
 ## Heatsink
