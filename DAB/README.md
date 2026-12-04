@@ -33,6 +33,8 @@ disagree with the table above, the table is current.
   (`kicad/pcb_main.py`, `kicad/pcb_card.py`).
 * `docs/INTERLEAVING.md` - study of more phases, lighter inductors and the
   F28P650 controller that led to revision G (`tools/interleave_study.py`).
+* `docs/DEVICE_SELECTION.md` - market survey of SiC switches and the choice
+  for the next revision (`tools/device_select.py`).
 * `docs/GATE_TIMING.md` - gate-timing offsets between paralleled devices and
   between groups, their effect, and a finding that the gate network as drawn
   is too slow (`tools/gate_timing.py`).
