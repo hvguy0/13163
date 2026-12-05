@@ -25,6 +25,7 @@ from pcb_iso import iso_group
 from pcb_rules import CLASSES, POWER, ROUTER_CLEARANCE, net_class
 
 board = pcbnew.LoadBoard(PCB)
+STITCH_AREAS = [z for z in board.Zones() if z.GetIsRuleArea() and z.GetZoneName() == "stitch"]     # listed now: Zones() is unreliable after tracks are removed
 if "--import-only" not in sys.argv:
     for t in list(board.GetTracks()):
         board.Remove(t)
@@ -43,6 +44,16 @@ if "--import-only" not in sys.argv:
         groups[net_class(n, iso_group(n.strip('"')))[0]].append(n)
     groups["kicad_default"] = groups.pop("signal")
     rules = {(c[0] if c[0] != "signal" else "kicad_default"): (int(c[2] * 1000), ROUTER_CLEARANCE * 1000 + 0.1) for c in CLASSES}
+    if which == "card":
+        from pcb_rules import CARD_CLEARANCE, CARD_SIGNAL, CARD_VIA
+        rules = {k: (w if k != "kicad_default" else int(CARD_SIGNAL * 1000), CARD_CLEARANCE * 1000 + 0.1) for k, (w, c) in rules.items()}
+        d0 = re.search(r"Via\[0-\d\]_(\d+):(\d+)_um", via).group(1)
+        new = re.sub(r"_\d+:\d+_um", f"_{int(CARD_VIA[0] * 1000)}:{int(CARD_VIA[1] * 1000)}_um", via)
+        p0 = txt.index('(padstack "' + via)
+        p1 = txt.index("(attach off)", p0)
+        txt = (txt[:p0] + txt[p0:p1].replace(f" {d0})", f" {int(CARD_VIA[0] * 1000)})") + txt[p1:]).replace(via, new)
+        block = block.replace(via, new)
+        via = new
     groups = {k: v for k, v in groups.items() if v}
     out = ""
     for cls, members in groups.items():
@@ -128,7 +139,7 @@ if os.path.exists(stitch):                  # fixed tracks inside the keep-outs 
         t.SetNet(board.FindNet(net))
         t.SetLocked(True)
         board.Add(t)
-for z in [z for z in board.Zones() if z.GetIsRuleArea() and z.GetZoneName() == "stitch"]:
+for z in STITCH_AREAS:
     board.Remove(z)                         # router-only keep-outs around the fixed tracks and vias
 pcbnew.SaveBoard(PCB, board)
 # refill the planes and report in a fresh process (reloading a board in the process that built it is unreliable in pcbnew 7)

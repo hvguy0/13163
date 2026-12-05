@@ -1,7 +1,7 @@
 ** Drc report for /home/user/13163/DAB/revH/kicad/sst10kva/sst10kva_card.kicad_pcb **
-** Created on 2026-12-04 13:07:31 **
+** Created on 2026-12-05 04:34:07 **
 
-** Found 976 DRC violations **
+** Found 975 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(260.9750 mm, 79.9750 mm): Reference 'C186'
@@ -3289,88 +3289,104 @@
     Rule: board setup constraints silk; Severity: warning
     @(30.0000 mm, 100.0000 mm): Line on Edge.Cuts
     @(210.0300 mm, 102.6400 mm): Line on F.Silkscreen
-[clearance]: Clearance violation (netclass 'gate_bus' clearance 0.2000 mm; actual 0.1768 mm)
-    Rule: netclass 'gate_bus'; Severity: error
-    @(206.1299 mm, 86.9049 mm): Track [COM_PB] on L1_top_signal, length 0.0001 mm
-    @(206.9067 mm, 87.2119 mm): Track [DES_Q4B] on L1_top_signal, length 2.6227 mm
-[clearance]: Clearance violation (netclass 'gate_bus' clearance 0.2000 mm; actual 0.1769 mm)
-    Rule: netclass 'gate_bus'; Severity: error
-    @(206.1298 mm, 86.9049 mm): Track [COM_PB] on L1_top_signal, length 0.0714 mm
-    @(206.9067 mm, 87.2119 mm): Track [DES_Q4B] on L1_top_signal, length 2.6227 mm
-[clearance]: Clearance violation (netclass 'gate_bus' clearance 0.2000 mm; actual 0.1767 mm)
-    Rule: netclass 'gate_bus'; Severity: error
-    @(206.1300 mm, 86.9050 mm): Track [COM_PB] on L1_top_signal, length 0.0001 mm
-    @(206.9067 mm, 87.2119 mm): Track [DES_Q4B] on L1_top_signal, length 2.6227 mm
-[clearance]: Clearance violation (netclass 'selv_rail' clearance 0.2000 mm; actual 0.1780 mm)
+[clearance]: Clearance violation (netclass 'selv_rail' clearance 0.1500 mm; actual 0.1273 mm)
     Rule: netclass 'selv_rail'; Severity: error
-    @(138.0336 mm, 38.3194 mm): Track [FAN_NEG] on L1_top_signal, length 0.0001 mm
+    @(140.3049 mm, 37.2609 mm): Track [FAN_NEG] on L1_top_signal, length 0.1385 mm
     @(138.9075 mm, 37.5000 mm): Pad 2 [DGND] of Q22 on L1_top_signal
-[clearance]: Clearance violation (netclass 'selv_rail' clearance 0.2000 mm; actual 0.1781 mm)
+[clearance]: Clearance violation (netclass 'selv_rail' clearance 0.1500 mm; actual 0.1494 mm)
     Rule: netclass 'selv_rail'; Severity: error
-    @(138.1179 mm, 38.4037 mm): Track [FAN_NEG] on L1_top_signal, length 0.1192 mm
-    @(138.9075 mm, 37.5000 mm): Pad 2 [DGND] of Q22 on L1_top_signal
+    @(115.1467 mm, 46.4933 mm): Track [FAN_PWM] on L1_top_signal, length 0.1129 mm
+    @(115.5800 mm, 45.4050 mm): Pad 1 [+3V3] of R137 on L1_top_signal
+[clearance]: Clearance violation (netclass 'selv_rail' clearance 0.1500 mm; actual 0.1335 mm)
+    Rule: netclass 'selv_rail'; Severity: error
+    @(115.2265 mm, 46.4135 mm): Track [FAN_PWM] on L1_top_signal, length 0.1503 mm
+    @(115.5800 mm, 45.4050 mm): Pad 1 [+3V3] of R137 on L1_top_signal
+[clearance]: Clearance violation (netclass 'selv_rail' clearance 0.1500 mm; actual 0.1335 mm)
+    Rule: netclass 'selv_rail'; Severity: error
+    @(115.3768 mm, 46.4135 mm): Track [FAN_PWM] on L1_top_signal, length 0.0017 mm
+    @(115.5800 mm, 45.4050 mm): Pad 1 [+3V3] of R137 on L1_top_signal
 
-** Found 238 unconnected pads **
+** Found 193 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(40.5059 mm, 51.6495 mm): Track [+12V] on L2_ground, length 5.7492 mm
-    @(36.5800 mm, 59.4050 mm): Pad 1 [+12V] of R222 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(227.3300 mm, 49.9050 mm): Pad 1 [+12V] of R219 on L1_top_signal
     @(224.5875 mm, 37.2500 mm): Pad 3 [+12V] of U35 on L1_top_signal
+    @(221.1948 mm, 48.8351 mm): Track [+12V] on L4_bottom_signal, length 4.1741 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(182.9050 mm, 64.9500 mm): Track [+12V] on L3_power, length 1.4519 mm
-    @(215.6310 mm, 64.9500 mm): Track [+12V] on L3_power, length 0.7260 mm
+    @(171.4079 mm, 61.6879 mm): Track [+1V2] on L3_power, length 2.0563 mm
+    @(122.6300 mm, 59.6550 mm): Pad 1 [+1V2] of C124 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(194.6750 mm, 60.6250 mm): Pad L35 [+1V2] of U17 on L1_top_signal
-    @(202.1300 mm, 62.9050 mm): Pad 1 [+1V2] of C125 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(169.2762 mm, 61.6012 mm): Track [+1V2] on L1_top_signal, length 2.4378 mm
-    @(194.6750 mm, 60.6250 mm): Pad L35 [+1V2] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(194.6750 mm, 60.6250 mm): Pad L35 [+1V2] of U17 on L1_top_signal
-    @(202.8800 mm, 32.4050 mm): Pad 1 [+1V2] of C123 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(118.7741 mm, 49.7109 mm): Track [+3V3] on L1_top_signal, length 0.4326 mm
-    @(122.5800 mm, 47.6550 mm): Pad 1 [+3V3] of R141 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(122.5800 mm, 47.6550 mm): Pad 1 [+3V3] of R141 on L1_top_signal
+    @(122.5800 mm, 47.8984 mm): Track [+3V3] on L1_top_signal, length 0.9399 mm
     @(126.0800 mm, 49.9050 mm): Pad 1 [+3V3] of R160 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(165.3600 mm, 66.6500 mm): Pad 15 [+3V3] of U4 on L1_top_signal
-    @(162.5858 mm, 63.1000 mm): Via [+3V3] on L1_top_signal - L4_bottom_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(129.3600 mm, 66.6500 mm): Pad 15 [+3V3] of U7 on L1_top_signal
-    @(129.5800 mm, 61.1550 mm): Track [+3V3] on L1_top_signal, length 1.0717 mm
+    @(129.5800 mm, 62.1039 mm): Via [+3V3] on L1_top_signal - L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(30.5000 mm, 68.3000 mm): Zone [+3V3] on L3_power
-    @(30.5000 mm, 68.3000 mm): Zone [+3V3] on L3_power
+    @(119.0800 mm, 49.4050 mm): Track [+3V3] on L1_top_signal, length 0.9355 mm
+    @(122.5800 mm, 53.6550 mm): Pad 1 [+3V3] of R138 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(97.3600 mm, 66.6500 mm): Track [+3V3] on L1_top_signal, length 0.1928 mm
-    @(103.6000 mm, 66.6500 mm): Track [+3V3] on L4_bottom_signal, length 1.5341 mm
+    @(165.7975 mm, 65.1367 mm): Track [+3V3] on L1_top_signal, length 0.6187 mm
+    @(161.1000 mm, 63.1000 mm): Track [+3V3] on L1_top_signal, length 0.7530 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(197.3600 mm, 66.6500 mm): Track [+3V3] on L1_top_signal, length 1.5655 mm
+    @(192.8500 mm, 63.1000 mm): Pad 8 [+3V3] of U25 on L1_top_signal
+    @(197.8167 mm, 65.1116 mm): Via [+3V3] on L1_top_signal - L4_bottom_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
     @(203.6000 mm, 66.6500 mm): Pad 15 [+3V3] of U10 on L4_bottom_signal
+    @(197.8167 mm, 66.1933 mm): Track [+3V3] on L1_top_signal, length 1.0817 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(129.3600 mm, 66.6500 mm): Pad 15 [+3V3] of U7 on L1_top_signal
-    @(135.6000 mm, 66.6500 mm): Track [+3V3] on L4_bottom_signal, length 1.6201 mm
+    @(97.3600 mm, 66.6500 mm): Pad 15 [+3V3] of U2 on L1_top_signal
+    @(103.6000 mm, 66.6500 mm): Track [+3V3] on L4_bottom_signal, length 1.5284 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(161.1000 mm, 63.1000 mm): Pad 8 [+3V3] of U26 on L1_top_signal
-    @(153.5325 mm, 64.0500 mm): Track [+3V3] on L1_top_signal, length 0.8108 mm
+    @(289.3600 mm, 65.1592 mm): Track [+3V3] on L1_top_signal, length 1.4908 mm
+    @(295.6000 mm, 66.6500 mm): Track [+3V3] on L4_bottom_signal, length 1.5305 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(129.5800 mm, 43.5347 mm): Track [+3V3] on L1_top_signal, length 0.6720 mm
+    @(126.0800 mm, 49.9050 mm): Pad 1 [+3V3] of R160 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(122.5800 mm, 61.6550 mm): Pad 1 [+3V3] of R139 on L1_top_signal
+    @(129.5800 mm, 62.1039 mm): Via [+3V3] on L1_top_signal - L4_bottom_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(138.2250 mm, 52.2250 mm): PTH pad 1 [+3V3] of J10
+    @(129.5800 mm, 53.1550 mm): Track [+3V3] on L1_top_signal, length 0.8145 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(221.9750 mm, 56.0550 mm): PTH pad 5 [+3V3] of J9
+    @(218.5050 mm, 46.7400 mm): Track [+3V3] on L1_top_signal, length 0.7768 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(209.2050 mm, 32.7400 mm): Track [+3V3] on L1_top_signal, length 1.0621 mm
+    @(218.5050 mm, 45.9632 mm): Via [+3V3] on L1_top_signal - L4_bottom_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(103.6000 mm, 66.6500 mm): Track [+3V3] on L4_bottom_signal, length 1.5284 mm
+    @(115.5800 mm, 53.4050 mm): Track [+3V3] on L1_top_signal, length 0.9066 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(153.5325 mm, 64.0500 mm): Pad 3 [+3V3] of U18 on L1_top_signal
+    @(136.2282 mm, 65.2746 mm): Via [+3V3] on L1_top_signal - L4_bottom_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(30.5000 mm, 68.3000 mm): Zone [+3V3] on L3_power
+    @(30.5000 mm, 68.3000 mm): Zone [+3V3] on L3_power
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(135.0800 mm, 37.4050 mm): Pad 1 [+3V3A] of R215 on L1_top_signal
+    @(138.9075 mm, 31.6000 mm): Pad 1 [+3V3A] of U19 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(119.0800 mm, 51.4050 mm): Track [+3V3A] on L1_top_signal, length 0.4520 mm
+    @(135.0800 mm, 37.4050 mm): Pad 1 [+3V3A] of R215 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(193.6750 mm, 60.6250 mm): Pad L34 [+3V3A] of U17 on L1_top_signal
@@ -3378,11 +3394,7 @@
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(193.6750 mm, 60.6250 mm): Pad L34 [+3V3A] of U17 on L1_top_signal
-    @(138.9075 mm, 31.6000 mm): Track [+3V3A] on L1_top_signal, length 1.2429 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(119.8013 mm, 52.1263 mm): Track [+3V3A] on L1_top_signal, length 1.0201 mm
-    @(52.6375 mm, 50.0359 mm): Track [+3V3A] on L2_ground, length 44.5197 mm
+    @(138.9075 mm, 31.6000 mm): Pad 1 [+3V3A] of U19 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(229.4875 mm, 42.8250 mm): Pad 32 [+3V3_ETH] of U22 on L1_top_signal
@@ -3393,300 +3405,344 @@
     @(235.9875 mm, 58.8250 mm): Pad 32 [+3V3_ETH] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(126.0800 mm, 55.9050 mm): Track [+3V3_ETH] on L1_top_signal, length 2.0000 mm
-    @(129.5800 mm, 63.1550 mm): Pad 1 [+3V3_ETH] of R152 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(229.0750 mm, 55.4125 mm): Pad 48 [+3V3_ETH] of U23 on L1_top_signal
     @(235.9875 mm, 58.8250 mm): Pad 32 [+3V3_ETH] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
+    @(222.5226 mm, 39.4125 mm): Track [+3V3_ETH] on L1_top_signal, length 0.0524 mm
     @(229.4875 mm, 42.8250 mm): Pad 32 [+3V3_ETH] of U22 on L1_top_signal
-    @(222.5750 mm, 39.4125 mm): Pad 48 [+3V3_ETH] of U22 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(229.0750 mm, 55.4125 mm): Pad 48 [+3V3_ETH] of U23 on L1_top_signal
     @(227.0750 mm, 47.7375 mm): Pad 22 [+3V3_ETH] of U22 on L1_top_signal
+    @(229.0750 mm, 55.4125 mm): Pad 48 [+3V3_ETH] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(125.9418 mm, 45.3143 mm): Track [+3V3_ETH] on L2_ground, length 4.3367 mm
-    @(150.5650 mm, 42.7050 mm): Track [+3V3_ETH] on L2_ground, length 1.8102 mm
+    @(218.5050 mm, 44.1700 mm): Pad 11 [CAN_GND] of U21 on L1_top_signal
+    @(218.5050 mm, 39.0900 mm): Pad 15 [CAN_GND] of U21 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(168.7850 mm, 42.6850 mm): Track [+3V3_ETH] on L2_ground, length 1.8102 mm
-    @(222.5750 mm, 39.4125 mm): Pad 48 [+3V3_ETH] of U22 on L1_top_signal
+    @(170.7000 mm, 32.0750 mm): Track [CAN_GND] on L1_top_signal, length 2.5566 mm
+    @(218.5050 mm, 36.5500 mm): Track [CAN_GND] on L1_top_signal, length 1.2700 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(110.3800 mm, 83.9050 mm): Pad 1 [AIN_Q2A] of C17 on L1_top_signal
-    @(104.8700 mm, 75.9500 mm): Pad 1 [AIN_Q2A] of U3 on L4_bottom_signal
+    @(198.6750 mm, 60.6250 mm): Pad L39 [CAN_RXD] of U17 on L1_top_signal
+    @(209.2050 mm, 37.8200 mm): Pad 5 [CAN_RXD] of U21 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(96.0000 mm, 96.0000 mm): PTH pad 11 [AIN_Q2A] of J39
-    @(110.3800 mm, 83.9050 mm): Pad 1 [AIN_Q2A] of C17 on L1_top_signal
+    @(159.4425 mm, 32.3750 mm): Track [CAN_TERM] on L1_top_signal, length 0.6222 mm
+    @(187.0175 mm, 32.3750 mm): Pad 2 [CAN_TERM] of R148 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(142.3800 mm, 83.9050 mm): Pad 1 [AIN_Q2B] of C47 on L1_top_signal
-    @(136.8700 mm, 75.9500 mm): Pad 1 [AIN_Q2B] of U8 on L4_bottom_signal
+    @(262.4300 mm, 84.1550 mm): Pad 2 [COM_D] of C93 on L1_top_signal
+    @(259.3803 mm, 81.9447 mm): Track [COM_D] on L1_top_signal, length 0.1693 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(128.0000 mm, 96.0000 mm): PTH pad 11 [AIN_Q2B] of J41
-    @(142.3800 mm, 83.9050 mm): Pad 1 [AIN_Q2B] of C47 on L1_top_signal
+    @(295.4300 mm, 89.6550 mm): Pad 2 [COM_E] of C100 on L1_top_signal
+    @(294.2772 mm, 92.2892 mm): Track [COM_E] on L1_top_signal, length 0.9656 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(36.6300 mm, 57.4050 mm): Pad 1 [BOOT_B] of C195 on L1_top_signal
-    @(38.6125 mm, 53.6000 mm): Pad 6 [BOOT_B] of U36 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(126.2300 mm, 33.1550 mm): Pad 2 [CAN_EN] of R144 on L1_top_signal
-    @(209.2050 mm, 41.6300 mm): Pad 8 [CAN_EN] of U21 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(229.2625 mm, 81.0875 mm): Track [COM_C] on L1_top_signal, length 1.0430 mm
-    @(233.4300 mm, 84.1550 mm): Track [COM_C] on L1_top_signal, length 1.2188 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(266.1405 mm, 81.6250 mm): Via [COM_D] on L1_top_signal - L4_bottom_signal
-    @(264.5000 mm, 79.0750 mm): Pad 1 [COM_D] of C97 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(260.8800 mm, 79.4050 mm): Track [COM_D] on L1_top_signal, length 0.3536 mm
-    @(264.5000 mm, 79.0750 mm): Pad 1 [COM_D] of C97 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(262.7034 mm, 84.4284 mm): Track [COM_D] on L1_top_signal, length 0.3866 mm
-    @(266.3493 mm, 84.1005 mm): Track [COM_D] on L1_top_signal, length 0.6262 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(267.2500 mm, 81.6250 mm): Track [COM_D] on L1_top_signal, length 0.2828 mm
-    @(276.9050 mm, 77.6500 mm): PTH pad 6 [COM_D] of PS7
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(297.3800 mm, 92.0219 mm): Track [COM_E] on L1_top_signal, length 1.1169 mm
+    @(297.3800 mm, 90.9050 mm): Track [COM_E] on L1_top_signal, length 0.9496 mm
     @(298.1300 mm, 88.9050 mm): Pad 1 [COM_E] of C87 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(295.4300 mm, 89.0507 mm): Track [COM_E] on L1_top_signal, length 0.6043 mm
-    @(297.3800 mm, 92.0219 mm): Track [COM_E] on L1_top_signal, length 1.1169 mm
+    @(291.1800 mm, 87.1550 mm): Track [COM_E] on L1_top_signal, length 1.9000 mm
+    @(293.7500 mm, 84.5750 mm): Pad 1 [COM_E] of C90 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(293.7500 mm, 84.5750 mm): Pad 1 [COM_E] of C90 on L1_top_signal
-    @(291.1800 mm, 87.1550 mm): Track [COM_E] on L1_top_signal, length 1.9000 mm
+    @(295.4300 mm, 89.6550 mm): Pad 2 [COM_E] of C100 on L1_top_signal
+    @(293.0800 mm, 87.1550 mm): Track [COM_E] on L1_top_signal, length 0.2404 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(294.3300 mm, 75.9500 mm): Pad 3 [COM_E] of U16 on L4_bottom_signal
-    @(290.6300 mm, 75.9500 mm): Pad 3 [COM_E] of U14 on L1_top_signal
+    @(290.6300 mm, 77.9024 mm): Track [COM_E] on L1_top_signal, length 1.9524 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(290.6300 mm, 75.9500 mm): Pad 3 [COM_E] of U14 on L1_top_signal
-    @(292.4500 mm, 79.5750 mm): Pad 2 [COM_E] of C88 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(296.5691 mm, 92.8328 mm): Track [COM_E] on L1_top_signal, length 1.7483 mm
+    @(297.3800 mm, 91.8546 mm): Track [COM_E] on L1_top_signal, length 1.3834 mm
     @(295.6200 mm, 98.5400 mm): PTH pad 6 [COM_E] of J33
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(298.1300 mm, 86.9050 mm): Track [COM_E] on L1_top_signal, length 2.0000 mm
     @(303.9300 mm, 85.9050 mm): Pad 2 [COM_E] of C89 on L1_top_signal
+    @(298.1300 mm, 88.9050 mm): Track [COM_E] on L1_top_signal, length 2.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(174.1300 mm, 86.9050 mm): Pad 1 [COM_PA] of C25 on L1_top_signal
-    @(174.1300 mm, 88.9050 mm): Pad 1 [COM_PA] of C32 on L1_top_signal
+    @(168.0523 mm, 79.1773 mm): Track [COM_PA] on L1_top_signal, length 0.5624 mm
+    @(169.7500 mm, 82.3250 mm): Track [COM_PA] on L1_top_signal, length 2.0500 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(172.6800 mm, 90.9050 mm): Track [COM_PA] on L1_top_signal, length 0.7000 mm
-    @(174.1300 mm, 88.9050 mm): Pad 1 [COM_PA] of C32 on L1_top_signal
+    @(166.6300 mm, 75.9500 mm): Pad 3 [COM_PA] of U4 on L1_top_signal
+    @(167.3886 mm, 79.1773 mm): Via [COM_PA] on L1_top_signal - L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(173.4500 mm, 79.0750 mm): Track [COM_PA] on L1_top_signal, length 1.1124 mm
-    @(170.3300 mm, 75.9500 mm): Track [COM_PA] on L4_bottom_signal, length 1.6686 mm
+    @(170.3300 mm, 75.9500 mm): Pad 3 [COM_PA] of U5 on L4_bottom_signal
+    @(172.0561 mm, 79.1268 mm): Via [COM_PA] on L1_top_signal - L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(162.4000 mm, 99.5000 mm): Zone [COM_PA] on L2_ground
-    @(162.4000 mm, 99.5000 mm): Zone [COM_PA] on L2_ground
+    @(174.1300 mm, 88.9050 mm): Track [COM_PA] on L1_top_signal, length 2.0000 mm
+    @(180.7010 mm, 86.6760 mm): Track [COM_PA] on L1_top_signal, length 1.0904 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(203.4300 mm, 89.6550 mm): Track [COM_PB] on L1_top_signal, length 0.4987 mm
-    @(201.8800 mm, 91.7593 mm): Track [COM_PB] on L1_top_signal, length 0.1043 mm
+    @(179.9300 mm, 83.9050 mm): Track [COM_PA] on L1_top_signal, length 1.0581 mm
+    @(182.9050 mm, 77.6500 mm): PTH pad 6 [COM_PA] of PS3
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(201.0800 mm, 87.1550 mm): Track [COM_PB] on L1_top_signal, length 0.2404 mm
-    @(201.7500 mm, 84.5750 mm): Track [COM_PB] on L1_top_signal, length 1.0799 mm
+    @(169.7520 mm, 91.5270 mm): Track [COM_PA] on L1_top_signal, length 0.1810 mm
+    @(169.0800 mm, 98.5400 mm): PTH pad 8 [COM_PA] of J35
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
+    @(201.7500 mm, 82.3250 mm): Track [COM_PB] on L1_top_signal, length 2.2500 mm
+    @(199.1800 mm, 87.1550 mm): Track [COM_PB] on L1_top_signal, length 1.9000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(202.3300 mm, 75.9500 mm): Pad 3 [COM_PB] of U10 on L4_bottom_signal
     @(198.6300 mm, 75.9500 mm): Pad 3 [COM_PB] of U9 on L1_top_signal
-    @(199.4214 mm, 78.5464 mm): Via [COM_PB] on L1_top_signal - L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(203.4300 mm, 89.6550 mm): Track [COM_PB] on L1_top_signal, length 0.4987 mm
-    @(200.6259 mm, 88.9058 mm): Via [COM_PB] on L1_top_signal - L4_bottom_signal
+    @(200.4500 mm, 82.3250 mm): Track [COM_PB] on L1_top_signal, length 2.7500 mm
+    @(198.6300 mm, 75.9500 mm): Pad 3 [COM_PB] of U9 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(194.4000 mm, 99.5000 mm): Zone [COM_PB] on L2_ground
-    @(194.4000 mm, 99.5000 mm): Zone [COM_PB] on L2_ground
+    @(211.9371 mm, 85.9121 mm): Track [COM_PB] on L1_top_signal, length 0.0100 mm
+    @(206.1300 mm, 88.9050 mm): Track [COM_PB] on L1_top_signal, length 2.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(101.7500 mm, 84.5750 mm): Pad 1 [COM_SA] of C21 on L1_top_signal
-    @(102.0000 mm, 82.3250 mm): Track [COM_SA] on L1_top_signal, length 0.7071 mm
+    @(200.7272 mm, 90.7904 mm): Track [COM_PB] on L1_top_signal, length 1.2227 mm
+    @(201.0800 mm, 98.5400 mm): PTH pad 8 [COM_PB] of J37
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(104.1300 mm, 89.6550 mm): Track [COM_SA] on L1_top_signal, length 1.7678 mm
-    @(105.1050 mm, 93.1784 mm): Track [COM_SA] on L1_top_signal, length 1.9386 mm
+    @(111.9300 mm, 83.9050 mm): Pad 2 [COM_SA] of C17 on L1_top_signal
+    @(111.9300 mm, 85.9050 mm): Track [COM_SA] on L1_top_signal, length 1.1184 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(102.3300 mm, 75.9500 mm): Pad 3 [COM_SA] of U3 on L4_bottom_signal
-    @(98.6300 mm, 77.7550 mm): Track [COM_SA] on L1_top_signal, length 1.8050 mm
+    @(105.4500 mm, 79.0750 mm): Track [COM_SA] on L1_top_signal, length 2.1564 mm
+    @(102.5990 mm, 77.5893 mm): Track [COM_SA] on L4_bottom_signal, length 1.3703 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(105.4500 mm, 79.0750 mm): Pad 2 [COM_SA] of C12 on L1_top_signal
-    @(102.5000 mm, 81.8250 mm): Track [COM_SA] on L1_top_signal, length 2.8991 mm
+    @(98.6300 mm, 75.9500 mm): Pad 3 [COM_SA] of U2 on L1_top_signal
+    @(99.3808 mm, 79.4192 mm): Via [COM_SA] on L1_top_signal - L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(103.6200 mm, 98.5400 mm): PTH pad 6 [COM_SA] of J39
-    @(103.1664 mm, 93.1784 mm): Track [COM_SA] on L1_top_signal, length 1.8192 mm
+    @(106.1549 mm, 88.8801 mm): Track [COM_SA] on L1_top_signal, length 1.9502 mm
+    @(111.9300 mm, 85.9050 mm): Track [COM_SA] on L1_top_signal, length 1.1184 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(106.1300 mm, 86.9050 mm): Track [COM_SA] on L1_top_signal, length 0.0796 mm
-    @(112.7044 mm, 86.6794 mm): Track [COM_SA] on L1_top_signal, length 1.0952 mm
+    @(94.4000 mm, 99.5000 mm): Zone [COM_SA] on L2_ground
+    @(94.4000 mm, 99.5000 mm): Zone [COM_SA] on L2_ground
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(138.1300 mm, 86.9050 mm): Pad 1 [COM_SB] of C41 on L1_top_signal
-    @(138.1300 mm, 88.9050 mm): Pad 1 [COM_SB] of C48 on L1_top_signal
+    @(134.2772 mm, 92.2892 mm): Track [COM_SB] on L1_top_signal, length 0.9656 mm
+    @(135.4300 mm, 89.4151 mm): Track [COM_SB] on L1_top_signal, length 0.2399 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(138.1300 mm, 88.9050 mm): Pad 1 [COM_SB] of C48 on L1_top_signal
-    @(136.6800 mm, 90.9050 mm): Track [COM_SB] on L1_top_signal, length 0.7000 mm
+    @(137.3800 mm, 91.8704 mm): Track [COM_SB] on L1_top_signal, length 0.9654 mm
+    @(138.1300 mm, 88.9050 mm): Track [COM_SB] on L1_top_signal, length 2.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(133.8800 mm, 91.6550 mm): Pad 1 [COM_SB] of C45 on L1_top_signal
-    @(135.4300 mm, 89.6550 mm): Pad 2 [COM_SB] of C40 on L1_top_signal
+    @(135.9285 mm, 80.1068 mm): Track [COM_SB] on L1_top_signal, length 1.4592 mm
+    @(132.9963 mm, 81.8250 mm): Track [COM_SB] on L1_top_signal, length 1.5037 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(135.4300 mm, 89.6550 mm): Pad 2 [COM_SB] of C40 on L1_top_signal
-    @(134.1619 mm, 86.4131 mm): Track [COM_SB] on L1_top_signal, length 1.2896 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(137.4500 mm, 79.0750 mm): Pad 2 [COM_SB] of C42 on L1_top_signal
-    @(134.3300 mm, 77.6186 mm): Via [COM_SB] on L1_top_signal - L4_bottom_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(134.3300 mm, 75.9500 mm): Track [COM_SB] on L4_bottom_signal, length 1.6686 mm
+    @(134.3300 mm, 75.9500 mm): Pad 3 [COM_SB] of U8 on L4_bottom_signal
     @(130.6300 mm, 75.9500 mm): Pad 3 [COM_SB] of U7 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(133.8800 mm, 91.6550 mm): Pad 1 [COM_SB] of C45 on L1_top_signal
-    @(133.0800 mm, 98.5400 mm): PTH pad 8 [COM_SB] of J41
+    @(130.6300 mm, 75.9500 mm): Pad 3 [COM_SB] of U7 on L1_top_signal
+    @(132.4500 mm, 81.8250 mm): Track [COM_SB] on L1_top_signal, length 2.2500 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(124.2300 mm, 53.5198 mm): Track [CROWBAR_A_OK] on L1_top_signal, length 1.1930 mm
-    @(206.3750 mm, 53.4250 mm): Pad L50 [CROWBAR_A_OK] of U17 on L1_top_signal
+    @(137.3800 mm, 91.8704 mm): Track [COM_SB] on L1_top_signal, length 1.3610 mm
+    @(135.6200 mm, 98.5400 mm): PTH pad 6 [COM_SB] of J41
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(130.2827 mm, 62.6717 mm): Track [CROWBAR_B_OK] on L1_top_signal, length 1.0088 mm
+    @(138.1300 mm, 88.9050 mm): Track [COM_SB] on L1_top_signal, length 2.0000 mm
+    @(144.7010 mm, 86.6760 mm): Track [COM_SB] on L1_top_signal, length 1.0904 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(52.7800 mm, 98.5400 mm): PTH pad 12 [CROWBAR_A_OK] of J43
+    @(124.5853 mm, 54.5558 mm): Track [CROWBAR_A_OK] on L3_power, length 1.1906 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(124.2300 mm, 61.6550 mm): Pad 2 [CROWBAR_B_OK] of R139 on L1_top_signal
+    @(50.2400 mm, 96.0000 mm): PTH pad 13 [CROWBAR_B_OK] of J43
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
     @(206.3750 mm, 52.4250 mm): Pad L51 [CROWBAR_B_OK] of U17 on L1_top_signal
+    @(124.2300 mm, 61.6550 mm): Pad 2 [CROWBAR_B_OK] of R139 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(231.3334 mm, 81.0016 mm): Track [DES_QA] on L1_top_signal, length 2.2579 mm
-    @(229.3600 mm, 75.9500 mm): Pad 2 [DES_QA] of U13 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(229.4875 mm, 41.3250 mm): Pad 35 [DGND] of U22 on L1_top_signal
-    @(229.4875 mm, 40.8250 mm): Pad 36 [DGND] of U22 on L1_top_signal
+    @(106.6925 mm, 84.3750 mm): Track [DES_Q1A] on L1_top_signal, length 1.3965 mm
+    @(97.3600 mm, 75.9500 mm): Pad 2 [DES_Q1A] of U2 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(235.9875 mm, 57.3250 mm): Pad 35 [DGND] of U23 on L1_top_signal
     @(235.9875 mm, 56.8250 mm): Pad 36 [DGND] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(218.5050 mm, 58.1700 mm): Pad 15 [DGND] of U20 on L1_top_signal
-    @(220.0130 mm, 57.4020 mm): Track [DGND] on L1_top_signal, length 1.0060 mm
+    @(229.4875 mm, 41.3250 mm): Pad 35 [DGND] of U22 on L1_top_signal
+    @(229.4875 mm, 40.8250 mm): Pad 36 [DGND] of U22 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(187.9000 mm, 66.9100 mm): Pad 4 [DGND] of U25 on L1_top_signal
-    @(187.9000 mm, 65.6400 mm): Track [DGND] on L1_top_signal, length 0.1899 mm
+    @(218.5050 mm, 55.6300 mm): Pad 17 [DGND] of U20 on L1_top_signal
+    @(218.9489 mm, 54.8039 mm): Track [DGND] on L1_top_signal, length 0.9632 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(133.9754 mm, 35.2004 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
-    @(133.2300 mm, 36.4050 mm): Pad 2 [DGND] of R171 on L1_top_signal
+    @(151.5428 mm, 35.4772 mm): Track [DGND] on L1_top_signal, length 1.2818 mm
+    @(149.9628 mm, 34.5473 mm): Track [DGND] on L1_top_signal, length 1.2399 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
     @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(223.5750 mm, 47.7375 mm): Pad 15 [DGND] of U22 on L1_top_signal
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(122.0314 mm, 34.3965 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(122.7300 mm, 35.6550 mm): Track [DGND] on L1_top_signal, length 1.0416 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
     @(225.5750 mm, 47.7375 mm): Pad 19 [DGND] of U22 on L1_top_signal
+    @(223.5750 mm, 47.7375 mm): Pad 15 [DGND] of U22 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(230.0750 mm, 63.7375 mm): Pad 15 [DGND] of U23 on L1_top_signal
     @(232.0750 mm, 63.7375 mm): Pad 19 [DGND] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(169.8491 mm, 65.1683 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
-    @(168.9500 mm, 63.3250 mm): Track [DGND] on L1_top_signal, length 1.0874 mm
+    @(169.7175 mm, 65.2070 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(168.9387 mm, 63.3363 mm): Track [DGND] on L1_top_signal, length 1.0051 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(222.4800 mm, 35.4239 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
-    @(224.5875 mm, 34.4741 mm): Track [DGND] on L1_top_signal, length 0.8759 mm
+    @(127.2336 mm, 66.8988 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(125.4300 mm, 65.9050 mm): Pad 2 [DGND] of C137 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(166.4255 mm, 66.5555 mm): Track [DGND] on L4_bottom_signal, length 1.4410 mm
-    @(167.8626 mm, 63.3250 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(122.7300 mm, 39.6550 mm): Track [DGND] on L1_top_signal, length 1.0676 mm
-    @(124.7300 mm, 41.6550 mm): Track [DGND] on L1_top_signal, length 0.7441 mm
+    @(43.7577 mm, 62.6327 mm): Track [DGND] on L1_top_signal, length 0.9791 mm
+    @(43.5931 mm, 65.2181 mm): Track [DGND] on L1_top_signal, length 1.2118 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(123.4050 mm, 64.5323 mm): Track [DGND] on L1_top_signal, length 1.0960 mm
-    @(125.4300 mm, 65.9050 mm): Track [DGND] on L1_top_signal, length 1.2424 mm
+    @(125.5416 mm, 41.1264 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(126.2300 mm, 39.1550 mm): Pad 2 [DGND] of R131 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(163.9800 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 0.3999 mm
-    @(166.5200 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 0.1336 mm
+    @(125.0524 mm, 63.6550 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(125.4300 mm, 65.9050 mm): Pad 2 [DGND] of C137 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(209.2050 mm, 39.0900 mm): Pad 6 [DGND] of U21 on L1_top_signal
-    @(209.2896 mm, 36.6346 mm): Track [DGND] on L1_top_signal, length 1.4863 mm
+    @(167.9336 mm, 63.3363 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(166.5200 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 1.4870 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(202.4400 mm, 65.1205 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
-    @(203.6800 mm, 62.9050 mm): Pad 2 [DGND] of C125 on L1_top_signal
+    @(46.6800 mm, 60.1550 mm): Track [DGND] on L1_top_signal, length 1.0211 mm
+    @(47.9300 mm, 62.1550 mm): Track [DGND] on L1_top_signal, length 0.9765 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(136.9800 mm, 66.6500 mm): Track [DGND] on L1_top_signal, length 0.2403 mm
-    @(134.4400 mm, 66.6500 mm): Pad 11 [DGND] of U7 on L1_top_signal
+    @(137.5115 mm, 67.1815 mm): Track [DGND] on L1_top_signal, length 0.7517 mm
+    @(134.4400 mm, 66.6500 mm): Track [DGND] on L1_top_signal, length 0.6625 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(198.5200 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 1.5586 mm
-    @(195.9800 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 0.0344 mm
+    @(163.9800 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 0.8044 mm
+    @(166.5200 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 1.4870 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(104.9800 mm, 66.6500 mm): Track [DGND] on L1_top_signal, length 0.2629 mm
-    @(102.4400 mm, 66.6500 mm): Track [DGND] on L1_top_signal, length 1.5376 mm
+    @(98.5200 mm, 66.6500 mm): Pad 11 [DGND] of U3 on L4_bottom_signal
+    @(95.9800 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 0.5883 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(222.4800 mm, 36.4050 mm): Track [DGND] on L1_top_signal, length 0.9811 mm
+    @(130.5200 mm, 65.6175 mm): Track [DGND] on L4_bottom_signal, length 1.0325 mm
+    @(127.9800 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 0.3519 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(198.5200 mm, 66.6500 mm): Track [DGND] on L4_bottom_signal, length 2.9833 mm
+    @(195.5624 mm, 67.0676 mm): Track [DGND] on L4_bottom_signal, length 0.5906 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(202.4400 mm, 66.6500 mm): Pad 11 [DGND] of U9 on L1_top_signal
+    @(205.0330 mm, 66.7030 mm): Track [DGND] on L1_top_signal, length 0.0750 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(124.7300 mm, 41.6550 mm): Track [DGND] on L1_top_signal, length 0.2830 mm
+    @(122.6816 mm, 39.6066 mm): Track [DGND] on L1_top_signal, length 0.0684 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(127.7300 mm, 47.9050 mm): Pad 2 [DGND] of R115 on L1_top_signal
+    @(124.8549 mm, 48.9211 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
     @(223.0750 mm, 39.4125 mm): Pad 47 [DGND] of U22 on L1_top_signal
+    @(222.4800 mm, 36.4050 mm): Track [DGND] on L1_top_signal, length 0.8785 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(230.4500 mm, 52.3250 mm): Track [DGND] on L1_top_signal, length 0.2212 mm
     @(229.5750 mm, 55.4125 mm): Pad 47 [DGND] of U23 on L1_top_signal
+    @(229.4414 mm, 52.3250 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(224.5150 mm, 50.9750 mm): PTH pad 2 [DGND] of J9
+    @(136.8685 mm, 35.2665 mm): Track [DGND] on L1_top_signal, length 0.6769 mm
+    @(137.3846 mm, 32.1096 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
     @(223.5750 mm, 47.7375 mm): Pad 15 [DGND] of U22 on L1_top_signal
+    @(224.5150 mm, 50.9750 mm): PTH pad 2 [DGND] of J9
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(131.2300 mm, 51.1550 mm): Track [DGND] on L1_top_signal, length 0.5119 mm
+    @(131.8743 mm, 54.5107 mm): Track [DGND] on L1_top_signal, length 0.0559 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(122.6800 mm, 37.6550 mm): Track [DGND] on L1_top_signal, length 0.9540 mm
+    @(119.2300 mm, 37.4050 mm): Track [DGND] on L1_top_signal, length 0.1796 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(204.5457 mm, 62.9050 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(205.0330 mm, 66.7030 mm): Track [DGND] on L1_top_signal, length 0.0750 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(129.6800 mm, 36.4050 mm): Track [DGND] on L1_top_signal, length 0.3079 mm
+    @(126.2300 mm, 39.1550 mm): Track [DGND] on L1_top_signal, length 0.8933 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(121.4178 mm, 46.7172 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(124.2300 mm, 49.5460 mm): Track [DGND] on L1_top_signal, length 0.8837 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(117.8902 mm, 50.2283 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(120.7300 mm, 47.4050 mm): Track [DGND] on L1_top_signal, length 0.9727 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(127.7300 mm, 47.9050 mm): Pad 2 [DGND] of R115 on L1_top_signal
+    @(131.1800 mm, 45.1550 mm): Track [DGND] on L1_top_signal, length 1.0274 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(235.9875 mm, 56.8250 mm): Pad 36 [DGND] of U23 on L1_top_signal
-    @(233.9300 mm, 53.8979 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(233.8115 mm, 52.7865 mm): Track [DGND] on L1_top_signal, length 0.1676 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(131.2300 mm, 56.1018 mm): Track [DGND] on L1_top_signal, length 0.9468 mm
-    @(131.3348 mm, 51.2598 mm): Track [DGND] on L1_top_signal, length 0.8791 mm
+    @(131.2300 mm, 57.1550 mm): Track [DGND] on L1_top_signal, length 0.3384 mm
+    @(127.7300 mm, 61.9050 mm): Track [DGND] on L1_top_signal, length 1.9500 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(151.4498 mm, 63.3077 mm): Track [DGND] on L1_top_signal, length 1.0326 mm
-    @(154.6864 mm, 66.4380 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(151.3666 mm, 63.3909 mm): Track [DGND] on L1_top_signal, length 0.9403 mm
+    @(156.1016 mm, 66.8616 mm): Track [DGND] on L1_top_signal, length 1.3525 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(209.2050 mm, 44.1700 mm): Pad 10 [DGND] of U21 on L1_top_signal
+    @(209.2684 mm, 39.1534 mm): Track [DGND] on L1_top_signal, length 1.3866 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
+    @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
@@ -3697,20 +3753,20 @@
     @(230.0750 mm, 63.7375 mm): Pad 15 [DGND] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(230.6692 mm, 47.3000 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(209.2050 mm, 36.5500 mm): Track [DGND] on L1_top_signal, length 1.4738 mm
+    @(205.2943 mm, 32.4076 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
     @(229.4875 mm, 41.3250 mm): Pad 35 [DGND] of U22 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(223.0750 mm, 39.4125 mm): Pad 47 [DGND] of U22 on L1_top_signal
-    @(229.4875 mm, 40.8250 mm): Pad 36 [DGND] of U22 on L1_top_signal
+    @(231.8375 mm, 47.3000 mm): Track [DGND] on L1_top_signal, length 0.1394 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
     @(30.5000 mm, 68.3000 mm): Zone [DGND] on L2_ground
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(156.1500 mm, 66.9100 mm): Track [DGND] on L1_top_signal, length 0.9916 mm
-    @(163.1593 mm, 66.9328 mm): Via [DGND] on L1_top_signal - L4_bottom_signal
+    @(195.9075 mm, 32.6829 mm): Track [DGND] on L1_top_signal, length 0.2379 mm
+    @(204.4326 mm, 32.4076 mm): Track [DGND] on L1_top_signal, length 0.0037 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(30.5000 mm, 99.5000 mm): Zone [DGND] on L2_ground
@@ -3721,148 +3777,88 @@
     @(30.5000 mm, 99.5000 mm): Zone [DGND] on L2_ground
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(130.6300 mm, 66.1641 mm): Track [DRV_EN] on L1_top_signal, length 0.4859 mm
-    @(134.3300 mm, 66.6500 mm): Pad 14 [DRV_EN] of U8 on L4_bottom_signal
+    @(130.6300 mm, 66.6500 mm): Pad 14 [DRV_EN] of U7 on L1_top_signal
+    @(134.3300 mm, 65.0428 mm): Track [DRV_EN] on L4_bottom_signal, length 1.6072 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(182.3447 mm, 53.1100 mm): Track [DRV_EN] on L4_bottom_signal, length 13.6440 mm
-    @(198.6300 mm, 66.2195 mm): Track [DRV_EN] on L1_top_signal, length 2.7874 mm
+    @(134.3300 mm, 65.0428 mm): Track [DRV_EN] on L4_bottom_signal, length 1.6072 mm
+    @(166.6300 mm, 66.6500 mm): Track [DRV_EN] on L1_top_signal, length 0.9867 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(202.3300 mm, 66.1143 mm): Track [DRV_EN] on L4_bottom_signal, length 1.3200 mm
-    @(232.0621 mm, 64.8035 mm): Track [DRV_EN] on L1_top_signal, length 2.0253 mm
+    @(264.2330 mm, 63.8231 mm): Track [DRV_FLT_N] on L1_top_signal, length 3.2994 mm
+    @(232.7696 mm, 65.1334 mm): Track [DRV_FLT_N] on L2_ground, length 3.1233 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(290.5708 mm, 66.5908 mm): Track [DRV_EN] on L1_top_signal, length 1.4941 mm
-    @(260.6300 mm, 66.6500 mm): Track [DRV_EN] on L1_top_signal, length 1.1441 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(134.3300 mm, 66.6500 mm): Pad 14 [DRV_EN] of U8 on L4_bottom_signal
-    @(166.6300 mm, 66.6500 mm): Track [DRV_EN] on L1_top_signal, length 0.7320 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(199.9000 mm, 66.6500 mm): Pad 13 [DRV_FLT_N] of U9 on L1_top_signal
-    @(201.0600 mm, 66.6500 mm): Pad 13 [DRV_FLT_N] of U10 on L4_bottom_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(169.0209 mm, 65.1004 mm): Track [DRV_FLT_N] on L3_power, length 1.6191 mm
-    @(180.4750 mm, 48.9250 mm): Pad L13 [DRV_FLT_N] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(199.9000 mm, 66.6500 mm): Pad 13 [DRV_FLT_N] of U9 on L1_top_signal
-    @(180.4750 mm, 48.9250 mm): Pad L13 [DRV_FLT_N] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(231.9000 mm, 66.6500 mm): Pad 13 [DRV_FLT_N] of U13 on L1_top_signal
-    @(261.0429 mm, 64.9742 mm): Track [DRV_FLT_N] on L3_power, length 1.8229 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(201.0600 mm, 66.6500 mm): Pad 13 [DRV_FLT_N] of U10 on L4_bottom_signal
-    @(231.9000 mm, 66.6500 mm): Pad 13 [DRV_FLT_N] of U13 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(168.0302 mm, 66.4098 mm): Track [DRV_RDY] on L4_bottom_signal, length 1.8957 mm
+    @(167.7900 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U5 on L4_bottom_signal
     @(169.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U4 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(133.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U7 on L1_top_signal
-    @(131.7900 mm, 66.6500 mm): Track [DRV_RDY] on L4_bottom_signal, length 0.3732 mm
+    @(199.7900 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U10 on L4_bottom_signal
+    @(201.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U9 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(99.7900 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U3 on L4_bottom_signal
-    @(101.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U2 on L1_top_signal
+    @(180.4750 mm, 51.9250 mm): Pad L16 [DRV_RDY] of U17 on L1_top_signal
+    @(169.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U4 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(199.7900 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U10 on L4_bottom_signal
+    @(180.4750 mm, 51.9250 mm): Pad L16 [DRV_RDY] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(233.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U13 on L1_top_signal
-    @(237.2539 mm, 67.0940 mm): Track [DRV_RDY] on L2_ground, length 0.2342 mm
+    @(263.1700 mm, 66.6500 mm): Track [DRV_RDY] on L1_top_signal, length 1.0836 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(180.4750 mm, 51.9250 mm): Track [DRV_RDY] on L1_top_signal, length 2.6200 mm
-    @(199.7900 mm, 66.1883 mm): Track [DRV_RDY] on L4_bottom_signal, length 1.8279 mm
+    @(201.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U9 on L1_top_signal
+    @(233.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U13 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(131.5261 mm, 66.3861 mm): Track [DRV_RDY] on L4_bottom_signal, length 12.9465 mm
-    @(101.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U2 on L1_top_signal
+    @(133.1700 mm, 66.6500 mm): Track [DRV_RDY] on L1_top_signal, length 1.0908 mm
+    @(167.7900 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U5 on L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(167.7900 mm, 66.6500 mm): Track [DRV_RDY] on L4_bottom_signal, length 0.3397 mm
-    @(133.1700 mm, 66.6500 mm): Pad 12 [DRV_RDY] of U7 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(229.4875 mm, 44.8250 mm): Pad 28 [EC0_LINK] of U22 on L1_top_signal
-    @(195.1750 mm, 33.8920 mm): Track [EC0_LINK] on L1_top_signal, length 0.8330 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(225.0750 mm, 46.9192 mm): Track [EC0_PFB] on L1_top_signal, length 0.8183 mm
-    @(166.0000 mm, 63.3250 mm): Pad 1 [EC0_PFB] of C131 on L1_top_signal
+    @(175.6140 mm, 43.4333 mm): Track [EC0_PFB] on L2_ground, length 11.1400 mm
+    @(128.1300 mm, 36.4050 mm): Pad 1 [EC0_PFB] of C132 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(128.0800 mm, 34.4050 mm): Pad 1 [EC0_RBIAS] of R154 on L1_top_signal
     @(228.0750 mm, 47.7375 mm): Pad 24 [EC0_RBIAS] of U22 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(171.3250 mm, 41.4250 mm): PTH pad 6 [EC0_RXN] of J5
+    @(171.3250 mm, 41.4250 mm): Track [EC0_RXN] on L3_power, length 1.0878 mm
     @(127.7300 mm, 57.9050 mm): Pad 2 [EC0_RXN] of R153 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(222.5750 mm, 47.7375 mm): Pad 13 [EC0_RXN] of U22 on L1_top_signal
-    @(171.3250 mm, 41.4250 mm): PTH pad 6 [EC0_RXN] of J5
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(168.5778 mm, 42.9122 mm): Track [EC0_RXP] on L3_power, length 1.4889 mm
-    @(131.2300 mm, 63.1550 mm): Pad 2 [EC0_RXP] of R152 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(198.1750 mm, 34.7250 mm): Pad R11 [EC0_RX_D1] of U17 on L1_top_signal
-    @(224.5750 mm, 39.4125 mm): Pad 44 [EC0_RX_D1] of U22 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(197.1750 mm, 34.7250 mm): Pad R12 [EC0_RX_D2] of U17 on L1_top_signal
-    @(224.0750 mm, 39.4125 mm): Pad 45 [EC0_RX_D2] of U22 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(196.1750 mm, 34.7250 mm): Pad R13 [EC0_RX_D3] of U17 on L1_top_signal
     @(223.5750 mm, 39.4125 mm): Pad 46 [EC0_RX_D3] of U22 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(166.2450 mm, 41.4250 mm): PTH pad 2 [EC0_TXN] of J5
     @(127.7300 mm, 53.9050 mm): Pad 2 [EC0_TXN] of R151 on L1_top_signal
+    @(166.2450 mm, 41.4250 mm): Track [EC0_TXN] on L3_power, length 3.7932 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(224.0750 mm, 47.7375 mm): Pad 16 [EC0_TXN] of U22 on L1_top_signal
-    @(166.2450 mm, 41.4250 mm): PTH pad 2 [EC0_TXN] of J5
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(164.9850 mm, 43.9650 mm): Track [EC0_TXP] on L2_ground, length 2.4769 mm
     @(127.7300 mm, 51.9050 mm): Pad 2 [EC0_TXP] of R150 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(206.3750 mm, 38.4250 mm): Pad R3 [EC0_TX_D0] of U17 on L1_top_signal
-    @(221.1625 mm, 41.8250 mm): Pad 3 [EC0_TX_D0] of U22 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(206.3750 mm, 37.4250 mm): Pad R4 [EC0_TX_D1] of U17 on L1_top_signal
-    @(221.1625 mm, 42.3250 mm): Pad 4 [EC0_TX_D1] of U22 on L1_top_signal
+    @(164.9850 mm, 43.9650 mm): Track [EC0_TXP] on L2_ground, length 1.4023 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(203.1750 mm, 34.7250 mm): Pad R6 [EC0_TX_D3] of U17 on L1_top_signal
     @(221.1625 mm, 43.3250 mm): Pad 6 [EC0_TX_D3] of U22 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(206.3750 mm, 40.4250 mm): Pad R1 [EC0_TX_ENA] of U17 on L1_top_signal
-    @(221.1625 mm, 41.3250 mm): Pad 2 [EC0_TX_ENA] of U22 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(117.2300 mm, 43.4050 mm): Pad 2 [EC1_LINK] of R165 on L1_top_signal
     @(235.9875 mm, 60.8250 mm): Pad 28 [EC1_LINK] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(119.0800 mm, 47.4050 mm): Pad 1 [EC1_RBIAS] of R159 on L1_top_signal
-    @(234.5750 mm, 63.7375 mm): Pad 24 [EC1_RBIAS] of U23 on L1_top_signal
+    @(234.5750 mm, 55.4125 mm): Pad 37 [EC1_PFB] of U23 on L1_top_signal
+    @(180.2500 mm, 32.0750 mm): Pad 1 [EC1_PFB] of C136 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(229.0750 mm, 63.7375 mm): Pad 13 [EC1_RXN] of U23 on L1_top_signal
-    @(151.8250 mm, 41.4250 mm): Track [EC1_RXN] on L3_power, length 1.4876 mm
+    @(180.2500 mm, 32.0750 mm): Pad 1 [EC1_PFB] of C136 on L1_top_signal
+    @(123.8800 mm, 65.9050 mm): Pad 1 [EC1_PFB] of C137 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(119.0800 mm, 47.4050 mm): Pad 1 [EC1_RBIAS] of R159 on L1_top_signal
+    @(234.5750 mm, 63.7375 mm): Pad 24 [EC1_RBIAS] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(148.0250 mm, 43.9650 mm): PTH pad 3 [EC1_RXP] of J6
@@ -3873,132 +3869,88 @@
     @(148.0250 mm, 43.9650 mm): PTH pad 3 [EC1_RXP] of J6
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(187.1750 mm, 34.7250 mm): Pad R22 [EC1_RX_CLK] of U17 on L1_top_signal
-    @(234.0750 mm, 55.4125 mm): Pad 38 [EC1_RX_CLK] of U23 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(185.1750 mm, 34.7250 mm): Pad R24 [EC1_RX_D0] of U17 on L1_top_signal
     @(231.5750 mm, 55.4125 mm): Pad 43 [EC1_RX_D0] of U23 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(184.1750 mm, 34.7250 mm): Pad R25 [EC1_RX_D1] of U17 on L1_top_signal
-    @(231.0750 mm, 55.4125 mm): Pad 44 [EC1_RX_D1] of U23 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(183.1750 mm, 34.7250 mm): Pad R26 [EC1_RX_D2] of U17 on L1_top_signal
-    @(230.5750 mm, 55.4125 mm): Pad 45 [EC1_RX_D2] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(188.1750 mm, 34.7250 mm): Pad R21 [EC1_RX_DV] of U17 on L1_top_signal
     @(233.5750 mm, 55.4125 mm): Pad 39 [EC1_RX_DV] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(186.1750 mm, 34.7250 mm): Pad R23 [EC1_RX_ERR] of U17 on L1_top_signal
-    @(232.5750 mm, 55.4125 mm): Pad 41 [EC1_RX_ERR] of U23 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(145.4850 mm, 43.9650 mm): PTH pad 1 [EC1_TXP] of J6
-    @(127.7300 mm, 43.9050 mm): Pad 2 [EC1_TXP] of R155 on L1_top_signal
+    @(230.5750 mm, 63.7375 mm): Pad 16 [EC1_TXN] of U23 on L1_top_signal
+    @(146.7450 mm, 41.4250 mm): PTH pad 2 [EC1_TXN] of J6
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(231.0750 mm, 63.7375 mm): Pad 17 [EC1_TXP] of U23 on L1_top_signal
     @(145.4850 mm, 43.9650 mm): PTH pad 1 [EC1_TXP] of J6
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(192.1750 mm, 34.7250 mm): Pad R17 [EC1_TX_D0] of U17 on L1_top_signal
-    @(227.6625 mm, 57.8250 mm): Pad 3 [EC1_TX_D0] of U23 on L1_top_signal
+    @(193.1750 mm, 34.7250 mm): Pad R16 [EC1_TX_CLK] of U17 on L1_top_signal
+    @(227.6625 mm, 56.8250 mm): Pad 1 [EC1_TX_CLK] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(191.1750 mm, 34.7250 mm): Pad R18 [EC1_TX_D1] of U17 on L1_top_signal
     @(227.6625 mm, 58.3250 mm): Pad 4 [EC1_TX_D1] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(190.1750 mm, 34.7250 mm): Pad R19 [EC1_TX_D2] of U17 on L1_top_signal
-    @(227.6625 mm, 58.8250 mm): Pad 5 [EC1_TX_D2] of U23 on L1_top_signal
+    @(221.1625 mm, 43.8250 mm): Pad 7 [EC_PHY_PD_N] of U22 on L1_top_signal
+    @(206.3750 mm, 41.4250 mm): Pad L62 [EC_PHY_PD_N] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(194.1750 mm, 34.7250 mm): Pad R15 [EC1_TX_ENA] of U17 on L1_top_signal
-    @(227.6625 mm, 57.3250 mm): Pad 2 [EC1_TX_ENA] of U23 on L1_top_signal
+    @(227.6625 mm, 59.8250 mm): Pad 7 [EC_PHY_PD_N] of U23 on L1_top_signal
+    @(221.1625 mm, 43.8250 mm): Pad 7 [EC_PHY_PD_N] of U22 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(229.4875 mm, 43.8250 mm): Pad 30 [EC_MDIO] of U22 on L1_top_signal
-    @(235.9875 mm, 59.8250 mm): Pad 30 [EC_MDIO] of U23 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(206.3750 mm, 41.4250 mm): Track [EC_PHY_PD_N] on L1_top_signal, length 1.1945 mm
+    @(206.3750 mm, 41.4250 mm): Pad L62 [EC_PHY_PD_N] of U17 on L1_top_signal
     @(120.3300 mm, 65.6550 mm): Pad 1 [EC_PHY_PD_N] of R162 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(221.2060 mm, 57.4431 mm): Track [EC_PHY_RST_N] on L3_power, length 10.4820 mm
-    @(229.4875 mm, 44.3250 mm): Pad 29 [EC_PHY_RST_N] of U22 on L1_top_signal
+    @(228.7120 mm, 44.3250 mm): Track [EC_PHY_RST_N] on L1_top_signal, length 0.7755 mm
+    @(235.9875 mm, 60.3250 mm): Pad 29 [EC_PHY_RST_N] of U23 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(127.7300 mm, 49.9050 mm): Pad 2 [EC_SDA] of R160 on L1_top_signal
     @(156.3500 mm, 38.1600 mm): Pad 5 [EC_SDA] of U24 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(38.2300 mm, 59.4050 mm): Pad 2 [EN_B] of R222 on L1_top_signal
-    @(38.6125 mm, 54.5500 mm): Pad 5 [EN_B] of U36 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(138.9075 mm, 35.6000 mm): Pad 1 [FAN_GATE] of Q22 on L1_top_signal
+    @(137.9441 mm, 36.6843 mm): Track [FAN_GATE] on L2_ground, length 11.1939 mm
     @(131.5800 mm, 36.4050 mm): Pad 1 [FAN_GATE] of R171 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(131.5800 mm, 36.4050 mm): Pad 1 [FAN_GATE] of R171 on L1_top_signal
-    @(117.2300 mm, 47.4050 mm): Pad 2 [FAN_GATE] of R170 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(206.3750 mm, 55.4250 mm): Pad L48 [FAN_PWM] of U17 on L1_top_signal
-    @(134.2250 mm, 52.5469 mm): Track [FAN_PWM] on L2_ground, length 1.6565 mm
+    @(134.2250 mm, 52.4969 mm): Track [FAN_PWM] on L4_bottom_signal, length 1.9826 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(265.7100 mm, 75.9500 mm): Track [GOFF_QC] on L1_top_signal, length 1.2700 mm
-    @(258.0000 mm, 96.0000 mm): PTH pad 5 [GOFF_QC] of J31
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(99.9000 mm, 75.9500 mm): Pad 4 [GON_Q1A] of U2 on L1_top_signal
-    @(106.1600 mm, 96.0000 mm): PTH pad 3 [GON_Q1A] of J39
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(131.9000 mm, 75.9500 mm): Pad 4 [GON_Q1B] of U7 on L1_top_signal
-    @(138.1600 mm, 96.0000 mm): PTH pad 3 [GON_Q1B] of J41
+    @(134.2250 mm, 49.0026 mm): Track [FAN_TACH] on L2_ground, length 1.9826 mm
+    @(206.3750 mm, 54.4250 mm): Pad L49 [FAN_TACH] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(98.5400 mm, 96.0000 mm): PTH pad 9 [GON_Q2A] of J39
     @(101.0600 mm, 75.9500 mm): Pad 4 [GON_Q2A] of U3 on L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(167.9000 mm, 75.9500 mm): Pad 4 [GON_Q3A] of U4 on L1_top_signal
-    @(174.1600 mm, 96.0000 mm): PTH pad 3 [GON_Q3A] of J35
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(199.9000 mm, 75.9500 mm): Pad 4 [GON_Q3B] of U9 on L1_top_signal
-    @(206.1600 mm, 96.0000 mm): PTH pad 3 [GON_Q3B] of J37
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(198.5400 mm, 96.0000 mm): PTH pad 9 [GON_Q4B] of J37
-    @(201.0600 mm, 75.9500 mm): Pad 4 [GON_Q4B] of U10 on L4_bottom_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(231.9000 mm, 75.9500 mm): Pad 4 [GON_QA] of U13 on L1_top_signal
-    @(234.5400 mm, 96.0000 mm): PTH pad 3 [GON_QA] of J29
+    @(192.2701 mm, 66.2199 mm): Track [I2C_SCL] on L1_top_signal, length 0.8201 mm
+    @(206.3750 mm, 57.4250 mm): Pad L46 [I2C_SCL] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(161.1000 mm, 65.6400 mm): Pad 6 [I2C_SCL] of U26 on L1_top_signal
-    @(194.4286 mm, 65.6400 mm): Track [I2C_SCL] on L1_top_signal, length 1.5786 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(117.2300 mm, 53.4050 mm): Pad 2 [I2C_SCL] of R143 on L1_top_signal
-    @(161.1000 mm, 65.6400 mm): Pad 6 [I2C_SCL] of U26 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(192.8500 mm, 66.9100 mm): Pad 5 [I2C_SDA] of U25 on L1_top_signal
+    @(206.3750 mm, 58.4250 mm): Pad L45 [I2C_SDA] of U17 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(161.1000 mm, 66.9100 mm): Pad 5 [I2C_SDA] of U26 on L1_top_signal
+    @(192.8500 mm, 66.9100 mm): Pad 5 [I2C_SDA] of U25 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(131.2300 mm, 53.1550 mm): Pad 2 [I2C_SDA] of R142 on L1_top_signal
+    @(161.1000 mm, 66.9100 mm): Pad 5 [I2C_SDA] of U26 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(50.2400 mm, 98.5400 mm): PTH pad 14 [I_HV] of J43
     @(180.4750 mm, 54.9250 mm): Pad L19 [I_HV] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(47.7000 mm, 96.0000 mm): PTH pad 15 [I_LA] of J43
-    @(180.4750 mm, 52.9250 mm): Pad L17 [I_LA] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(47.7000 mm, 98.5400 mm): PTH pad 16 [I_LB] of J43
@@ -4013,10 +3965,6 @@
     @(206.3750 mm, 56.4250 mm): Pad L47 [K3_ON] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(117.5800 mm, 39.4050 mm): Pad 1 [LED_COMM] of R174 on L1_top_signal
-    @(206.3750 mm, 48.4250 mm): Pad L55 [LED_COMM] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(129.7300 mm, 32.4050 mm): Pad 2 [LED_ECERR_A] of R167 on L1_top_signal
     @(193.9825 mm, 32.4450 mm): Pad 2 [LED_ECERR_A] of D65 on L1_top_signal
 [unconnected_items]: Missing connection between items
@@ -4029,140 +3977,76 @@
     @(200.2325 mm, 62.9450 mm): Pad 2 [LED_ECL1_A] of D67 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(124.2300 mm, 57.6550 mm): Pad 2 [LED_ECRUN_A] of R166 on L1_top_signal
-    @(153.7325 mm, 32.1950 mm): Pad 2 [LED_ECRUN_A] of D64 on L1_top_signal
+    @(115.5800 mm, 51.4050 mm): Pad 1 [LED_FAULT] of R173 on L1_top_signal
+    @(206.3750 mm, 49.4250 mm): Pad L54 [LED_FAULT] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(117.2300 mm, 51.4050 mm): Pad 2 [LED_FAULT_A] of R173 on L1_top_signal
     @(197.4825 mm, 32.4450 mm): Pad 2 [LED_FAULT_A] of D69 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
+    @(129.5800 mm, 49.1550 mm): Pad 1 [LED_RUN] of R172 on L1_top_signal
+    @(206.3750 mm, 50.4250 mm): Pad L53 [LED_RUN] of U17 on L1_top_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
     @(131.2300 mm, 49.1550 mm): Pad 2 [LED_RUN_A] of R172 on L1_top_signal
     @(190.4825 mm, 32.4450 mm): Pad 2 [LED_RUN_A] of D68 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(138.2250 mm, 48.0950 mm): Track [PE] on L2_ground, length 1.4519 mm
+    @(138.2250 mm, 48.0950 mm): Track [PE] on L3_power, length 1.4019 mm
     @(42.6200 mm, 98.5400 mm): PTH pad 20 [PE] of J43
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(133.2300 mm, 38.4050 mm): Pad 2 [PWM_Q1B] of R118 on L1_top_signal
-    @(130.3902 mm, 57.9652 mm): Track [PWM_Q1B] on L1_top_signal, length 1.1458 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(131.5800 mm, 38.4050 mm): Pad 1 [PWM_Q1B_M] of R118 on L1_top_signal
-    @(180.4750 mm, 40.9250 mm): Pad L5 [PWM_Q1B_M] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(122.5800 mm, 55.6550 mm): Pad 1 [PWM_Q2A] of R113 on L1_top_signal
-    @(124.2300 mm, 43.6550 mm): Pad 2 [PWM_Q2A] of R112 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(97.2500 mm, 66.6500 mm): Pad 10 [PWM_Q2A] of U3 on L4_bottom_signal
-    @(122.5800 mm, 55.6550 mm): Pad 1 [PWM_Q2A] of R113 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(122.5800 mm, 43.6550 mm): Pad 1 [PWM_Q2A_M] of R112 on L1_top_signal
-    @(180.4750 mm, 38.9250 mm): Pad L3 [PWM_Q2A_M] of U17 on L1_top_signal
+    @(121.7684 mm, 55.7591 mm): Track [PWM_Q2A] on L2_ground, length 0.0643 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(131.5800 mm, 32.4050 mm): Pad 1 [PWM_Q3A_M] of R114 on L1_top_signal
     @(180.4750 mm, 37.9250 mm): Pad L2 [PWM_Q3A_M] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(124.2300 mm, 51.6550 mm): Pad 2 [PWM_Q3B] of R122 on L1_top_signal
-    @(126.0800 mm, 63.9050 mm): Pad 1 [PWM_Q3B] of R123 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(126.0800 mm, 63.9050 mm): Pad 1 [PWM_Q3B] of R123 on L1_top_signal
-    @(203.7100 mm, 66.6500 mm): Pad 10 [PWM_Q3B] of U9 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(122.5800 mm, 51.6550 mm): Pad 1 [PWM_Q3B_M] of R122 on L1_top_signal
     @(180.4750 mm, 41.9250 mm): Pad L6 [PWM_Q3B_M] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(121.0800 mm, 39.6550 mm): Pad 1 [PWM_Q4A] of R117 on L1_top_signal
-    @(120.7300 mm, 53.4050 mm): Pad 2 [PWM_Q4A] of R116 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(120.7300 mm, 53.4050 mm): Pad 2 [PWM_Q4A] of R116 on L1_top_signal
-    @(165.2500 mm, 66.6500 mm): Pad 10 [PWM_Q4A] of U5 on L4_bottom_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(119.0800 mm, 53.4050 mm): Pad 1 [PWM_Q4A_M] of R116 on L1_top_signal
     @(180.4750 mm, 39.9250 mm): Pad L4 [PWM_Q4A_M] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(131.2300 mm, 47.1550 mm): Pad 2 [PWM_Q4B] of R124 on L1_top_signal
-    @(129.5800 mm, 55.1550 mm): Pad 1 [PWM_Q4B] of R125 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(129.5800 mm, 55.1550 mm): Pad 1 [PWM_Q4B] of R125 on L1_top_signal
-    @(197.2500 mm, 66.6500 mm): Pad 10 [PWM_Q4B] of U10 on L4_bottom_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(235.7100 mm, 66.1609 mm): Track [PWM_QA] on L1_top_signal, length 1.2574 mm
-    @(119.7301 mm, 58.4051 mm): Track [PWM_QA] on L1_top_signal, length 1.4141 mm
+    @(119.7234 mm, 58.3984 mm): Track [PWM_QA] on L1_top_signal, length 1.4235 mm
+    @(235.7100 mm, 66.6500 mm): Track [PWM_QA] on L1_top_signal, length 0.4315 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(119.0800 mm, 59.4050 mm): Pad 1 [PWM_QA_M] of R126 on L1_top_signal
     @(180.4750 mm, 44.9250 mm): Pad L9 [PWM_QA_M] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(234.4400 mm, 66.6500 mm): Pad 11 [PWM_QB] of U13 on L1_top_signal
-    @(295.7100 mm, 66.6500 mm): Pad 10 [PWM_QB] of U14 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(126.2300 mm, 37.1550 mm): Pad 2 [PWM_QB] of R128 on L1_top_signal
-    @(234.4400 mm, 66.6500 mm): Pad 11 [PWM_QB] of U13 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(124.5800 mm, 37.1550 mm): Pad 1 [PWM_QB_M] of R128 on L1_top_signal
     @(180.4750 mm, 45.9250 mm): Pad L10 [PWM_QB_M] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(124.2300 mm, 45.6550 mm): Track [PWM_QC] on L1_top_signal, length 1.3752 mm
-    @(265.7100 mm, 66.6500 mm): Track [PWM_QC] on L1_top_signal, length 0.4726 mm
+    @(265.7100 mm, 66.6500 mm): Pad 10 [PWM_QC] of U15 on L1_top_signal
+    @(290.5200 mm, 66.6500 mm): Pad 11 [PWM_QC] of U16 on L4_bottom_signal
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(265.7100 mm, 66.6500 mm): Pad 10 [PWM_QC] of U15 on L1_top_signal
+    @(126.1062 mm, 40.8352 mm): Track [PWM_QC] on L2_ground, length 0.5632 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(122.5800 mm, 45.6550 mm): Pad 1 [PWM_QC_M] of R130 on L1_top_signal
     @(180.4750 mm, 46.9250 mm): Pad L11 [PWM_QC_M] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(200.9800 mm, 32.4050 mm): Pad 2 [PWM_QD] of R132 on L1_top_signal
+    @(201.2839 mm, 32.7089 mm): Track [PWM_QD] on L1_top_signal, length 0.4298 mm
     @(145.0800 mm, 31.6550 mm): Pad 1 [PWM_QD] of R133 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(264.4400 mm, 66.2008 mm): Track [PWM_QD] on L1_top_signal, length 2.1273 mm
-    @(200.9800 mm, 32.4050 mm): Pad 2 [PWM_QD] of R132 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(147.9750 mm, 34.7250 mm): PTH pad 1 [RATIO_SEL] of JP2
-    @(124.2300 mm, 47.6550 mm): Pad 2 [RATIO_SEL] of R141 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(206.3750 mm, 51.4250 mm): Pad L52 [RATIO_SEL] of U17 on L1_top_signal
-    @(147.9750 mm, 34.7250 mm): PTH pad 1 [RATIO_SEL] of JP2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(119.0800 mm, 45.4050 mm): Pad 1 [REF_3V0] of R146 on L1_top_signal
-    @(129.6300 mm, 45.1550 mm): Pad 1 [REF_3V0] of C112 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(129.6300 mm, 45.1550 mm): Pad 1 [REF_3V0] of C112 on L1_top_signal
-    @(138.9075 mm, 33.5000 mm): Pad 2 [REF_3V0] of U19 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(187.6750 mm, 60.6250 mm): Pad L28 [REF_3V0] of U17 on L1_top_signal
+    @(130.5921 mm, 43.2365 mm): Track [REF_3V0] on L2_ground, length 5.9927 mm
     @(138.9075 mm, 33.5000 mm): Pad 2 [REF_3V0] of U19 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(117.2300 mm, 45.4050 mm): Pad 2 [RESET_N] of R137 on L1_top_signal
-    @(151.6575 mm, 65.0000 mm): Track [RESET_N] on L1_top_signal, length 2.3269 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(156.1500 mm, 64.3700 mm): Pad 2 [RTC_XO] of U26 on L1_top_signal
-    @(163.1750 mm, 32.0750 mm): Pad 2 [RTC_XO] of Y2 on L1_top_signal
+    @(151.6575 mm, 65.0000 mm): Pad 2 [RESET_N] of U18 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(96.0900 mm, 66.6500 mm): Pad 16 [TEMP_0] of U2 on L1_top_signal
@@ -4173,96 +4057,28 @@
     @(209.2050 mm, 55.6300 mm): Pad 8 [TEMP_1] of U20 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(218.5050 mm, 50.5500 mm): Pad 21 [TEMP_10] of U20 on L1_top_signal
-    @(258.0900 mm, 66.6500 mm): Pad 16 [TEMP_10] of U15 on L1_top_signal
+    @(164.0900 mm, 66.6500 mm): Pad 16 [TEMP_2] of U4 on L1_top_signal
+    @(209.2050 mm, 54.3600 mm): Pad 7 [TEMP_2] of U20 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(128.0900 mm, 66.6500 mm): Pad 16 [TEMP_4] of U7 on L1_top_signal
     @(209.2050 mm, 51.8200 mm): Pad 5 [TEMP_4] of U20 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(136.8700 mm, 66.6500 mm): Pad 16 [TEMP_5] of U8 on L4_bottom_signal
-    @(209.2050 mm, 50.5500 mm): Pad 4 [TEMP_5] of U20 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(218.5050 mm, 48.0100 mm): Pad 23 [TEMP_8] of U20 on L1_top_signal
-    @(228.0900 mm, 66.6500 mm): Pad 16 [TEMP_8] of U13 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(202.6750 mm, 60.6250 mm): Pad L43 [TMUX_S2] of U17 on L1_top_signal
-    @(218.5050 mm, 59.4400 mm): Pad 14 [TMUX_S2] of U20 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(136.6540 mm, 59.0719 mm): Track [T_AMB] on L1_top_signal, length 5.3409 mm
-    @(129.3548 mm, 52.1446 mm): Track [T_AMB] on L2_ground, length 5.2756 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(136.7300 mm, 37.3007 mm): Track [T_L1] on L1_top_signal, length 0.1043 mm
-    @(184.6750 mm, 60.6250 mm): Pad L25 [T_L1] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(120.7300 mm, 51.4050 mm): Track [T_L4] on L1_top_signal, length 1.0198 mm
-    @(121.0800 mm, 33.6550 mm): Pad 1 [T_L4] of RT14 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(185.6750 mm, 60.6250 mm): Pad L26 [T_L4] of U17 on L1_top_signal
-    @(121.4511 mm, 52.1261 mm): Track [T_L4] on L1_top_signal, length 1.7704 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(138.2250 mm, 57.3050 mm): PTH pad 3 [UART_RX] of J10
-    @(206.3750 mm, 46.4250 mm): Pad L57 [UART_RX] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(291.9527 mm, 80.4443 mm): Track [VDD_E] on L4_bottom_signal, length 4.3316 mm
-    @(293.1700 mm, 75.9500 mm): Track [VDD_E] on L1_top_signal, length 1.7950 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(169.1700 mm, 75.9500 mm): Pad 5 [VDD_PA] of U4 on L1_top_signal
-    @(167.7900 mm, 75.9500 mm): Pad 5 [VDD_PA] of U5 on L4_bottom_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(169.1700 mm, 75.9500 mm): Pad 5 [VDD_PA] of U4 on L1_top_signal
-    @(170.5000 mm, 79.0750 mm): Track [VDD_PA] on L1_top_signal, length 1.9467 mm
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(120.7300 mm, 45.4050 mm): Track [VMID] on L1_top_signal, length 1.3081 mm
-    @(119.0800 mm, 55.4050 mm): Pad 1 [VMID] of R147 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(40.0800 mm, 96.0000 mm): PTH pad 21 [VMID] of J43
-    @(119.0800 mm, 55.4050 mm): Pad 1 [VMID] of R147 on L1_top_signal
+    @(236.3750 mm, 80.4500 mm): Track [VDD_C] on L1_top_signal, length 1.9445 mm
+    @(233.1700 mm, 75.9500 mm): Pad 5 [VDD_C] of U13 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(40.0800 mm, 98.5400 mm): PTH pad 22 [V_DC] of J43
     @(182.6750 mm, 60.6250 mm): Pad L23 [V_DC] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(37.5400 mm, 96.0000 mm): PTH pad 23 [V_HV] of J43
-    @(180.4750 mm, 56.9250 mm): Pad L21 [V_HV] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(37.5400 mm, 98.5400 mm): PTH pad 24 [V_LV] of J43
-    @(180.4750 mm, 57.9250 mm): Pad L22 [V_LV] of U17 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(35.0000 mm, 98.5400 mm): PTH pad 26 [V_NDET] of J43
     @(183.6750 mm, 60.6250 mm): Pad L24 [V_NDET] of U17 on L1_top_signal
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(189.6750 mm, 60.6250 mm): Pad L30 [XTAL1] of U17 on L1_top_signal
-    @(160.4750 mm, 36.2750 mm): Pad 1 [XTAL1] of Y1 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
     @(160.4750 mm, 36.2750 mm): Pad 1 [XTAL1] of Y1 on L1_top_signal
     @(126.1300 mm, 59.9050 mm): Pad 1 [XTAL1] of C110 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(190.6750 mm, 60.6250 mm): Pad L31 [XTAL2] of U17 on L1_top_signal
-    @(168.9750 mm, 36.2750 mm): Pad 2 [XTAL2] of Y1 on L1_top_signal
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(168.9750 mm, 36.2750 mm): Pad 2 [XTAL2] of Y1 on L1_top_signal
-    @(122.6300 mm, 63.6550 mm): Pad 1 [XTAL2] of C111 on L1_top_signal
 
 ** Found 0 Footprint errors **
 

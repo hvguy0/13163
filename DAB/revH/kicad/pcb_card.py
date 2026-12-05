@@ -9,7 +9,7 @@ import os
 
 from pcb_geom import *
 
-WHICH, N_CU, THICK, FX0, FY1 = "CARD", 4, CARD_T, 0.0, CARD_H
+WHICH, N_CU, THICK, FX0, FY1 = "CARD", 6, CARD_T, 0.0, CARD_H
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pcb_lib.py")).read())
 
 L, H = CARD_L, CARD_H

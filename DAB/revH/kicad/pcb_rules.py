@@ -17,6 +17,9 @@ HV_GAP_OUTER = 2.5    # mm, clearance of planes on outer layers to any other net
 INNER_GAP = 0.5       # mm, inner layers, between different power nodes
 SELV_GAP = 6.0        # mm, SELV to anything else, any layer (width of the drawn barrier)
 ROUTER_CLEARANCE = 0.2  # mm, between tracks of one potential group
+# The card carries a 176-pin controller at 0.5 mm pitch: signals there are 0.15 mm wide with 0.15 mm between them and 0.5 / 0.3 mm vias
+# (JLCPCB standard multilayer capability is 0.09 mm track and gap, 0.3 mm via hole).  Supply, gate and isolation rules are unchanged.
+CARD_CLEARANCE, CARD_SIGNAL, CARD_VIA = 0.15, 0.15, (0.5, 0.3)
 
 # name, pattern, track width mm, largest continuous current expected A (0: signal)
 CLASSES = (

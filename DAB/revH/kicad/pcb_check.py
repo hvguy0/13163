@@ -115,6 +115,8 @@ for t in board.GetTracks():
     if t.Type() == pcbnew.PCB_VIA_T or not t.GetNetname():
         continue
     cls, w = net_class(t.GetNetname(), iso_group(t.GetNetname()))
+    if which == "card" and cls == "signal":
+        w = __import__("pcb_rules").CARD_SIGNAL
     count[cls] += 1
     if mm(t.GetWidth()) < min(w, 0.8 if t.IsLocked() else w) - 0.005:
         narrow[(cls, t.GetNetname(), round(mm(t.GetWidth()), 2))] += 1
@@ -122,6 +124,11 @@ print("\n=== track widths against pcb_rules.py ===")
 for name, _, w, amps in __import__("pcb_rules").CLASSES:
     print(f"    {name:12s} rule {w:.1f} mm   {count[name]:5d} segments")
 print("segments narrower than their class:", sum(narrow.values()), dict(list(narrow.items())[:8]) if narrow else "")
+by_cls = collections.defaultdict(lambda: [0, 0.0, 99.0])
+for (c_, n_, w_), k_ in narrow.items():
+    by_cls[c_][0] += k_
+    by_cls[c_][2] = min(by_cls[c_][2], w_)
+print("    by class (segments, narrowest mm):", {c_: (v[0], v[2]) for c_, v in by_cls.items()})
 zoned = {z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
 power = sorted({p.GetNetname() for fp in board.GetFootprints() for p in fp.Pads() if POWER.match(p.GetNetname())})
 print("power nodes on this board:", len(power), "  without a plane:", [n for n in power if n not in zoned])

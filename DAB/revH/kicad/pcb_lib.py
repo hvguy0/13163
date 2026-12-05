@@ -60,6 +60,8 @@ ds.m_CopperEdgeClearance = MM(0.5)
 if N_CU == 6:
     LAYER = {"F": pcbnew.F_Cu, "In1": pcbnew.In1_Cu, "In2": pcbnew.In2_Cu, "In3": pcbnew.In3_Cu, "In4": pcbnew.In4_Cu, "B": pcbnew.B_Cu}
     LNAME = ("L1_top_signal", "L2_reference", "L3_power", "L4_power", "L5_power", "L6_bottom_power")
+    if WHICH == "CARD":                 # L4 and L5 are signal layers: the two outer layers alone do not carry the controller's fan-out
+        LNAME = ("L1_top_signal", "L2_ground", "L3_power", "L4_signal", "L5_signal", "L6_bottom_signal")
 else:
     LAYER = {"F": pcbnew.F_Cu, "In1": pcbnew.In1_Cu, "In2": pcbnew.In2_Cu, "B": pcbnew.B_Cu}
     LNAME = ("L1_top_signal", "L2_ground", "L3_power", "L4_bottom_signal")
