@@ -61,9 +61,12 @@ with the intended nets and all 436 match.
 3. Switching loss at light load: the loss model gives 2.3 W at 35 % load, the
    gate-network simulation 5.1 W. With the higher figure the efficiency is
    99.13 %, still above the requirement.
-4. Routing is incomplete on both boards: 148 of 586 connections open on the
-   power board, 238 of 840 on the card, including some load-current plane
-   links (`kicad/PCB.md`).
+4. Routing is nearly but not fully complete: 9 connections open on the power
+   board (148 after autorouting) and 13 on the card (238), with no clearance
+   error in KiCad's check. Several load-current links are joined by copper
+   too narrow for their current, and the terminal block in the right wing has
+   to be rearranged to fix three of them (`kicad/PCB.md`). The card is now a
+   6-layer board.
 5. Part numbers were checked for existence and stock on 2026-12-04
    (`docs/PARTS.md`); some are out of stock or unconfirmed, and several
    footprints no longer match the part chosen. Several symbols carry

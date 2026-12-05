@@ -468,5 +468,4212 @@
 53.3
 ],
 "gap": 0.4
+},
+{
+"net": "FAN_TACH",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 75.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+206.4,
+54.4
+]
+},
+{
+"net": "EC1_PFB",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 72.3,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+4
+],
+"at": [
+234.6,
+55.4
+]
+},
+{
+"net": "CROWBAR_B_OK",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 103.8,
+"vias": 5,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1,
+3,
+4,
+5
+],
+"at": [
+206.4,
+52.4
+]
+},
+{
+"net": "I_STAT",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 165.7,
+"vias": 4,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2,
+5
+],
+"at": [
+45.2,
+96.0
+]
+},
+{
+"net": "PE",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.3,
+"level": 0,
+"length": 132.4,
+"vias": 7,
+"plane_crossed_mm": 0.3,
+"layers": [
+0,
+2,
+3,
+4,
+5
+],
+"at": [
+42.6,
+98.5
+]
+},
+{
+"net": "V_DC",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 189.6,
+"vias": 4,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3,
+4,
+5
+],
+"at": [
+40.1,
+98.5
+]
+},
+{
+"net": "V_LV",
+"cls": "signal",
+"ok": false,
+"at": [
+37.5,
+98.5
+],
+"gap": 148.6
+},
+{
+"net": "V_LV",
+"cls": "signal",
+"ok": false,
+"at": [
+180.5,
+57.9
+],
+"gap": 148.6
+},
+{
+"net": "V_NDET",
+"cls": "signal",
+"ok": false,
+"at": [
+35.0,
+98.5
+],
+"gap": 153.4
+},
+{
+"net": "V_NDET",
+"cls": "signal",
+"ok": false,
+"at": [
+183.7,
+60.6
+],
+"gap": 153.4
+},
+{
+"net": "VEE_PA",
+"cls": "gate_supply",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 1.6,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+172.9,
+90.0
+]
+},
+{
+"net": "VEE_E",
+"cls": "gate_supply",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 1.6,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+296.9,
+90.0
+]
+},
+{
+"net": "EC0_RXN",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 70.9,
+"vias": 5,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3,
+5
+],
+"at": [
+127.7,
+57.9
+]
+},
+{
+"net": "EC0_TXN",
+"cls": "signal",
+"ok": false,
+"at": [
+127.7,
+53.9
+],
+"gap": 40.5
+},
+{
+"net": "EC0_TXN",
+"cls": "signal",
+"ok": false,
+"at": [
+166.2,
+41.4
+],
+"gap": 40.5
+},
+{
+"net": "DES_QC",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 3.7,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+259.4,
+75.9
+]
+},
+{
+"net": "AIN_Q2B",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 20.9,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+128.0,
+96.0
+]
+},
+{
+"net": "EC1_TX_D2",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 61.5,
+"vias": 6,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2,
+3,
+4,
+5
+],
+"at": [
+227.7,
+58.8
+]
+},
+{
+"net": "GOFF_Q1A",
+"cls": "gate_bus",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 22.2,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3
+],
+"at": [
+103.6,
+96.0
+]
+},
+{
+"net": "TEMP_1",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 125.5,
+"vias": 8,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1,
+3,
+5
+],
+"at": [
+209.2,
+55.6
+]
+},
+{
+"net": "BOOT_A",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 3.8,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+4
+],
+"at": [
+226.9,
+35.3
+]
+},
+{
+"net": "REF_3V0",
+"cls": "signal",
+"ok": false,
+"at": [
+187.7,
+60.6
+],
+"gap": 54.2
+},
+{
+"net": "REF_3V0",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 67.4,
+"vias": 7,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2,
+3
+],
+"at": [
+140.7,
+33.7
+]
+},
+{
+"net": "PWM_Q4A_M",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 73.0,
+"vias": 3,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3,
+5
+],
+"at": [
+119.1,
+53.4
+]
+},
+{
+"net": "LED_COMM",
+"cls": "signal",
+"ok": false,
+"at": [
+206.4,
+48.4
+],
+"gap": 89.3
+},
+{
+"net": "LED_COMM",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 109.4,
+"vias": 6,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1,
+2,
+3,
+5
+],
+"at": [
+117.6,
+39.4
+]
+},
+{
+"net": "T_AMB",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 39.0,
+"vias": 4,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+135.1,
+31.4
+]
+},
+{
+"net": "T_AMB",
+"cls": "signal",
+"ok": false,
+"at": [
+186.7,
+60.6
+],
+"gap": 46.0
+},
+{
+"net": "T_AMB",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 56.2,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+144.0,
+43.5
+]
+},
+{
+"net": "PWM_Q3B",
+"cls": "signal",
+"ok": false,
+"at": [
+126.1,
+63.9
+],
+"gap": 12.4
+},
+{
+"net": "PWM_Q3B",
+"cls": "signal",
+"ok": false,
+"at": [
+124.2,
+51.7
+],
+"gap": 12.4
+},
+{
+"net": "PWM_Q3B",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 86.8,
+"vias": 6,
+"plane_crossed_mm": 13.0,
+"layers": [
+0,
+1,
+3,
+5
+],
+"at": [
+203.7,
+66.7
+]
+},
+{
+"net": "PWM_Q3B",
+"cls": "signal",
+"ok": false,
+"at": [
+126.1,
+63.9
+],
+"gap": 12.4
+},
+{
+"net": "PWM_Q4A",
+"cls": "signal",
+"ok": false,
+"at": [
+121.1,
+39.7
+],
+"gap": 13.8
+},
+{
+"net": "PWM_Q4A",
+"cls": "signal",
+"ok": false,
+"at": [
+120.7,
+53.4
+],
+"gap": 13.8
+},
+{
+"net": "PWM_Q4A",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 90.4,
+"vias": 7,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3,
+5
+],
+"at": [
+165.2,
+66.7
+]
+},
+{
+"net": "PWM_Q4A",
+"cls": "signal",
+"ok": false,
+"at": [
+121.8,
+41.1
+],
+"gap": 1.6
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+129.6,
+57.2
+],
+"gap": 11.3
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+133.2,
+38.4
+],
+"gap": 19.1
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+135.7,
+66.7
+],
+"gap": 11.3
+},
+{
+"net": "+12V",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 17.8,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+227.3,
+49.9
+]
+},
+{
+"net": "+12V",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 23.4,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+4
+],
+"at": [
+246.9,
+64.9
+]
+},
+{
+"net": "+12V",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 27.6,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+227.3,
+49.9
+]
+},
+{
+"net": "COM_C",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 0.2,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+230.6,
+75.9
+]
+},
+{
+"net": "COM_C",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+235.2,
+84.5
+]
+},
+{
+"net": "COM_C",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.5,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+232.9,
+96.9
+]
+},
+{
+"net": "T_L4",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 6.8,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+119.1,
+57.4
+]
+},
+{
+"net": "T_L4",
+"cls": "signal",
+"ok": false,
+"at": [
+120.1,
+52.1
+],
+"gap": 0.0
+},
+{
+"net": "T_L4",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 9.8,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3,
+5
+],
+"at": [
+120.1,
+52.1
+]
+},
+{
+"net": "T_L4",
+"cls": "signal",
+"ok": false,
+"at": [
+120.1,
+52.1
+],
+"gap": 0.0
+},
+{
+"net": "COM_SA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+98.6,
+75.9
+]
+},
+{
+"net": "COM_SA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 3.7,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+101.9,
+91.7
+]
+},
+{
+"net": "COM_SA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 1.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+107.3,
+96.9
+]
+},
+{
+"net": "COM_SA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.9,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+98.6,
+75.9
+]
+},
+{
+"net": "COM_SB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 4.8,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+130.6,
+75.9
+]
+},
+{
+"net": "COM_SB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 0.1,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+138.1,
+88.9
+]
+},
+{
+"net": "COM_SB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 1.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+134.5,
+96.9
+]
+},
+{
+"net": "COM_SB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.5,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+138.1,
+88.9
+]
+},
+{
+"net": "COM_SB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 4.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+138.1,
+88.9
+]
+},
+{
+"net": "COM_PA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 1.9,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+166.6,
+75.9
+]
+},
+{
+"net": "COM_PA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 3.9,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+1,
+5
+],
+"at": [
+170.3,
+75.9
+]
+},
+{
+"net": "COM_PA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 0.0,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+174.1,
+88.9
+]
+},
+{
+"net": "COM_PA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 1.5,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+175.5,
+97.2
+]
+},
+{
+"net": "COM_PA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+170.0,
+76.9
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+200.4,
+79.6
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+206.1,
+88.9
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": false,
+"at": [
+198.6,
+75.9
+],
+"gap": 0.3
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.8,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+202.7,
+90.7
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 1.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+196.9,
+96.9
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 5.8,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+204.9,
+87.9
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": false,
+"at": [
+198.9,
+75.9
+],
+"gap": 0.3
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 0.8,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+298.1,
+88.9
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 0.4,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+298.1,
+86.9
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 2.6,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+290.6,
+75.9
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 5.4,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+294.3,
+75.9
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 1.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+291.9,
+96.9
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+295.5,
+80.4
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 1.6,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+295.4,
+89.7
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 2.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+299.4,
+86.9
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+167.9,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+199.9,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+99.9,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+180.5,
+48.9
+],
+"gap": 21.1
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+131.9,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 32.3,
+"vias": 4,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3
+],
+"at": [
+231.9,
+66.7
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+120.7,
+49.4
+],
+"gap": 20.5
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+101.1,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+201.1,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+133.1,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+169.1,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2
+],
+"at": [
+262.7,
+65.1
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+231.4,
+66.6
+],
+"gap": 30.3
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2
+],
+"at": [
+122.6,
+61.7
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 3.2,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2,
+5
+],
+"at": [
+229.4,
+66.7
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.3,
+"level": 0,
+"length": 3.8,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+165.8,
+65.1
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 5.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+192.7,
+60.6
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.3,
+"level": 0,
+"length": 9.7,
+"vias": 0,
+"plane_crossed_mm": 9.2,
+"layers": [
+1
+],
+"at": [
+129.7,
+65.3
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 10.4,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+222.8,
+56.8
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 6.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+3
+],
+"at": [
+289.4,
+66.7
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 18.1,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1,
+3
+],
+"at": [
+153.6,
+64.0
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 21.7,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2,
+5
+],
+"at": [
+138.0,
+53.0
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 13.3,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+2,
+5
+],
+"at": [
+181.3,
+64.7
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.3,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+165.8,
+65.1
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 9.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+203.6,
+66.7
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 15.5,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+2,
+5
+],
+"at": [
+166.3,
+32.1
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 7.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+138.0,
+53.0
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 26.0,
+"vias": 3,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2,
+5
+],
+"at": [
+138.0,
+53.0
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 25.9,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3
+],
+"at": [
+170.3,
+64.7
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 29.1,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+2,
+5
+],
+"at": [
+145.0,
+31.5
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+230.4,
+52.3
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.3,
+"level": 0,
+"length": 6.9,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+120.7,
+57.4
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+209.2,
+44.2
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 1.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+223.3,
+52.3
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.7,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+218.5,
+53.1
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.3,
+"level": 0,
+"length": 2.6,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+46.7,
+96.8
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.4,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+218.5,
+56.9
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 4.2,
+"vias": 0,
+"plane_crossed_mm": 3.4,
+"layers": [
+2
+],
+"at": [
+131.2,
+55.2
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.2,
+"level": 0,
+"length": 7.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+131.2,
+57.2
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 2.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+173.0,
+66.7
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 12.9,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+1,
+3
+],
+"at": [
+159.0,
+62.7
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 3.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+122.1,
+33.0
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.5,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+198.5,
+64.4
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 9.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+196.7,
+61.6
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 2.8,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+232.1,
+64.1
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 5.5,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+1,
+4
+],
+"at": [
+51.1,
+92.6
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 3.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+131.8,
+53.7
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 3.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+173.1,
+67.4
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 2.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+125.9,
+40.0
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 5.4,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+121.0,
+57.7
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 4.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+3
+],
+"at": [
+202.4,
+66.7
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 12.5,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+1,
+3,
+5
+],
+"at": [
+159.0,
+62.7
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 3.8,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+102.2,
+66.9
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.7,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+137.0,
+66.7
+]
+},
+{
+"net": "COM_SB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 7.9,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+130.3,
+77.0
+]
+},
+{
+"net": "FAN_TACH",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+134.2,
+60.3
+]
+},
+{
+"net": "EC1_PFB",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 13.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+220.8,
+52.0
+]
+},
+{
+"net": "I_STAT",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+180.5,
+55.9
+]
+},
+{
+"net": "PE",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+3
+],
+"at": [
+140.4,
+47.3
+]
+},
+{
+"net": "V_DC",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+182.7,
+60.6
+]
+},
+{
+"net": "V_LV",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 211.7,
+"vias": 7,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1,
+3,
+5
+],
+"at": [
+37.5,
+98.5
+]
+},
+{
+"net": "V_NDET",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 207.3,
+"vias": 7,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1,
+3,
+5
+],
+"at": [
+35.0,
+98.5
+]
+},
+{
+"net": "COM_SA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+98.6,
+75.9
+]
+},
+{
+"net": "T_AMB",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+186.7,
+60.6
+]
+},
+{
+"net": "PWM_Q3B",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 12.9,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+124.2,
+51.7
+],
+"ripped": [
+"+3V3A",
+"CROWBAR_A_OK",
+"EC1_RBIAS",
+"LED_ECRUN_A",
+"LED_FAULT",
+"PWM_Q2A"
+]
+},
+{
+"net": "COM_PA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 1.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+177.3,
+97.3
+]
+},
+{
+"net": "VEE_PA",
+"cls": "gate_supply",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+172.9,
+90.0
+]
+},
+{
+"net": "VEE_E",
+"cls": "gate_supply",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+296.9,
+90.0
+]
+},
+{
+"net": "EC0_RXN",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 1.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+3
+],
+"at": [
+130.9,
+64.7
+]
+},
+{
+"net": "EC0_TXN",
+"cls": "signal",
+"ok": false,
+"at": [
+127.7,
+53.9
+],
+"gap": 40.5
+},
+{
+"net": "EC0_TXN",
+"cls": "signal",
+"ok": false,
+"at": [
+166.2,
+41.4
+],
+"gap": 40.5
+},
+{
+"net": "DES_QC",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+261.9,
+79.0
+]
+},
+{
+"net": "PWM_Q4A",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 1.1,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+3,
+5
+],
+"at": [
+121.1,
+39.7
+],
+"ripped": [
+"LED_COMM",
+"VMID",
+"V_LV",
+"V_NDET"
+]
+},
+{
+"net": "TEMP_1",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+104.9,
+66.7
+]
+},
+{
+"net": "BOOT_A",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+224.9,
+33.2
+]
+},
+{
+"net": "REF_3V0",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.6,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+187.7,
+60.6
+]
+},
+{
+"net": "+12V",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 0.6,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+224.6,
+37.2
+]
+},
+{
+"net": "+12V",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+246.9,
+64.9
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+298.1,
+86.9
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+294.4,
+81.9
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 8.9,
+"vias": 1,
+"plane_crossed_mm": 8.6,
+"layers": [
+1,
+2
+],
+"at": [
+125.8,
+43.8
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+153.8,
+62.7
+]
+},
+{
+"net": "T_L4",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.0,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+120.1,
+52.1
+],
+"ripped": [
+"PWM_Q4A_M"
+]
+},
+{
+"net": "T_L4",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+3
+],
+"at": [
+120.1,
+52.1
+]
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+129.6,
+57.2
+],
+"gap": 11.3
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+133.2,
+38.4
+],
+"gap": 19.1
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+135.7,
+66.7
+],
+"gap": 11.3
+},
+{
+"net": "PWM_Q4A_M",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+179.7,
+39.8
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 4.4,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+2
+],
+"at": [
+198.6,
+75.9
+],
+"ripped": [
+"GOFF_Q4B",
+"GON_Q3B",
+"VEE_PB"
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+202.7,
+90.7
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+206.0,
+88.2
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+217.5,
+53.9
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+217.5,
+57.4
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 4.4,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+226.1,
+60.1
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+122.4,
+37.3
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 2.5,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+127.7,
+59.9
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+119.6,
+37.0
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+125.0,
+41.1
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.4,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+1
+],
+"at": [
+204.3,
+65.6
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 1.9,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+127.2,
+64.9
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 1.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+130.7,
+67.4
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+167.9,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+199.9,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+99.9,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+180.5,
+48.9
+],
+"gap": 21.1
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 1.1,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+131.9,
+66.7
+],
+"ripped": [
+"+1V2",
+"DRV_EN"
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+120.7,
+49.4
+],
+"gap": 19.8
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 2.3,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+101.1,
+66.7
+],
+"ripped": [
+"DRV_EN",
+"DRV_RDY",
+"PE"
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+201.1,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 1.0,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+169.1,
+66.7
+],
+"ripped": [
+"DRV_RDY",
+"PWM_Q3A"
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+132.5,
+65.3
+],
+"gap": 19.8
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 21.5,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+168.4,
+65.3
+],
+"ripped": [
+"I_LB",
+"LED_COMM",
+"LED_RUN",
+"T_AMB",
+"UART_TX",
+"V_DC",
+"V_LV"
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 29.9,
+"vias": 2,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+4,
+5
+],
+"at": [
+101.0,
+65.2
+],
+"ripped": [
+"EC1_RBIAS",
+"FAN_GATE",
+"FAN_PWM",
+"PWM_Q4A",
+"PWM_Q4A_M",
+"T_L4",
+"V_LV"
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 85.2,
+"vias": 4,
+"plane_crossed_mm": 21.4,
+"layers": [
+0,
+1,
+2,
+3,
+5
+],
+"at": [
+120.7,
+49.4
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 59.8,
+"vias": 3,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+231.4,
+66.6
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 6.3,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+4,
+5
+],
+"at": [
+205.1,
+62.0
+],
+"ripped": [
+"DRV_EN",
+"DRV_RDY",
+"PWM_Q3B",
+"TEMP_0"
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+201.1,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "FAN_PWM",
+"cls": "selv_12v",
+"ok": true,
+"tap": false,
+"width": 0.8,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+124.0,
+48.2
+]
+},
+{
+"net": "COM_E",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+293.8,
+82.1
+]
+},
+{
+"net": "+3V3A",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+128.2,
+55.2
+]
+},
+{
+"net": "VMID",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.4,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+121.1,
+46.0
+]
+},
+{
+"net": "V_DC",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+162.7,
+62.3
+]
+},
+{
+"net": "V_LV",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+179.7,
+57.8
+]
+},
+{
+"net": "V_NDET",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 1.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+120.9,
+40.3
+]
+},
+{
+"net": "COM_SA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+98.6,
+75.9
+]
+},
+{
+"net": "T_AMB",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 1.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+173.8,
+54.0
+]
+},
+{
+"net": "COM_PB",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 1.0,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+206.0,
+88.2
+]
+},
+{
+"net": "LED_RUN",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+176.9,
+51.5
+]
+},
+{
+"net": "COM_PA",
+"cls": "gate_return",
+"ok": true,
+"tap": false,
+"width": 0.4,
+"level": 0,
+"length": 1.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+177.3,
+97.3
+]
+},
+{
+"net": "EC0_TXN",
+"cls": "signal",
+"ok": false,
+"at": [
+127.7,
+53.9
+],
+"gap": 40.5
+},
+{
+"net": "EC0_TXN",
+"cls": "signal",
+"ok": false,
+"at": [
+166.2,
+41.4
+],
+"gap": 40.5
+},
+{
+"net": "DES_QC",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+261.9,
+79.0
+]
+},
+{
+"net": "PWM_Q2A",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 2.8,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+3
+],
+"at": [
+112.8,
+61.6
+]
+},
+{
+"net": "EC1_RBIAS",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+119.7,
+50.1
+]
+},
+{
+"net": "LED_FAULT",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 1.4,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+126.2,
+52.8
+]
+},
+{
+"net": "+1V2",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+3
+],
+"at": [
+135.5,
+65.9
+]
+},
+{
+"net": "UART_TX",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+176.9,
+51.5
+]
+},
+{
+"net": "TEMP_1",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+105.0,
+65.6
+]
+},
+{
+"net": "BOOT_A",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+225.0,
+32.6
+]
+},
+{
+"net": "GON_Q3B",
+"cls": "gate_bus",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+205.2,
+85.4
+]
+},
+{
+"net": "GOFF_Q4B",
+"cls": "gate_bus",
+"ok": true,
+"tap": false,
+"width": 0.6,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+198.5,
+92.1
+]
+},
+{
+"net": "DRV_RDY",
+"cls": "signal",
+"ok": false,
+"at": [
+167.8,
+66.7
+],
+"gap": 1.4
+},
+{
+"net": "DRV_RDY",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+1
+],
+"at": [
+169.6,
+65.2
+]
+},
+{
+"net": "DRV_RDY",
+"cls": "signal",
+"ok": false,
+"at": [
+169.2,
+66.7
+],
+"gap": 1.4
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+129.6,
+57.2
+],
+"gap": 11.3
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+133.2,
+38.4
+],
+"gap": 19.1
+},
+{
+"net": "PWM_Q1B",
+"cls": "signal",
+"ok": false,
+"at": [
+135.7,
+66.7
+],
+"gap": 11.3
+},
+{
+"net": "PWM_Q4A_M",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+179.7,
+39.8
+]
+},
+{
+"net": "PWM_Q4A_M",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.4,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+3
+],
+"at": [
+120.7,
+47.2
+]
+},
+{
+"net": "LED_COMM",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+122.3,
+40.3
+]
+},
+{
+"net": "LED_COMM",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+179.2,
+48.8
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+119.6,
+37.0
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+125.0,
+41.1
+]
+},
+{
+"net": "DGND",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+204.3,
+65.6
+]
+},
+{
+"net": "DRV_EN",
+"cls": "signal",
+"ok": false,
+"at": [
+98.6,
+66.3
+],
+"gap": 2.7
+},
+{
+"net": "DRV_EN",
+"cls": "signal",
+"ok": false,
+"at": [
+202.3,
+66.7
+],
+"gap": 0.3
+},
+{
+"net": "DRV_EN",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.7,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+2
+],
+"at": [
+132.8,
+65.9
+]
+},
+{
+"net": "DRV_EN",
+"cls": "signal",
+"ok": false,
+"at": [
+202.3,
+66.4
+],
+"gap": 0.3
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 12.0,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+4
+],
+"at": [
+135.1,
+33.4
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+153.8,
+62.7
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.5,
+"level": 0,
+"length": 8.4,
+"vias": 1,
+"plane_crossed_mm": 0.0,
+"layers": [
+0,
+5
+],
+"at": [
+195.3,
+66.6
+]
+},
+{
+"net": "+3V3",
+"cls": "selv_rail",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 6.9,
+"vias": 0,
+"plane_crossed_mm": 6.3,
+"layers": [
+1
+],
+"at": [
+132.5,
+64.7
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+167.9,
+66.7
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+199.9,
+66.7
+],
+"gap": 1.2
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+99.9,
+66.7
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.2,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+180.5,
+48.9
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+120.7,
+49.4
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+201.1,
+66.7
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.1,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+5
+],
+"at": [
+133.1,
+66.7
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+132.5,
+65.3
+],
+"gap": 19.8
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": true,
+"tap": false,
+"width": 0.15,
+"level": 0,
+"length": 0.3,
+"vias": 0,
+"plane_crossed_mm": 0.0,
+"layers": [
+0
+],
+"at": [
+179.5,
+48.9
+]
+},
+{
+"net": "DRV_FLT_N",
+"cls": "signal",
+"ok": false,
+"at": [
+201.1,
+66.7
+],
+"gap": 1.2
 }
 ]

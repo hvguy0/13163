@@ -1,6 +1,6 @@
 {
  "GOFF_Q1A": {
-  "card_mm": 20.4,
+  "card_mm": 23.9,
   "card_routed": true,
   "main": [
    [
@@ -14,7 +14,7 @@
   ]
  },
  "GOFF_Q1B": {
-  "card_mm": 20.3,
+  "card_mm": 22.6,
   "card_routed": true,
   "main": [
    [
@@ -28,7 +28,7 @@
   ]
  },
  "GOFF_Q2A": {
-  "card_mm": 22.4,
+  "card_mm": 22.5,
   "card_routed": true,
   "main": [
    [
@@ -42,7 +42,7 @@
   ]
  },
  "GOFF_Q2B": {
-  "card_mm": 22.7,
+  "card_mm": 22.5,
   "card_routed": true,
   "main": [
    [
@@ -56,7 +56,7 @@
   ]
  },
  "GOFF_Q3A": {
-  "card_mm": 20.3,
+  "card_mm": 22.2,
   "card_routed": true,
   "main": [
    [
@@ -70,7 +70,7 @@
   ]
  },
  "GOFF_Q3B": {
-  "card_mm": 20.5,
+  "card_mm": 26.0,
   "card_routed": true,
   "main": [
    [
@@ -84,7 +84,7 @@
   ]
  },
  "GOFF_Q4A": {
-  "card_mm": 22.9,
+  "card_mm": 22.7,
   "card_routed": true,
   "main": [
    [
@@ -98,8 +98,8 @@
   ]
  },
  "GOFF_Q4B": {
-  "card_mm": 22.5,
-  "card_routed": true,
+  "card_mm": 23.9,
+  "card_routed": false,
   "main": [
    [
     31.9,
@@ -112,7 +112,7 @@
   ]
  },
  "GOFF_QA": {
-  "card_mm": 22.3,
+  "card_mm": 22.4,
   "card_routed": true,
   "main": [
    [
@@ -122,7 +122,7 @@
   ]
  },
  "GOFF_QB": {
-  "card_mm": 20.3,
+  "card_mm": 22.5,
   "card_routed": true,
   "main": [
    [
@@ -132,8 +132,8 @@
   ]
  },
  "GOFF_QC": {
-  "card_mm": 27.8,
-  "card_routed": false,
+  "card_mm": 24.0,
+  "card_routed": true,
   "main": [
    [
     28.8,
@@ -142,7 +142,7 @@
   ]
  },
  "GOFF_QD": {
-  "card_mm": 22.7,
+  "card_mm": 22.5,
   "card_routed": true,
   "main": [
    [
@@ -152,8 +152,8 @@
   ]
  },
  "GON_Q1A": {
-  "card_mm": 26.3,
-  "card_routed": false,
+  "card_mm": 22.7,
+  "card_routed": true,
   "main": [
    [
     73.8,
@@ -166,8 +166,8 @@
   ]
  },
  "GON_Q1B": {
-  "card_mm": 26.3,
-  "card_routed": false,
+  "card_mm": 23.2,
+  "card_routed": true,
   "main": [
    [
     20.1,
@@ -180,8 +180,8 @@
   ]
  },
  "GON_Q2A": {
-  "card_mm": 22.6,
-  "card_routed": false,
+  "card_mm": 22.0,
+  "card_routed": true,
   "main": [
    [
     95.6,
@@ -194,7 +194,7 @@
   ]
  },
  "GON_Q2B": {
-  "card_mm": 21.4,
+  "card_mm": 22.1,
   "card_routed": true,
   "main": [
    [
@@ -208,8 +208,8 @@
   ]
  },
  "GON_Q3A": {
-  "card_mm": 26.3,
-  "card_routed": false,
+  "card_mm": 23.2,
+  "card_routed": true,
   "main": [
    [
     54.0,
@@ -236,7 +236,7 @@
   ]
  },
  "GON_Q4A": {
-  "card_mm": 21.6,
+  "card_mm": 21.1,
   "card_routed": true,
   "main": [
    [
@@ -250,22 +250,22 @@
   ]
  },
  "GON_Q4B": {
-  "card_mm": 22.6,
-  "card_routed": false,
+  "card_mm": 21.1,
+  "card_routed": true,
   "main": [
    [
     31.1,
     true
    ],
    [
-    57.0,
-    false
+    43.1,
+    true
    ]
   ]
  },
  "GON_QA": {
-  "card_mm": 22.7,
-  "card_routed": false,
+  "card_mm": 21.3,
+  "card_routed": true,
   "main": [
    [
     56.9,
@@ -274,7 +274,7 @@
   ]
  },
  "GON_QB": {
-  "card_mm": 26.5,
+  "card_mm": 25.0,
   "card_routed": true,
   "main": [
    [
@@ -284,7 +284,7 @@
   ]
  },
  "GON_QC": {
-  "card_mm": 21.0,
+  "card_mm": 20.6,
   "card_routed": true,
   "main": [
    [
@@ -294,7 +294,7 @@
   ]
  },
  "GON_QD": {
-  "card_mm": 22.7,
+  "card_mm": 21.8,
   "card_routed": true,
   "main": [
    [

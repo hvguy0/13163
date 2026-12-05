@@ -1,26 +1,32 @@
 #!/usr/bin/env python3
 """Closes the connections the autorouter left open, one at a time, with the spacing rules of pcb_rules.py applied net by net.
 
-    python3 pcb_patch.py main|card [net-regex] [--dry]
+    python3 pcb_patch.py main|card [net-regex] [--dry] [--rip]
 
 How it works.  The copper of every net is grouped into clusters that are already joined (pads, tracks, vias, plane islands).  For each
 net with more than one cluster the smallest cluster is routed to any other cluster of that net with a grid search (0.1 mm grid, all
-layers, through vias).  Every other net is an obstacle grown by the clearance that applies between the two nets on that layer, plus
-half the new track's width:
+layers, through vias, any-angle tracks after straightening).  The grid only guides the search: every new track and via is then
+checked exactly against the copper round it, and cells that fail are ruled out and the search repeated.  Clearances, net by net:
 
-    different isolation group (SELV, power circuit, each gate-drive domain)     6.0 mm (4.8 mm to the far pads of the isolating part
-                                                                                 the track itself connects to)
+    different isolation group (SELV, power circuit, each gate-drive domain)     6.0 mm; next to an isolating part the track itself
+                                                                                 connects to, that part's own pad spacing (4.8 mm at most)
     a power node against any other net, outer layer                             2.5 mm to tracks, vias and planes; to pads 2.5 mm,
                                                                                  falling back to 1.25 and 1.0 mm where a part's own
-                                                                                 pad spacing leaves no other way (reported)
+                                                                                 pad spacing leaves no other way (reported as level)
     a power node against any other net, inner layer                             0.5 mm
-    everything else                                                             0.2 mm
+    the fixed stub and via on the other pad of a part the net connects to       0.2 mm (the part sets that spacing)
+    everything else                                                             0.2 mm (card: 0.15 mm)
     protective-earth clamp screws 1.5 mm from the head, standoffs 2.5 mm, board edge 0.7 mm
 
-Planes of other nets in the same isolation group may be crossed (the plane is re-poured round the track) at a cost; outer-layer power
-planes are never crossed, inner-layer power planes only as the last resort (reported).  Load-current links are laid as the widest
-track that fits, from 8 mm down.  The fences drawn for the autorouter are not used here; the clearances above replace them.
-Writes the board back, re-pours the planes and prints what is left.  Results per connection: sst10kva/<board>_patch.json.
+Widths follow the net class, with narrower fall-backs that are reported.  Load-current links are laid as the widest track that fits,
+from 8 mm down, without vias, and are not attempted over more than 40 mm: such a link needs a plane (see pcb_links.py).
+Planes of other nets in the same isolation group may be crossed at a cost (the plane is re-poured round the track).  As the last
+resort (level 2) a small net may cross an inner power plane, and its vias may pass through an outer power plane; both are reported
+and both can cut a plane, which the count printed at the end then shows as a new open connection.
+--rip: where nothing else works, tracks of other small nets that are in the way are taken up and laid again; the step is undone as
+a whole if any of them cannot be re-laid.  Environment: PATCH_PCB works on another file, PATCH_BUDGET multiplies the search time.
+The fences drawn for the autorouter are removed.  Writes the board back (and <board>.part every ten minutes), re-pours the planes
+and prints what is left.  Results per connection: sst10kva/<board>_patch.json.
 """
 import collections
 import heapq
@@ -647,7 +653,7 @@ def exact(win, net, path, w, vd, level, myrefs, own_pads, ignore=()):
             m = c + rad.max()
             if it.bbox[0] > x1 + m or it.bbox[2] < x0 - m or it.bbox[1] > y1 + m or it.bbox[3] < y0 - m:
                 continue
-            v = pt_dist(pts, it) < c + rad - 0.003
+            v = pt_dist(pts, it) < c + rad + 0.002
             viol |= (v & pad_ok) if vs else v
         viol &= ~exempt
         ex = np.minimum(np.minimum(pts[:, 0] - EDGE[0], EDGE[2] - pts[:, 0]), np.minimum(pts[:, 1] - EDGE[1], EDGE[3] - pts[:, 1]))

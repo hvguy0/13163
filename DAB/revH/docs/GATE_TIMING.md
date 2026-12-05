@@ -13,10 +13,12 @@ turn-off bus. Every device has its own 1.8 Ω resistor from each bus, a 0.47 Ω
 Kelvin-source resistor and a 10 kΩ pull-down, all at its leads.
 
 Path from driver to the farthest device, from the routed boards
-(`../kicad/sst10kva/gate_lengths.json`): 34 mm shortest, 138 mm longest
-(group Q2A). Revision G was about 210 mm. Of 24 buses, 10 have a link that is
-not yet routed and use a straight-line estimate. The bus tracks are 0.6 mm
-wide on the power board (`../kicad/PCB.md`).
+(`../kicad/sst10kva/gate_lengths.json`): 33 mm shortest, 138 mm longest
+(group Q2A). Revision G was about 210 mm. All 24 buses are connected in
+KiCad's check; for 6 of them the length script could not follow the copper
+end to end and uses a straight-line estimate. The bus tracks are 0.6 mm wide
+on the power board, with neck-downs to 0.25 mm in places
+(`../kicad/PCB.md`).
 
 The phase-A groups have the longer paths. The card has one row of connectors
 along its edge, so the connectors of the two phases alternate and each one
